@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>方案 A · 全宽表 + 可拉宽渐进式双栏 | AI正向预测-任务列表</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --text: #1d2129;
+      --text-secondary: #4e5969;
+      --muted: #86909c;
+      --border: #e5e6eb;
+      --border-light: #f2f3f5;
+      --primary: #165dff;
+      --primary-hover: #0e42d2;
+      --primary-bg: #e8f3ff;
+      --success: #009a29;
+      --success-bg: #e8ffea;
+      --danger: #f53f3f;
+      --danger-bg: #ffece8;
+      --radius: 8px;
+      --radius-sm: 4px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    /* PAGE: forward-task-list START */
+    .page-forward-task-list {
+      height: 100%;
+      padding: 14px;
+      display: flex;
+      gap: 0;
+      overflow: hidden;
+    }
+    .ftl-surface {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .ftl-main { flex: 1; min-width: 520px; }
+    /* Draggable split handle */
+    .ftl-resizer {
+      display: none;
+      width: 12px;
+      flex-shrink: 0;
+      cursor: col-resize;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      user-select: none;
+    }
+    .ftl-resizer::before {
+      content: "";
+      width: 3px;
+      height: 44px;
+      border-radius: 99px;
+      background: #c9cdd4;
+      transition: background 0.15s ease, height 0.15s ease;
+    }
+    .ftl-resizer:hover::before,
+    .ftl-resizer.is-dragging::before {
+      background: var(--primary);
+      height: 68px;
+    }
+    .ftl-resizer-tip {
+      display: none;
+      position: absolute;
+      top: 10px;
+      background: #1d2129;
+      color: #fff;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+      font-family: var(--mono);
+      z-index: 20;
+    }
+    .ftl-resizer.is-dragging .ftl-resizer-tip { display: block; }
+
+    .ftl-side {
+      width: clamp(440px, 46vw, 880px);
+      min-width: 440px;
+      max-width: 1300px;
+      flex-shrink: 0;
+      display: none;
+    }
+    @media (min-width: 1600px) {
+      .ftl-side { min-width: 520px; }
+    }
+    /* When left panel is narrowed toward 520px floor, keep minimal columns: checkbox + name + R */
+    .ftl-main.is-compact .col-hide-compact { display: none; }
+    .ftl-main.is-compact table { min-width: 0; }
+    .page-forward-task-list.is-analysis .ftl-resizer { display: flex; }
+    .page-forward-task-list.is-analysis .ftl-side { display: flex; }
+
+    /* Layer 1: Header */
+    .ftl-header {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ftl-title-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .ftl-title { margin: 0; font-size: 16px; font-weight: 600; }
+    .ftl-subtitle { font-size: 12px; color: var(--muted); }
+    .ftl-count { font-size: 12px; color: var(--text-secondary); background: var(--border-light); padding: 1px 8px; border-radius: 999px; }
+    .ftl-actions { display: flex; align-items: center; gap: 8px; }
+
+    /* Status tabs */
+    .ftl-status-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0 18px;
+      border-bottom: 1px solid var(--border-light);
+      overflow-x: auto;
+      background: #fff;
+    }
+    .status-tab {
+      position: relative;
+      border: none;
+      background: transparent;
+      padding: 9px 10px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .status-tab:hover { color: var(--primary); }
+    .status-tab.is-active { color: var(--primary); font-weight: 600; }
+    .status-tab.is-active::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 0;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--primary);
+    }
+    .status-tab .tab-cnt {
+      font-size: 11px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--border-light);
+      color: var(--muted);
+      font-weight: 400;
+      font-family: var(--mono);
+    }
+    .status-tab.is-active .tab-cnt { background: var(--primary-bg); color: var(--primary); }
+    /* Layer 2: Filter & Batch bar */
+    .ftl-filters {
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .ftl-input, .ftl-select {
+      height: 30px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0 8px;
+      font-size: 12px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+    .ftl-input:focus, .ftl-select:focus { border-color: var(--primary); }
+    .ftl-input--search { width: 185px; }
+    .ftl-filter-group {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      height: 30px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .ftl-filter-group > span {
+      padding: 0 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: #f7f8fa;
+      height: 100%;
+      display: inline-flex;
+      align-items: center;
+      border-right: 1px solid var(--border-light);
+    }
+    .ftl-filter-group select { border: none; height: 100%; font-size: 12px; padding: 0 2px 0 4px; background: #fff; outline: none; }
+    .ftl-filter-group input { border: none; border-left: 1px solid var(--border-light); height: 100%; width: 56px; padding: 0 5px; font-size: 12px; outline: none; }
+    .ftl-batch-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 18px;
+      background: var(--primary-bg);
+      border-bottom: 1px solid #bedaff;
+      font-size: 12px;
+    }
+    .ftl-batch-bar.is-visible { display: flex; }
+    .ftl-batch-info { color: var(--primary); font-weight: 500; }
+    .ftl-batch-ops { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    /* Buttons */
+    .btn {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .btn:hover { background: #f7f8fa; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-ghost { border-color: transparent; background: transparent; color: var(--text-secondary); }
+    .btn-ghost:hover { background: var(--border-light); }
+    .btn-danger-outline { border-color: #f9b0aa; color: var(--danger); background: #fff; }
+    .btn-danger-outline:hover { background: var(--danger-bg); }
+    .btn-sm { height: 26px; padding: 0 8px; font-size: 12px; }
+    .btn-link { border: none; background: transparent; color: var(--primary); padding: 0 3px; font-size: 12px; cursor: pointer; }
+    .btn-link:hover { text-decoration: underline; }
+    .btn-link.is-danger { color: var(--danger); }
+
+    /* Layer 3: Table (10 columns matching V2.1 M2) */
+    .ftl-table-wrap { flex: 1; overflow: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 980px; }
+    th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border-light); white-space: nowrap; font-size: 12px; }
+    th { position: sticky; top: 0; z-index: 2; background: #f7f8fa; color: var(--text-secondary); font-weight: 500; }
+    tbody tr:hover { background: #f7f9fc; }
+    tbody tr.is-selected { background: #f2f7ff; }
+    .col-sticky-left { position: sticky; left: 0; z-index: 1; background: inherit; }
+    thead .col-sticky-left { z-index: 3; background: #f7f8fa; }
+    .col-sticky-right { position: sticky; right: 0; z-index: 1; background: inherit; box-shadow: -4px 0 8px rgba(0, 0, 0, 0.03); }
+    thead .col-sticky-right { z-index: 3; background: #f7f8fa; }
+    .task-name-cell { display: flex; align-items: center; gap: 6px; font-weight: 500; }
+    .color-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .struct-tag { display: inline-flex; padding: 1px 6px; border-radius: 4px; font-size: 11px; border: 1px solid #d9d9d9; background: #f7f8fa; color: #4e5969; }
+    .struct-tag.is-known { background: #e8f3ff; border-color: #bedaff; color: #165dff; }
+    .struct-tag.is-bm { background: #fff7e8; border-color: #ffd591; color: #d25f00; }
+    .status { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 500; }
+    .status-pending { background: var(--border-light); color: var(--text-secondary); }
+    .status-queued { background: #fff; color: var(--primary); border: 1px solid #94bfff; }
+    .status-running { background: var(--primary); color: #fff; }
+    .status-completed { background: var(--success-bg); color: var(--success); }
+    .status-failed { background: var(--danger-bg); color: var(--danger); }
+    .pulse-dot { width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: pulse 1.2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .num { font-variant-numeric: tabular-nums; font-family: var(--mono); }
+    .param-meta { color: var(--text-secondary); max-width: 170px; overflow: hidden; text-overflow: ellipsis; }
+    .row-ops { display: inline-flex; align-items: center; gap: 4px; }
+    .empty-row { text-align: center; padding: 48px 16px; color: var(--muted); }
+
+    /* Footer pagination */
+    .ftl-footer {
+      padding: 9px 18px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .pager { display: flex; align-items: center; gap: 6px; }
+    .pager-btn { min-width: 26px; height: 26px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: #fff; cursor: pointer; font-size: 12px; }
+    .pager-btn.is-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    /* Right analysis panel */
+    .side-head { padding: 12px 16px; border-bottom: 1px solid var(--border-light); }
+    .side-title { margin: 0 0 8px; font-size: 13px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .spec-state { font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--border-light); color: var(--muted); font-weight: 400; }
+    .spec-state.is-on { background: var(--primary-bg); color: var(--primary); }
+    .spec-rows { display: flex; align-items: center; gap: 14px; flex-wrap: nowrap; }
+    .spec-row { display: flex; align-items: center; gap: 6px; font-size: 12px; flex: 1; min-width: 0; }
+    .spec-name { font-weight: 500; color: var(--text-secondary); flex-shrink: 0; }
+    .spec-tilde { color: var(--muted); flex-shrink: 0; }
+    .spec-row input { width: 100%; min-width: 56px; height: 28px; font-size: 12px; border-radius: 6px; }
+    .side-body { flex: 1; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .chart-box { border: 1px solid var(--border); border-radius: 6px; padding: 8px; background: #fff; display: flex; flex-direction: column; width: 100%; }
+    .chart-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-bottom: 6px; }
+    .legend-tip { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; }
+    .legend-list { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: #f7f8fa;
+      border: 1px solid var(--border-light);
+      max-width: 100%;
+    }
+    .legend-item:hover { border-color: #c9cdd4; }
+    .legend-color-btn { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,0.2); cursor: pointer; flex-shrink: 0; padding: 0; }
+    .legend-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .legend-rm { border: none; background: transparent; color: var(--muted); cursor: pointer; font-size: 12px; line-height: 1; padding: 0; margin-left: 1px; }
+    .legend-rm:hover { color: var(--danger); }
+    .side-footer { padding: 10px 16px; border-top: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fff; }
+    .ratio-pill { font-size: 11px; color: var(--muted); font-family: var(--mono); }
+
+    /* Drawer */
+    .drawer-mask { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.35); z-index: 50; justify-content: flex-end; }
+    .drawer-mask.is-open { display: flex; }
+    .drawer { width: 700px; max-width: 94vw; height: 100%; background: #fff; display: flex; flex-direction: column; box-shadow: -8px 0 24px rgba(0,0,0,0.14); }
+    .drawer-head { padding: 14px 20px; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between; }
+    .drawer-head h3 { margin: 0; font-size: 15px; font-weight: 600; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 16px 20px; }
+    .form-section { margin-bottom: 18px; }
+    .form-section-title { font-size: 13px; font-weight: 600; margin: 0 0 10px; padding-left: 8px; border-left: 3px solid var(--primary); }
+    .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 12px; }
+    .form-field { display: flex; flex-direction: column; gap: 4px; }
+    .form-field label { font-size: 11px; color: var(--text-secondary); }
+    .drawer-foot { padding: 12px 20px; border-top: 1px solid var(--border-light); display: flex; justify-content: space-between; }
+    .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: #1d2129; color: #fff; padding: 7px 14px; border-radius: 6px; font-size: 12px; z-index: 99; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+    .toast.is-show { opacity: 1; }
+    /* PAGE: forward-task-list END */
+  </style>
+</head>
+<body>
+  <div class="page-forward-task-list is-analysis" id="appRoot">
+    <!-- Left main task surface (10 columns matching V2.1 M2) -->
+    <section class="ftl-surface ftl-main" id="leftPanel">
+      <header class="ftl-header">
+        <div class="ftl-title-group">
+          <h1 class="ftl-title">AI 正向预测</h1>
+          <span class="ftl-count" id="totalBadge">0 条</span>
+          <span class="ftl-subtitle">默认右栏 46vw（1920 下 ~880px / 45%~48%），支持拖动 520px ~ 1300px，左表保底 520px 自动极简列</span>
+        </div>
+        <div class="ftl-actions">
+          <button class="btn" id="toggleAnalysisBtn">收起色相图</button>
+          <button class="btn btn-primary" id="newTaskBtn">＋ 新建预测</button>
+        </div>
+      </header>
+
+      <div class="ftl-status-tabs" id="statusTabs" role="tablist" aria-label="任务状态切换"></div>
+
+      <div class="ftl-filters">
+        <input class="ftl-input ftl-input--search" id="searchInput" type="search" placeholder="搜索任务名称 / 来源">
+        <div class="ftl-filter-group"><span>R%</span><select id="rOp"><option value="<=">≤</option><option value=">=">≥</option><option value="=">=</option></select><input id="rVal" type="number" step="0.01" placeholder="值"></div>
+        <div class="ftl-filter-group"><span>a*</span><select id="aOp"><option value="<=">≤</option><option value=">=">≥</option><option value="=">=</option></select><input id="aVal" type="number" step="0.01" placeholder="值"></div>
+        <div class="ftl-filter-group"><span>b*</span><select id="bOp"><option value="<=">≤</option><option value=">=">≥</option><option value="=">=</option></select><input id="bVal" type="number" step="0.01" placeholder="值"></div>
+        <button class="btn btn-ghost" id="resetFilterBtn">重置</button>
+      </div>
+
+      <div class="ftl-batch-bar" id="batchBar">
+        <span class="ftl-batch-info" id="batchText">已选 0 条</span>
+        <div class="ftl-batch-ops">
+          <button class="btn btn-sm" id="batchStartBtn">批量开始</button>
+          <button class="btn btn-sm" id="batchExportBtn">批量导出</button>
+          <button class="btn btn-sm btn-danger-outline" id="stopAllBtn" style="display:none">全部停止</button>
+          <button class="btn btn-sm btn-danger-outline" id="batchDeleteBtn">删除所选</button>
+        </div>
+      </div>
+
+      <div class="ftl-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-sticky-left" style="width:200px"><label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="checkAll"> 任务名称</label></th>
+              <th class="col-hide-compact">结构类型</th>
+              <th>R</th>
+              <th class="col-hide-compact">a*</th>
+              <th class="col-hide-compact">b*</th>
+              <th class="col-hide-compact">状态</th>
+              <th class="col-hide-compact">创建时间</th>
+              <th class="col-hide-compact">参数</th>
+              <th class="col-sticky-right col-hide-compact">操作</th>
+            </tr>
+          </thead>
+          <tbody id="taskTbody"></tbody>
+        </table>
+      </div>
+
+      <footer class="ftl-footer">
+        <span id="footerSummary">共 0 条</span>
+        <div class="pager" id="pagerBox"></div>
+      </footer>
+    </section>
+
+    <!-- Draggable resizer -->
+    <div class="ftl-resizer" id="splitResizer" title="左右拖动调整色相图宽度，双击恢复默认">
+      <span class="ftl-resizer-tip" id="resizerTip">640px</span>
+    </div>
+
+    <!-- Right resizable analysis panel -->
+    <aside class="ftl-surface ftl-side" id="analysisPanel">
+      <div class="side-head">
+        <div class="side-title">
+          <span>客户规格（a* / b*）</span>
+          <div style="display:flex;align-items:center;gap:6px">
+            <span class="ratio-pill" id="widthBadge"></span>
+            <span class="spec-state is-on" id="targetState">已应用</span>
+            <button class="btn btn-ghost btn-sm" id="clearTargetBtn" style="padding:0 4px">清除规格</button>
+          </div>
+        </div>
+        <div class="spec-rows">
+          <div class="spec-row"><span class="spec-name">a*</span><input class="ftl-input" id="specAMin" type="number" step="0.01" placeholder="最小" value="-1.2"><span class="spec-tilde">~</span><input class="ftl-input" id="specAMax" type="number" step="0.01" placeholder="最大" value="0.6"></div>
+          <div class="spec-row"><span class="spec-name">b*</span><input class="ftl-input" id="specBMin" type="number" step="0.01" placeholder="最小" value="-1.8"><span class="spec-tilde">~</span><input class="ftl-input" id="specBMax" type="number" step="0.01" placeholder="最大" value="0.4"></div>
+        </div>
+      </div>
+      <div class="side-body">
+        <div class="chart-box">
+          <div class="chart-head">
+            <strong style="font-size:12px">a* / b* 色相图</strong>
+            <div style="display:flex;align-items:center;gap:6px">
+              <span style="font-size:11px;color:var(--muted)" id="chartMeta">已选 0 条</span>
+              <button class="btn btn-ghost btn-sm" id="clearSelBtn" style="padding:0 4px;height:20px">清空选择</button>
+            </div>
+          </div>
+          <svg id="hueSvg" style="display:block;width:100%;height:auto"></svg>
+        </div>
+        <div class="legend-tip"><span>项目标识</span><span>点击标签换色 · × 移出对比 · 色块 = 规格范围</span></div>
+        <div class="legend-list" id="legendList"></div>
+      </div>
+      <div class="side-footer">
+        <button class="btn" id="closeAnalysisBtn">收起</button>
+        <button class="btn btn-primary" onclick="showToast('查看多任务对比详情')">查看对比详情</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Minimal new task drawer -->
+  <div class="drawer-mask" id="drawerMask">
+    <div class="drawer">
+      <div class="drawer-head"><h3>新建正向预测</h3><button class="btn btn-ghost btn-sm" onclick="closeDrawer()">✕</button></div>
+      <div class="drawer-body">
+        <div class="form-section">
+          <div class="form-section-title">基础与结构</div>
+          <div class="form-field" style="margin-bottom:10px"><label>任务名称 *</label><input class="ftl-input" id="fName" placeholder="例如：COE-261222-035"></div>
+          <div class="form-grid">
+            <div class="form-field"><label>结构大类</label><select class="ftl-select"><option>标准 COE 结构</option><option disabled>BM Skip 结构（预留）</option></select></div>
+            <div class="form-field"><label>开口情况</label><select class="ftl-select" id="fOpening"><option value="known">已有开口</option><option value="unknown">未知开口</option></select></div>
+            <div class="form-field"><label>内反校准</label><select class="ftl-select"><option>IRC-001 · B7_DP315_DV2</option><option>未启用</option></select></div>
+          </div>
+        </div>
+        <div class="form-section">
+          <div class="form-section-title">CF 彩膜配置（R / G / B）</div>
+          <div class="form-grid">
+            <div class="form-field"><label>R 通道</label><select class="ftl-select"><option>MAT-411 (0.50 μm)</option></select></div>
+            <div class="form-field"><label>G 通道</label><select class="ftl-select"><option>MAT-413 (0.52 μm)</option></select></div>
+            <div class="form-field"><label>B 通道</label><select class="ftl-select"><option>MAT-414 (0.48 μm)</option></select></div>
+          </div>
+        </div>
+      </div>
+      <div class="drawer-foot">
+        <button class="btn btn-ghost" onclick="closeDrawer()">取消</button>
+        <div style="display:flex;gap:8px"><button class="btn" onclick="addTask(false)">保存（待执行）</button><button class="btn btn-primary" onclick="addTask(true)">保存并开始预测</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const COLOR_OPTS = [
+      { key: 'graphite', label: '石墨灰', hex: '#4e5969' },
+      { key: 'blue', label: '蓝色', hex: '#165dff' },
+      { key: 'green', label: '绿色', hex: '#00b42a' },
+      { key: 'purple', label: '紫色', hex: '#722ed1' },
+      { key: 'magenta', label: '品红', hex: '#eb2f96' },
+    ];
+    const statusMap = { pending: ['待执行','status-pending'], queued: ['排队','status-queued'], running: ['运行中','status-running'], completed: ['完成','status-completed'], failed: ['失败','status-failed'] };
+    const structMeta = { known: ['标准 · 已有开口','is-known'], unknown: ['标准 · 未知开口',''], bmSkip: ['BM Skip','is-bm'] };
+
+    // Aligned with V2.1 M2 seed list (includes standard known/unknown + BM Skip)
+    let tasks = [
+      { id: 'PRD-1001', name: 'COE-261022-001', struct: 'known', status: 'completed', r: 4.12, a: -0.31, b: -0.97, time: '2026-10-22 08:00', param: '未启用 · 工艺波动', source: '未启用' },
+      { id: 'PRD-1002', name: 'COE-261022-002', struct: 'unknown', status: 'completed', r: 4.38, a: -0.86, b: -1.42, time: '2026-10-22 08:07', param: '内反系数 · B7_DP315_DV2', source: '内反系数' },
+      { id: 'PRD-1003', name: 'COE-261022-003', struct: 'unknown', status: 'completed', r: 4.26, a: 0.12, b: -0.54, time: '2026-10-22 08:14', param: '模组实测文件 · MAT-412', source: '模组实测文件' },
+      { id: 'PRD-1004', name: 'COE-261022-004', struct: 'known', status: 'completed', r: 3.94, a: 0.42, b: -0.65, time: '2026-10-22 08:21', param: '手工录入 · MAT-411', source: '手工录入' },
+      { id: 'PRD-1005', name: 'COE-261022-005', struct: 'unknown', status: 'completed', r: 4.44, a: -0.18, b: -1.68, time: '2026-10-22 08:28', param: '内反系数 · B7_DP315_DV2', source: '内反系数' },
+      { id: 'PRD-1006', name: 'COE-261022-006', struct: 'unknown', status: 'completed', r: 4.51, a: -1.62, b: 0.18, time: '2026-10-22 09:05', param: '内反系数 · B7_DP315_DV2', source: '内反系数' },
+      { id: 'PRD-1007', name: 'COE-261022-007', struct: 'known', status: 'completed', r: 4.08, a: -0.55, b: -0.22, time: '2026-10-22 09:12', param: '手工录入 · MAT-411', source: '手工录入' },
+      { id: 'PRD-1008', name: 'COE-261022-008', struct: 'unknown', status: 'completed', r: 4.33, a: 0.88, b: -0.92, time: '2026-10-22 09:19', param: '模组实测文件 · MAT-412', source: '模组实测文件' },
+      { id: 'PRD-1009', name: 'COE-261022-009', struct: 'known', status: 'pending', r: null, a: null, b: null, time: '2026-10-22 09:26', param: '模组实测文件 · MAT-412', source: '模组实测文件' },
+      { id: 'PRD-1010', name: 'COE-261022-010', struct: 'unknown', status: 'failed', r: null, a: null, b: null, time: '2026-10-22 09:33', param: '预测服务异常，参数已保留', source: '手工录入' },
+      { id: 'PRD-1018', name: 'COE-261022-018', struct: 'unknown', status: 'running', r: null, a: null, b: null, time: '2026-10-22 11:02', param: '计算中 64% · 内反校准', source: '内反系数' },
+      { id: 'PRD-1019', name: 'COE-261022-019', struct: 'known', status: 'queued', r: null, a: null, b: null, time: '2026-10-22 11:10', param: '排队等待执行', source: '手工录入' },
+      { id: 'PRD-1032', name: 'COE-BMSKIP-001', struct: 'bmSkip', status: 'completed', r: 4.05, a: 0.14, b: -1.18, time: '2026-10-22 14:49', param: 'BM Skip 演示 · MAT-411', source: 'BM Skip 演示' },
+      { id: 'PRD-1033', name: 'COE-BMSKIP-002', struct: 'bmSkip', status: 'pending', r: null, a: null, b: null, time: '2026-10-22 14:56', param: 'BM Skip 演示', source: 'BM Skip 演示' },
+    ];
+    let selectedIds = new Set(['PRD-1001', 'PRD-1002', 'PRD-1004', 'PRD-1032']);
+    let taskColorIdx = new Map([['PRD-1001', 1], ['PRD-1002', 2], ['PRD-1004', 3], ['PRD-1032', 4]]);
+    let statusFilter = 'all';
+    let page = 1;
+    const pageSize = 10;
+
+    function labToSrgb(L, a, b) {
+      const y = (L + 16) / 116, x = a / 500 + y, z = y - b / 200;
+      const f = v => (v * v * v > 0.008856 ? v * v * v : (v - 16 / 116) / 7.787);
+      const X = 0.95047 * f(x), Y = f(y), Z = 1.08883 * f(z);
+      const g = c => { c = Math.max(0, Math.min(1, c)); c = c > 0.0031308 ? 1.055 * Math.pow(c, 1/2.4) - 0.055 : 12.92 * c; return Math.round((c * 0.42 + 0.58) * 255); };
+      return [g(X*3.2406 - Y*1.5372 - Z*0.4986), g(-X*0.9689 + Y*1.8758 + Z*0.0415), g(X*0.0557 - Y*0.2040 + Z*1.0570)];
+    }
+    const hueBgUrl = (() => {
+      const c = document.createElement('canvas'); c.width = 120; c.height = 90;
+      const ctx = c.getContext('2d'), img = ctx.createImageData(120, 90);
+      for (let py = 0; py < 90; py++) for (let px = 0; px < 120; px++) {
+        const [r, g, b] = labToSrgb(75, (-3 + px/119*6)*18, (3 - py/89*6)*18);
+        const i = (py*120+px)*4; img.data[i]=r; img.data[i+1]=g; img.data[i+2]=b; img.data[i+3]=255;
+      }
+      ctx.putImageData(img, 0, 0); return c.toDataURL();
+    })();
+
+    const showToast = msg => { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('is-show'); setTimeout(() => el.classList.remove('is-show'), 2000); };
+    const cmp = (v, op, t) => v !== null && (op === '<=' ? v <= t : op === '>=' ? v >= t : Math.abs(v - t) < 0.005);
+    const colorOf = id => COLOR_OPTS[(taskColorIdx.get(id) ?? 1) % COLOR_OPTS.length];
+    function cycleColor(id) { taskColorIdx.set(id, ((taskColorIdx.get(id) ?? 1) + 1) % COLOR_OPTS.length); render(); }
+    function renderStatusTabs() {
+      const defs = [
+        ['all', '全部'],
+        ['pending', '待执行'],
+        ['queued', '排队'],
+        ['running', '运行中'],
+        ['completed', '完成'],
+        ['failed', '失败'],
+      ];
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const base = tasks.filter(t => !q || t.name.toLowerCase().includes(q) || t.source.toLowerCase().includes(q) || t.param.toLowerCase().includes(q));
+      document.getElementById('statusTabs').innerHTML = defs.map(([key, label]) => {
+        const cnt = key === 'all' ? base.length : base.filter(t => t.status === key).length;
+        return `<button type="button" role="tab" aria-selected="${statusFilter === key}" class="status-tab ${statusFilter === key ? 'is-active' : ''}" onclick="statusFilter='${key}';page=1;render()">${label}<span class="tab-cnt">${cnt}</span></button>`;
+      }).join('');
+    }
+    function getFiltered() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const st = statusFilter;
+      const rV = document.getElementById('rVal').value, aV = document.getElementById('aVal').value, bV = document.getElementById('bVal').value;
+      return tasks.filter(t => {
+        if (q && !t.name.toLowerCase().includes(q) && !t.source.toLowerCase().includes(q) && !t.param.toLowerCase().includes(q)) return false;
+        if (st !== 'all' && t.status !== st) return false;
+        if (rV !== '' && !cmp(t.r, document.getElementById('rOp').value, parseFloat(rV))) return false;
+        if (aV !== '' && !cmp(t.a, document.getElementById('aOp').value, parseFloat(aV))) return false;
+        if (bV !== '' && !cmp(t.b, document.getElementById('bOp').value, parseFloat(bV))) return false;
+        return true;
+      });
+    }
+
+    function updateWidthBadge() {
+      const panel = document.getElementById('analysisPanel');
+      const leftPanel = document.getElementById('leftPanel');
+      const total = document.getElementById('appRoot').clientWidth || window.innerWidth;
+      const w = Math.round(panel.getBoundingClientRect().width);
+      const leftW = Math.round(leftPanel.getBoundingClientRect().width);
+      leftPanel.classList.toggle('is-compact', appRoot.classList.contains('is-analysis') && leftW < 680);
+      if (w > 0) document.getElementById('widthBadge').textContent = `${w}px (${Math.round(w / total * 100)}%)`;
+    }
+
+    function renderChart(allFiltered) {
+      const aMin = parseFloat(document.getElementById('specAMin').value), aMax = parseFloat(document.getElementById('specAMax').value);
+      const bMin = parseFloat(document.getElementById('specBMin').value), bMax = parseFloat(document.getElementById('specBMax').value);
+      const hasSpec = !isNaN(aMin) && !isNaN(aMax) && !isNaN(bMin) && !isNaN(bMax);
+      const stEl = document.getElementById('targetState');
+      stEl.textContent = hasSpec ? '已应用' : '未设置'; stEl.classList.toggle('is-on', hasSpec);
+
+      const svg = document.getElementById('hueSvg');
+      const boxW = Math.max(320, Math.round(svg.parentElement.clientWidth - 18) || 420);
+      const plotW = boxW - 40;
+      const plotH = Math.max(240, Math.min(460, Math.round(plotW * 0.62)));
+      const boxH = plotH + 34;
+      const x0 = 28, y0 = 10, w = plotW, h = plotH;
+      svg.setAttribute('viewBox', `0 0 ${boxW} ${boxH}`);
+      svg.setAttribute('height', String(boxH));
+
+      const xS = v => x0 + ((v + 3) / 6) * w, yS = v => y0 + h - ((v + 3) / 6) * h;
+      let ticks = '';
+      for (let v = -3; v <= 3; v++) {
+        const tx = xS(v), ty = yS(v);
+        ticks += `<line x1="${tx}" y1="${y0+h}" x2="${tx}" y2="${y0+h+3}" stroke="#86909c" stroke-width="0.8"/>`;
+        ticks += `<text x="${tx}" y="${y0+h+12}" font-size="9" fill="#86909c" text-anchor="middle" font-family="ui-monospace,monospace">${v}</text>`;
+        ticks += `<line x1="${x0-3}" y1="${ty}" x2="${x0}" y2="${ty}" stroke="#86909c" stroke-width="0.8"/>`;
+        ticks += `<text x="${x0-6}" y="${ty+3}" font-size="9" fill="#86909c" text-anchor="end" font-family="ui-monospace,monospace">${v}</text>`;
+      }
+
+      let out = `<image href="${hueBgUrl}" x="${x0}" y="${y0}" width="${w}" height="${h}" preserveAspectRatio="none"/>
+        <rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="none" stroke="#c9cdd4"/>
+        <line x1="${xS(0)}" y1="${y0}" x2="${xS(0)}" y2="${y0+h}" stroke="rgba(29,33,41,0.28)" stroke-dasharray="3 3"/>
+        <line x1="${x0}" y1="${yS(0)}" x2="${x0+w}" y2="${yS(0)}" stroke="rgba(29,33,41,0.28)" stroke-dasharray="3 3"/>
+        ${ticks}
+        <text x="${x0+w}" y="${y0+h+21}" font-size="9" fill="#4e5969" text-anchor="end">a*</text>
+        <text x="8" y="${y0+8}" font-size="9" fill="#4e5969">b*</text>`;
+      if (hasSpec) {
+        out += `<rect x="${xS(Math.min(aMin,aMax))}" y="${yS(Math.max(bMin,bMax))}" width="${Math.max(4,xS(Math.max(aMin,aMax))-xS(Math.min(aMin,aMax)))}" height="${Math.max(4,yS(Math.min(bMin,bMax))-yS(Math.max(bMin,bMax)))}" fill="rgba(22,93,255,0.08)" stroke="#165dff" stroke-width="1.5" stroke-dasharray="5 3"/>`;
+      }
+      const plot = allFiltered.filter(t => selectedIds.has(t.id) && t.a !== null);
+      plot.forEach(t => {
+        const c = colorOf(t.id);
+        out += `<circle cx="${xS(t.a)}" cy="${yS(t.b)}" r="5.5" fill="${c.hex}" stroke="#fff" stroke-width="1.6"/>
+                <text x="${xS(t.a)+7}" y="${yS(t.b)+3}" font-size="9.5" font-weight="500" fill="#1d2129">${t.name}</text>`;
+      });
+      svg.innerHTML = out;
+      document.getElementById('chartMeta').textContent = `已选 ${plot.length} 条`;
+      document.getElementById('legendList').innerHTML = plot.length ? plot.map(t => {
+        const c = colorOf(t.id);
+        return `<span class="legend-item" title="${t.name} | a* ${t.a.toFixed(2)}, b* ${t.b.toFixed(2)}"><button class="legend-color-btn" title="点击换色" style="background:${c.hex}" onclick="cycleColor('${t.id}')"></button><span class="legend-name">${t.name}</span><button class="legend-rm" title="移出对比" onclick="selectedIds.delete('${t.id}');render()">×</button></span>`;
+      }).join('') : '<div style="width:100%;text-align:center;color:var(--muted);padding:10px 0;font-size:12px">勾选左侧「完成」任务加入对比</div>';
+    }
+
+    function render() {
+      renderStatusTabs();
+      const list = getFiltered();
+      const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+      if (page > totalPages) page = totalPages;
+      const slice = list.slice((page - 1) * pageSize, page * pageSize);
+
+      document.getElementById('totalBadge').textContent = `${list.length} 条`;
+      document.getElementById('footerSummary').textContent = `共 ${list.length} 条 · 第 ${page}/${totalPages} 页`;
+      document.getElementById('pagerBox').innerHTML = Array.from({ length: totalPages }, (_, i) => i + 1).map(p => `<button class="pager-btn ${p === page ? 'is-active' : ''}" onclick="page=${p};render()">${p}</button>`).join('');
+
+      const activeQ = tasks.filter(t => t.status === 'running' || t.status === 'queued').length;
+      document.getElementById('stopAllBtn').style.display = activeQ > 0 ? 'inline-flex' : 'none';
+      const batchBar = document.getElementById('batchBar');
+      if (selectedIds.size > 0 || activeQ > 0) {
+        batchBar.classList.add('is-visible');
+        document.getElementById('batchText').textContent = selectedIds.size > 0 ? `已选 ${selectedIds.size} 条` : `当前 ${activeQ} 条运行/排队中`;
+      } else batchBar.classList.remove('is-visible');
+
+      document.getElementById('taskTbody').innerHTML = slice.length ? slice.map(t => {
+        const [sl, sc] = statusMap[t.status], [stl, stc] = structMeta[t.struct], checked = selectedIds.has(t.id);
+        const ops = t.status === 'running' ? `<button class="btn-link is-danger" onclick="stopTask('${t.id}')">取消</button>`
+          : t.status === 'pending' ? `<button class="btn-link" onclick="startTask('${t.id}')">开始预测</button><button class="btn-link" onclick="showToast('已复制：${t.name}')">复制</button><button class="btn-link is-danger" onclick="delTask('${t.id}')">删除</button>`
+          : t.status === 'failed' ? `<button class="btn-link" onclick="startTask('${t.id}')">重新预测</button><button class="btn-link is-danger" onclick="delTask('${t.id}')">删除</button>`
+          : `<button class="btn-link" onclick="showToast('查看：${t.name}')">查看</button><button class="btn-link" onclick="showToast('已复制：${t.name}')">复制</button><button class="btn-link" onclick="showToast('导出：${t.name}.csv')">导出</button>`;
+        return `<tr class="${checked ? 'is-selected' : ''}">
+          <td class="col-sticky-left"><div class="task-name-cell"><input type="checkbox" ${checked ? 'checked' : ''} ${t.status === 'running' ? 'disabled' : ''} onchange="if(this.checked)selectedIds.add('${t.id}');else selectedIds.delete('${t.id}');render()">${checked ? `<span class="color-dot" style="background:${colorOf(t.id).hex}"></span>` : ''}<span>${t.name}</span></div></td>
+          <td class="col-hide-compact"><span class="struct-tag ${stc}">${stl}</span></td>
+          <td class="num">${t.r !== null ? t.r.toFixed(2) + '%' : '-'}</td>
+          <td class="num col-hide-compact">${t.a !== null ? t.a.toFixed(2) : '-'}</td>
+          <td class="num col-hide-compact">${t.b !== null ? t.b.toFixed(2) : '-'}</td>
+          <td class="col-hide-compact"><span class="status ${sc}">${t.status === 'running' ? '<span class="pulse-dot"></span>' : ''}${sl}</span></td>
+          <td class="num col-hide-compact" style="color:var(--muted)">${t.time}</td>
+          <td class="param-meta col-hide-compact" title="${t.param}">${t.param}</td>
+          <td class="col-sticky-right col-hide-compact"><div class="row-ops">${ops}</div></td>
+        </tr>`;
+      }).join('') : '<tr><td colspan="9" class="empty-row">暂无符合筛选条件的任务</td></tr>';
+
+      renderChart(list);
+      updateWidthBadge();
+    }
+
+    function startTask(id) { const t = tasks.find(x => x.id === id); if (t) { t.status = 'running'; showToast(`开始预测：${t.name}`); render(); } }
+    function stopTask(id) { const t = tasks.find(x => x.id === id); if (t) { t.status = 'pending'; showToast(`已取消：${t.name}`); render(); } }
+    function delTask(id) { tasks = tasks.filter(x => x.id !== id); selectedIds.delete(id); render(); }
+    function closeDrawer() { document.getElementById('drawerMask').classList.remove('is-open'); }
+    function addTask(run) {
+      const name = document.getElementById('fName').value.trim() || `COE-261222-0${tasks.length + 1}`;
+      tasks.unshift({ id: 'PRD-' + (1101 + tasks.length), name, struct: document.getElementById('fOpening').value, status: run ? 'running' : 'pending', r: null, a: null, b: null, time: '2026-12-22 22:40', param: '内反系数 · B7_DP315_DV2', source: '内反系数' });
+      document.getElementById('fName').value = ''; closeDrawer(); showToast(run ? '已创建并开始预测' : '已保存为待执行'); render();
+    }
+
+    // Resizable split drag logic
+    const resizer = document.getElementById('splitResizer');
+    const sidePanel = document.getElementById('analysisPanel');
+    const appRoot = document.getElementById('appRoot');
+    let dragging = false;
+    resizer.addEventListener('mousedown', e => { dragging = true; resizer.classList.add('is-dragging'); document.body.style.cursor = 'col-resize'; e.preventDefault(); });
+    window.addEventListener('mousemove', e => {
+      if (!dragging) return;
+      const rect = appRoot.getBoundingClientRect();
+      const minRight = rect.width >= 1600 ? 520 : 440;
+      const maxRight = Math.min(1300, rect.width - 520 - 40);
+      const newW = Math.max(minRight, Math.min(maxRight, rect.right - e.clientX - 14));
+      sidePanel.style.width = `${Math.round(newW)}px`;
+      document.getElementById('resizerTip').textContent = `${Math.round(newW)}px (${Math.round(newW / rect.width * 100)}%)`;
+      updateWidthBadge();
+      renderChart(getFiltered());
+    });
+    window.addEventListener('mouseup', () => { if (!dragging) return; dragging = false; resizer.classList.remove('is-dragging'); document.body.style.cursor = ''; });
+    resizer.addEventListener('dblclick', () => { sidePanel.style.width = ''; updateWidthBadge(); renderChart(getFiltered()); showToast('已恢复默认双栏比例'); });
+    window.addEventListener('resize', () => { updateWidthBadge(); renderChart(getFiltered()); });
+
+    // Events
+    ['searchInput', 'rVal', 'aVal', 'bVal'].forEach(id => document.getElementById(id).addEventListener('input', () => { page = 1; render(); }));
+    ['rOp', 'aOp', 'bOp'].forEach(id => document.getElementById(id).addEventListener('change', () => { page = 1; render(); }));
+    document.getElementById('resetFilterBtn').addEventListener('click', () => { ['searchInput','rVal','aVal','bVal'].forEach(id => document.getElementById(id).value = ''); statusFilter = 'all'; page = 1; render(); });
+    document.getElementById('checkAll').addEventListener('change', e => { getFiltered().forEach(t => { if (t.status !== 'running') { if (e.target.checked) selectedIds.add(t.id); else selectedIds.delete(t.id); } }); render(); });
+    document.getElementById('toggleAnalysisBtn').addEventListener('click', () => { appRoot.classList.toggle('is-analysis'); document.getElementById('toggleAnalysisBtn').textContent = appRoot.classList.contains('is-analysis') ? '收起色相图' : '打开色相图'; updateWidthBadge(); });
+    document.getElementById('closeAnalysisBtn').addEventListener('click', () => { appRoot.classList.remove('is-analysis'); document.getElementById('toggleAnalysisBtn').textContent = '打开色相图'; });
+    ['specAMin','specAMax','specBMin','specBMax'].forEach(id => document.getElementById(id).addEventListener('input', () => renderChart(getFiltered())));
+    document.getElementById('clearTargetBtn').addEventListener('click', () => { ['specAMin','specAMax','specBMin','specBMax'].forEach(id => document.getElementById(id).value = ''); renderChart(getFiltered()); });
+    document.getElementById('clearSelBtn').addEventListener('click', () => { selectedIds.clear(); render(); });
+    document.getElementById('newTaskBtn').addEventListener('click', () => document.getElementById('drawerMask').classList.add('is-open'));
+    document.getElementById('batchStartBtn').addEventListener('click', () => showToast('已批量开始'));
+    document.getElementById('batchExportBtn').addEventListener('click', () => showToast(`已导出 ${selectedIds.size} 条 CSV`));
+    document.getElementById('stopAllBtn').addEventListener('click', () => { tasks.forEach(t => { if (t.status === 'running' || t.status === 'queued') t.status = 'pending'; }); showToast('已全部停止'); render(); });
+    document.getElementById('batchDeleteBtn').addEventListener('click', () => { tasks = tasks.filter(t => !selectedIds.has(t.id)); selectedIds.clear(); render(); });
+
+    render();
+  </script>
+</body>
+</html>

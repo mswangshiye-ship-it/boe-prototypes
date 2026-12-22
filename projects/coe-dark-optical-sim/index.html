@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>COE暗态光学仿真系统 · 版本索引</title>
+  <title>COE暗态光学仿真系统 · 版本与方案索引</title>
   <style>
     :root {
       --bg: #f5f7fa;
@@ -26,7 +26,8 @@
     .back { display: inline-block; margin-bottom: 16px; font-size: 13px; color: var(--primary); text-decoration: none; }
     .back:hover { text-decoration: underline; }
     h1 { margin: 0 0 8px; font-size: 26px; font-weight: 600; }
-    .subtitle { margin: 0 0 28px; font-size: 14px; color: var(--muted); }
+    h2 { margin: 32px 0 14px; font-size: 18px; font-weight: 600; }
+    .subtitle { margin: 0 0 24px; font-size: 14px; color: var(--muted); }
     .version-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -37,10 +38,11 @@
     .v-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
     .v-title { display: flex; align-items: center; gap: 10px; }
     .v-tag { padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #e8f3ff; color: var(--primary); }
+    .v-tag--warn { background: #fff7e8; color: #d25f00; border: 1px solid #ffd591; }
     .v-date { font-size: 13px; color: var(--muted); }
     .v-list { margin: 0; padding-left: 20px; font-size: 14px; color: #374151; }
     .v-list li { margin: 4px 0; }
-    .v-actions { display: flex; gap: 10px; }
+    .v-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -62,12 +64,33 @@
   <div class="container">
     <a class="back" href="../../index.html">← 返回 BOE Prototypes 总门户</a>
     <h1>COE暗态光学仿真系统</h1>
-    <p class="subtitle">高保真原型版本历史与变更记录</p>
+    <p class="subtitle">高保真原型版本历史、页面多方案探索与变更记录</p>
 
+    <h2>页面方案探索（评审区）</h2>
     <article class="version-card">
       <div class="v-head">
         <div class="v-title">
-          <span class="v-tag">V1.0</span>
+          <strong>AI正向预测 · 任务列表</strong>
+          <span class="v-tag v-tag--warn">待评审 · 3 套方案</span>
+          <span class="v-date">2026-12-22</span>
+        </div>
+        <div class="v-actions">
+          <a class="btn btn-primary" href="./proposals/forward-task-list/index.html" target="_blank">顶部 Tab 对比预览</a>
+          <a class="btn" href="./proposals/forward-task-list/README.md" target="_blank">对比说明</a>
+        </div>
+      </div>
+      <ul class="v-list">
+        <li>方案 A：全宽表（3 层解耦）+ 渐进式右侧色相分析栏 + 680px 新建宽抽屉（推荐基线）。</li>
+        <li>方案 B：左任务表 + 右实时光学分析面板常驻同屏。</li>
+        <li>方案 C：顶部 4 张 KPI 概览卡 + 卡片/表格双视图切换。</li>
+      </ul>
+    </article>
+
+    <h2>正式主系统版本</h2>
+    <article class="version-card">
+      <div class="v-head">
+        <div class="v-title">
+          <span class="v-tag">V1.0 · 纯骨架</span>
           <span class="v-date">2026-12-22</span>
         </div>
         <div class="v-actions">

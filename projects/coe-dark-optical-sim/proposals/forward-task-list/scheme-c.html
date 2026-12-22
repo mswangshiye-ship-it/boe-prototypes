@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>方案 C · KPI + 卡片/表格 + 色相图抽屉与全量总览 | AI正向预测</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --text: #1d2129;
+      --text-secondary: #4e5969;
+      --muted: #86909c;
+      --border: #e5e6eb;
+      --border-light: #f2f3f5;
+      --primary: #165dff;
+      --primary-hover: #0e42d2;
+      --primary-bg: #e8f3ff;
+      --success: #009a29;
+      --success-bg: #e8ffea;
+      --danger: #f53f3f;
+      --danger-bg: #ffece8;
+      --radius: 8px;
+      --radius-sm: 4px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; cursor: pointer; }
+    .kpi-card:hover { border-color: #94bfff; }
+    .kpi-card.is-active { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(22,93,255,0.12); }
+    .kpi-label { font-size: 12px; color: var(--text-secondary); }
+    .kpi-val { font-size: 22px; font-weight: 600; margin-top: 2px; font-family: var(--mono); }
+    .surface { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .toolbar { padding: 12px 18px; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .toolbar-left, .toolbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .input, .select { height: 30px; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0 10px; font-size: 12px; outline: none; }
+    .seg { display: inline-flex; background: var(--border-light); padding: 2px; border-radius: var(--radius-sm); }
+    .seg button { border: none; background: transparent; height: 26px; padding: 0 10px; border-radius: 3px; font-size: 12px; cursor: pointer; color: var(--text-secondary); }
+    .seg button.is-active { background: #fff; color: var(--primary); font-weight: 500; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+    .btn { height: 30px; padding: 0 12px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: #fff; font-size: 12px; cursor: pointer; white-space: nowrap; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-accent { background: var(--primary-bg); border-color: #bedaff; color: var(--primary); font-weight: 500; }
+    .chip-row { padding: 8px 18px; background: #fcfdff; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; gap: 8px; font-size: 12px; flex-wrap: wrap; }
+    .chip { padding: 2px 10px; border-radius: 999px; border: 1px solid var(--border); background: #fff; cursor: pointer; color: var(--text-secondary); }
+    .chip.is-active { background: var(--primary-bg); border-color: #bedaff; color: var(--primary); font-weight: 500; }
+
+    .card-grid { padding: 16px 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(256px, 1fr)); gap: 14px; }
+    .task-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background: #fff;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .task-card:hover { border-color: #94bfff; box-shadow: 0 4px 12px rgba(22,93,255,0.06); }
+    .task-card.is-focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(22,93,255,0.16); }
+    .tc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .tc-title { font-weight: 600; font-size: 13px; }
+    .tc-tags { display: flex; gap: 5px; margin-top: 4px; align-items: center; flex-wrap: wrap; }
+    .struct-tag { display: inline-flex; padding: 1px 6px; border-radius: 4px; font-size: 11px; border: 1px solid #d9d9d9; background: #f7f8fa; color: #4e5969; }
+    .struct-tag.is-known { background: #e8f3ff; border-color: #bedaff; color: #165dff; }
+    .struct-tag.is-bm { background: #fff7e8; border-color: #ffd591; color: #d25f00; }
+    .spec-pill { font-size: 10.5px; padding: 1px 5px; border-radius: 3px; }
+    .spec-ok { background: var(--success-bg); color: var(--success); }
+    .spec-ng { background: var(--danger-bg); color: var(--danger); }
+    .tc-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: #f7f8fa; padding: 7px; border-radius: 6px; text-align: center; }
+    .tc-m-label { font-size: 10.5px; color: var(--muted); }
+    .tc-m-val { font-size: 13.5px; font-weight: 600; font-family: var(--mono); }
+    .tc-foot { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--muted); border-top: 1px solid var(--border-light); padding-top: 7px; }
+    .status { display: inline-flex; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 500; white-space: nowrap; }
+    .st-completed { background: var(--success-bg); color: var(--success); }
+    .st-running { background: var(--primary); color: #fff; }
+    .st-queued { border: 1px solid #94bfff; color: var(--primary); }
+    .st-pending { background: var(--border-light); color: var(--text-secondary); }
+    .st-failed { background: var(--danger-bg); color: var(--danger); }
+    .pager-bar { padding: 10px 18px; border-top: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-secondary); }
+    .pager-btn { min-width: 26px; height: 26px; border: 1px solid var(--border); border-radius: 4px; background: #fff; cursor: pointer; font-size: 12px; }
+    .pager-btn.is-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border-light); font-size: 12px; }
+    th { background: #f7f8fa; font-weight: 500; color: var(--text-secondary); }
+
+    /* Right slide-over drawer when clicking a card (or clicking "汇总全部点位") */
+    .drawer-mask { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.28); z-index: 50; justify-content: flex-end; }
+    .drawer-mask.is-open { display: flex; }
+    .drawer { width: 520px; max-width: 94vw; height: 100%; background: #fff; display: flex; flex-direction: column; box-shadow: -8px 0 24px rgba(0,0,0,0.14); }
+    .drawer-head { padding: 14px 18px; border-bottom: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 14px 18px; display: flex; flex-direction: column; gap: 12px; }
+    .chart-card { border: 1px solid var(--border); border-radius: 6px; padding: 8px; background: #fff; }
+    .mode-switch { display: inline-flex; background: var(--border-light); padding: 2px; border-radius: 5px; }
+    .mode-switch button { border: none; background: transparent; padding: 4px 10px; font-size: 12px; border-radius: 4px; cursor: pointer; color: var(--text-secondary); }
+    .mode-switch button.is-active { background: #fff; color: var(--primary); font-weight: 500; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+    .mini-list { display: flex; flex-direction: column; gap: 5px; max-height: 220px; overflow-y: auto; }
+    .mini-item { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; border-radius: 4px; background: #f7f8fa; font-size: 12px; cursor: pointer; }
+    .mini-item.is-focus { background: var(--primary-bg); color: var(--primary); font-weight: 500; }
+    .drawer-foot { padding: 12px 18px; border-top: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; }
+  </style>
+</head>
+<body>
+  <section class="kpi-grid" id="kpiGrid"></section>
+
+  <section class="surface">
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <input class="input" id="kw" placeholder="搜索任务名称 / 来源" style="width:180px">
+        <select class="select" id="structFilter">
+          <option value="all">全部结构</option>
+          <option value="known">标准 · 已有开口</option>
+          <option value="unknown">标准 · 未知开口</option>
+          <option value="bmSkip">BM Skip</option>
+        </select>
+        <div class="seg">
+          <button id="viewCardBtn" class="is-active" onclick="setView('card')">卡片视图</button>
+          <button id="viewTableBtn" onclick="setView('table')">表格视图</button>
+        </div>
+      </div>
+      <div class="toolbar-right">
+        <button class="btn btn-accent" onclick="openDrawer('all')">汇总查看全部点位（<span id="allDoneCnt">0</span>）</button>
+        <button class="btn btn-primary" onclick="alert('打开新建正向预测宽抽屉')">＋ 新建预测</button>
+      </div>
+    </div>
+
+    <div class="chip-row">
+      <span style="color:var(--muted)">快捷筛选：</span>
+      <button class="chip is-active" data-spec="all" onclick="setSpecFilter('all')">全部</button>
+      <button class="chip" data-spec="pass" onclick="setSpecFilter('pass')">符合规格</button>
+      <button class="chip" data-spec="fail" onclick="setSpecFilter('fail')">超出规格</button>
+      <span style="margin-left:auto;color:var(--muted);font-size:11px">💡 点击任意卡片，右侧滑出色相图查看该卡片及全部点位分布</span>
+    </div>
+
+    <div id="contentArea"></div>
+
+    <div class="pager-bar">
+      <div style="display:flex;align-items:center;gap:8px">
+        <span id="pagerInfo">共 0 张卡片</span>
+        <select class="select" id="pageSizeSel" style="height:26px;font-size:11px" onchange="pageSize=+this.value;page=1;render()">
+          <option value="8" selected>8 张/页</option>
+          <option value="12">12 张/页</option>
+          <option value="20">20 张/页</option>
+        </select>
+      </div>
+      <div id="pagerBtns" style="display:flex;gap:6px"></div>
+    </div>
+  </section>
+
+  <!-- Slide-over hue chart drawer -->
+  <div class="drawer-mask" id="drawerMask" onclick="if(event.target===this)closeDrawer()">
+    <div class="drawer">
+      <div class="drawer-head">
+        <div>
+          <strong style="font-size:14px" id="drawerTitle">a* / b* 色相图定位</strong>
+          <div style="font-size:11px;color:var(--muted)" id="drawerSub">单卡聚焦 + 全部点位分布同屏</div>
+        </div>
+        <button class="btn" style="height:26px;padding:0 8px" onclick="closeDrawer()">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <div class="mode-switch">
+            <button id="modeSingleBtn" class="is-active" onclick="setDrawerMode('single')">单卡高亮（含背景全量点位）</button>
+            <button id="modeAllBtn" onclick="setDrawerMode('all')">汇总全部点位总览</button>
+          </div>
+          <span style="font-size:11px;color:var(--muted)">虚线框：客户规格</span>
+        </div>
+        <div class="chart-card">
+          <svg id="hueSvg" viewBox="0 0 460 320" width="100%" height="320"></svg>
+        </div>
+        <div style="font-size:12px;font-weight:600;color:var(--text-secondary)">点击点位或下方列表快速切换卡片（<span id="drawerListCnt">0</span> 条已完成）</div>
+        <div class="mini-list" id="drawerList"></div>
+      </div>
+      <div class="drawer-foot">
+        <div style="display:flex;gap:6px">
+          <button class="btn" onclick="stepFocus(-1)">← 上一张</button>
+          <button class="btn" onclick="stepFocus(1)">下一张 →</button>
+        </div>
+        <button class="btn btn-primary" onclick="alert('打开当前卡片完整参数与对比详情')">查看完整详情</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const stMap = { completed: ['完成','st-completed'], running: ['运行中','st-running'], queued: ['排队','st-queued'], pending: ['待执行','st-pending'], failed: ['失败','st-failed'] };
+    const structMap = { known: ['标准 · 已有开口','is-known'], unknown: ['标准 · 未知开口',''], bmSkip: ['BM Skip','is-bm'] };
+    // 18 sample cards to demonstrate pagination + full-point overview
+    const tasks = Array.from({ length: 18 }, (_, i) => {
+      const done = i < 12;
+      const struct = i % 5 === 0 ? 'bmSkip' : (i % 2 === 0 ? 'known' : 'unknown');
+      const status = done ? 'completed' : (i === 12 ? 'running' : i === 13 ? 'queued' : i === 14 ? 'failed' : 'pending');
+      const a = done ? +(-1.7 + (i * 0.24)).toFixed(2) : null;
+      const b = done ? +(-1.9 + ((i * 3) % 10) * 0.26).toFixed(2) : null;
+      const r = done ? +(3.85 + (i % 7) * 0.11).toFixed(2) : null;
+      return {
+        id: `PRD-${1001 + i}`,
+        name: struct === 'bmSkip' ? `COE-BMSKIP-0${i + 1}` : `COE-261022-${String(i + 1).padStart(3, '0')}`,
+        struct, status, r, a, b,
+        param: i % 3 === 0 ? '内反系数 · B7_DP315_DV2' : '手工录入 · MAT-411',
+        time: `10-22 ${String(8 + Math.floor(i / 2)).padStart(2, '0')}:${String((i * 13) % 60).padStart(2, '0')}`
+      };
+    });
+
+    let filterGroup = 'all', specFilter = 'all', view = 'card', page = 1, pageSize = 8;
+    let focusId = 'PRD-1001', drawerMode = 'single';
+
+    const inSpec = t => (t.a === null || t.b === null) ? null : (t.a >= -1.2 && t.a <= 0.6 && t.b >= -1.8 && t.b <= 0.4);
+    function labToSrgb(L, a, b) {
+      const y = (L + 16) / 116, x = a / 500 + y, z = y - b / 200;
+      const f = v => (v * v * v > 0.008856 ? v * v * v : (v - 16 / 116) / 7.787);
+      const X = 0.95047 * f(x), Y = f(y), Z = 1.08883 * f(z);
+      const g = c => { c = Math.max(0, Math.min(1, c)); c = c > 0.0031308 ? 1.055 * Math.pow(c, 1/2.4) - 0.055 : 12.92 * c; return Math.round((c * 0.42 + 0.58) * 255); };
+      return [g(X*3.2406 - Y*1.5372 - Z*0.4986), g(-X*0.9689 + Y*1.8758 + Z*0.0415), g(X*0.0557 - Y*0.2040 + Z*1.0570)];
+    }
+    const bgUrl = (() => {
+      const c = document.createElement('canvas'); c.width = 120; c.height = 90;
+      const ctx = c.getContext('2d'), img = ctx.createImageData(120, 90);
+      for (let py = 0; py < 90; py++) for (let px = 0; px < 120; px++) {
+        const [r, g, b] = labToSrgb(75, (-3 + px/119*6)*18, (3 - py/89*6)*18);
+        const i = (py*120+px)*4; img.data[i]=r; img.data[i+1]=g; img.data[i+2]=b; img.data[i+3]=255;
+      }
+      ctx.putImageData(img, 0, 0); return c.toDataURL();
+    })();
+
+    function setView(v) { view = v; document.getElementById('viewCardBtn').classList.toggle('is-active', v === 'card'); document.getElementById('viewTableBtn').classList.toggle('is-active', v === 'table'); render(); }
+    function setGroup(g) { filterGroup = g; page = 1; render(); }
+    function setSpecFilter(s) {
+      specFilter = s; page = 1;
+      document.querySelectorAll('.chip').forEach(c => c.classList.toggle('is-active', c.dataset.spec === s));
+      render();
+    }
+    function setDrawerMode(m) {
+      drawerMode = m;
+      document.getElementById('modeSingleBtn').classList.toggle('is-active', m === 'single');
+      document.getElementById('modeAllBtn').classList.toggle('is-active', m === 'all');
+      renderDrawer();
+    }
+    function openDrawer(mode, id) {
+      if (id) focusId = id;
+      drawerMode = mode;
+      document.getElementById('modeSingleBtn').classList.toggle('is-active', mode === 'single');
+      document.getElementById('modeAllBtn').classList.toggle('is-active', mode === 'all');
+      document.getElementById('drawerMask').classList.add('is-open');
+      renderDrawer();
+    }
+    function closeDrawer() { document.getElementById('drawerMask').classList.remove('is-open'); }
+    function stepFocus(dir) {
+      const doneList = getFiltered().filter(t => t.a !== null);
+      if (!doneList.length) return;
+      const idx = doneList.findIndex(t => t.id === focusId);
+      focusId = doneList[(idx + dir + doneList.length) % doneList.length].id;
+      renderDrawer(); render();
+    }
+
+    function getFiltered() {
+      const kw = document.getElementById('kw').value.trim().toLowerCase();
+      const sf = document.getElementById('structFilter').value;
+      return tasks.filter(t => {
+        if (kw && !t.name.toLowerCase().includes(kw) && !t.param.toLowerCase().includes(kw)) return false;
+        if (sf !== 'all' && t.struct !== sf) return false;
+        if (filterGroup === 'active' && !['running','queued'].includes(t.status)) return false;
+        if (filterGroup === 'completed' && t.status !== 'completed') return false;
+        if (filterGroup === 'failed' && t.status !== 'failed') return false;
+        if (specFilter === 'pass' && inSpec(t) !== true) return false;
+        if (specFilter === 'fail' && inSpec(t) !== false) return false;
+        return true;
+      });
+    }
+
+    function renderDrawer() {
+      const doneList = getFiltered().filter(t => t.a !== null);
+      const cur = doneList.find(t => t.id === focusId) || doneList[0];
+      if (cur) focusId = cur.id;
+      document.getElementById('drawerTitle').textContent = drawerMode === 'all' ? `汇总全部点位色相图（${doneList.length} 条）` : `卡片色相图定位 · ${cur ? cur.name : '无完成结果'}`;
+      document.getElementById('drawerListCnt').textContent = doneList.length;
+
+      const x0 = 34, y0 = 16, w = 406, h = 276;
+      const xS = v => x0 + ((v + 3) / 6) * w, yS = v => y0 + h - ((v + 3) / 6) * h;
+      let svg = `<image href="${bgUrl}" x="${x0}" y="${y0}" width="${w}" height="${h}" preserveAspectRatio="none"/>
+        <rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="none" stroke="#c9cdd4"/>
+        <rect x="${xS(-1.2)}" y="${yS(0.4)}" width="${xS(0.6)-xS(-1.2)}" height="${yS(-1.8)-yS(0.4)}" fill="rgba(22,93,255,0.08)" stroke="#165dff" stroke-width="1.5" stroke-dasharray="5 3"/>`;
+      doneList.forEach(t => {
+        const isCur = cur && t.id === cur.id;
+        const ok = inSpec(t);
+        const fill = drawerMode === 'single' ? (isCur ? '#165dff' : 'rgba(78,89,105,0.45)') : (ok ? '#00b42a' : '#f53f3f');
+        const r = isCur ? 8 : 5.5;
+        svg += `<circle cx="${xS(t.a)}" cy="${yS(t.b)}" r="${r}" fill="${fill}" stroke="#fff" stroke-width="${isCur ? 2.2 : 1.3}" style="cursor:pointer" onclick="focusId='${t.id}';renderDrawer();render()"><title>${t.name} | R:${t.r}% a*:${t.a} b*:${t.b}</title></circle>`;
+        if (isCur || drawerMode === 'all') {
+          svg += `<text x="${xS(t.a)+8}" y="${yS(t.b)+3}" font-size="${isCur ? 10.5 : 9}" font-weight="${isCur ? 600 : 400}" fill="#1d2129">${t.name.replace('COE-261022-','#')}</text>`;
+        }
+      });
+      document.getElementById('hueSvg').innerHTML = svg;
+      document.getElementById('drawerList').innerHTML = doneList.map(t => {
+        const ok = inSpec(t);
+        return `<div class="mini-item ${cur && t.id === cur.id ? 'is-focus' : ''}" onclick="focusId='${t.id}';renderDrawer();render()">
+          <span>${t.name} <span class="spec-pill ${ok ? 'spec-ok' : 'spec-ng'}">${ok ? '达标' : '超规'}</span></span>
+          <span style="font-family:var(--mono);font-size:11px">a* ${t.a.toFixed(2)} / b* ${t.b.toFixed(2)}</span>
+        </div>`;
+      }).join('');
+    }
+
+    function render() {
+      const kpis = [
+        { id: 'all', label: '全部任务', val: tasks.length, color: '#1d2129' },
+        { id: 'active', label: '运行与排队', val: tasks.filter(t => ['running','queued'].includes(t.status)).length, color: '#165dff' },
+        { id: 'completed', label: '完成（可进色相图）', val: tasks.filter(t => t.status === 'completed').length, color: '#009a29' },
+        { id: 'failed', label: '失败 / 待重试', val: tasks.filter(t => t.status === 'failed').length, color: '#f53f3f' },
+      ];
+      document.getElementById('kpiGrid').innerHTML = kpis.map(k => `<div class="kpi-card ${filterGroup === k.id ? 'is-active' : ''}" onclick="setGroup('${k.id}')"><div class="kpi-label">${k.label}</div><div class="kpi-val" style="color:${k.color}">${k.val}</div></div>`).join('');
+
+      const list = getFiltered();
+      document.getElementById('allDoneCnt').textContent = list.filter(t => t.a !== null).length;
+      const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+      if (page > totalPages) page = totalPages;
+      const slice = list.slice((page - 1) * pageSize, page * pageSize);
+
+      document.getElementById('pagerInfo').textContent = `共 ${list.length} 张卡片 · 第 ${page}/${totalPages} 页`;
+      document.getElementById('pagerBtns').innerHTML = Array.from({ length: totalPages }, (_, i) => i + 1).map(p => `<button class="pager-btn ${p === page ? 'is-active' : ''}" onclick="page=${p};render()">${p}</button>`).join('');
+
+      const area = document.getElementById('contentArea');
+      if (view === 'card') {
+        area.innerHTML = `<div class="card-grid">${slice.map(t => {
+          const ok = inSpec(t);
+          const specBadge = ok === true ? '<span class="spec-pill spec-ok">符合规格</span>' : ok === false ? '<span class="spec-pill spec-ng">超规</span>' : '';
+          return `<div class="task-card ${t.id === focusId ? 'is-focus' : ''}" onclick="openDrawer('single','${t.id}')">
+            <div class="tc-head">
+              <div><div class="tc-title">${t.name}</div><div class="tc-tags"><span class="struct-tag ${structMap[t.struct][1]}">${structMap[t.struct][0]}</span>${specBadge}</div></div>
+              <span class="status ${stMap[t.status][1]}">${stMap[t.status][0]}</span>
+            </div>
+            <div class="tc-metrics">
+              <div><div class="tc-m-label">R(%)</div><div class="tc-m-val">${t.r !== null ? t.r.toFixed(2) : '-'}</div></div>
+              <div><div class="tc-m-label">a*</div><div class="tc-m-val">${t.a !== null ? t.a.toFixed(2) : '-'}</div></div>
+              <div><div class="tc-m-label">b*</div><div class="tc-m-val">${t.b !== null ? t.b.toFixed(2) : '-'}</div></div>
+            </div>
+            <div class="tc-foot"><span>${t.time}</span><span style="color:var(--primary)">点击查看色相图 →</span></div>
+          </div>`;
+        }).join('')}</div>`;
+      } else {
+        area.innerHTML = `<table><thead><tr><th>任务名称</th><th>结构类型</th><th>R(%)</th><th>a*</th><th>b*</th><th>状态</th><th>参数</th></tr></thead><tbody>${slice.map(t => `<tr style="cursor:pointer" onclick="openDrawer('single','${t.id}')"><td style="font-weight:500">${t.name}</td><td><span class="struct-tag ${structMap[t.struct][1]}">${structMap[t.struct][0]}</span></td><td>${t.r ?? '-'}</td><td>${t.a ?? '-'}</td><td>${t.b ?? '-'}</td><td><span class="status ${stMap[t.status][1]}">${stMap[t.status][0]}</span></td><td style="color:var(--text-secondary)">${t.param}</td></tr>`).join('')}</tbody></table>`;
+      }
+    }
+    document.getElementById('kw').addEventListener('input', () => { page = 1; render(); });
+    document.getElementById('structFilter').addEventListener('change', () => { page = 1; render(); });
+    render();
+  </script>
+</body>
+</html>

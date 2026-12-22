@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>方案对比 · AI正向预测 - 任务列表</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    body { display: flex; flex-direction: column; background: #f5f7fa; }
+    .topbar {
+      height: 54px;
+      padding: 0 20px;
+      background: #fff;
+      border-bottom: 1px solid #e5e6eb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    .left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .back {
+      font-size: 13px;
+      color: #4e5969;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .back:hover { color: #165dff; }
+    .divider { width: 1px; height: 16px; background: #e5e6eb; }
+    .page-title { font-size: 14px; font-weight: 600; color: #1d2129; white-space: nowrap; }
+    .status-badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fff7e8;
+      color: #d25f00;
+      border: 1px solid #ffd591;
+      white-space: nowrap;
+    }
+    .tabs { display: flex; align-items: center; gap: 6px; }
+    .tab-btn {
+      height: 32px;
+      padding: 0 14px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #4e5969;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn:hover { background: #f2f3f5; }
+    .tab-btn.is-active { background: #e8f3ff; color: #165dff; font-weight: 600; border-color: #bedaff; }
+    .open-raw {
+      font-size: 12px;
+      color: #165dff;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .open-raw:hover { text-decoration: underline; }
+    .desc-bar {
+      padding: 8px 20px;
+      background: #fcfdff;
+      border-bottom: 1px solid #e5e6eb;
+      font-size: 12px;
+      color: #4e5969;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    iframe { flex: 1; width: 100%; border: none; background: #f5f7fa; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="left">
+      <a class="back" href="../../index.html">← 返回项目</a>
+      <span class="divider"></span>
+      <span class="page-title">AI正向预测 · 任务列表（多方案对比）</span>
+      <span class="status-badge">待评审</span>
+    </div>
+    <nav class="tabs">
+      <button class="tab-btn is-active" data-key="a">方案 A · 全宽+渐进双栏</button>
+      <button class="tab-btn" data-key="b">方案 B · 常驻左表右图</button>
+      <button class="tab-btn" data-key="c">方案 C · KPI+卡片/列表</button>
+    </nav>
+    <a class="open-raw" id="rawLink" href="./scheme-a.html" target="_blank">单独新窗口打开 ↗</a>
+  </header>
+  <div class="desc-bar">
+    <span id="descText">默认 100% 全宽任务表（3 层解耦：主操作头 / 筛选与独立批量条 / 表格），点击「打开色相图」右侧滑出分析栏；新建打开 680px 宽抽屉。</span>
+    <a href="./README.md" target="_blank" style="color:#165dff;text-decoration:none">查看方案对比说明 →</a>
+  </div>
+  <iframe id="previewFrame" src="./scheme-a.html"></iframe>
+
+  <script>
+    const meta = {
+      a: { src: './scheme-a.html', desc: '推荐基线：默认 100% 全宽任务表（3 层解耦：主操作头 / 筛选与独立批量条 / 表格），点击「打开色相图」右侧滑出分析栏；新建打开 680px 宽抽屉。' },
+      b: { src: './scheme-b.html', desc: '分析优先：左任务表 + 右实时光学分析面板常驻同屏，点击任意行高亮并同步更新指标卡、规格判定与色坐标散点。' },
+      c: { src: './scheme-c.html', desc: '巡检优先：顶部 4 张可点击 KPI 概览卡快速筛选状态，下方支持卡片视图与表格视图一键切换。' },
+    };
+    const buttons = document.querySelectorAll('.tab-btn');
+    const frame = document.getElementById('previewFrame');
+    const descText = document.getElementById('descText');
+    const rawLink = document.getElementById('rawLink');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.key;
+        buttons.forEach(b => b.classList.toggle('is-active', b === btn));
+        frame.src = meta[key].src;
+        descText.textContent = meta[key].desc;
+        rawLink.href = meta[key].src;
+      });
+    });
+  </script>
+</body>
+</html>
