@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>COE暗态光学仿真系统 · 版本索引</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --text: #1d2129;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #165dff;
+      --primary-hover: #0e42d2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 920px; margin: 0 auto; padding: 36px 24px 64px; }
+    .back { display: inline-block; margin-bottom: 16px; font-size: 13px; color: var(--primary); text-decoration: none; }
+    .back:hover { text-decoration: underline; }
+    h1 { margin: 0 0 8px; font-size: 26px; font-weight: 600; }
+    .subtitle { margin: 0 0 28px; font-size: 14px; color: var(--muted); }
+    .version-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+    .v-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+    .v-title { display: flex; align-items: center; gap: 10px; }
+    .v-tag { padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #e8f3ff; color: var(--primary); }
+    .v-date { font-size: 13px; color: var(--muted); }
+    .v-list { margin: 0; padding-left: 20px; font-size: 14px; color: #374151; }
+    .v-list li { margin: 4px 0; }
+    .v-actions { display: flex; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: #fff;
+    }
+    .btn:hover { background: #f9fafb; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="../../index.html">← 返回 BOE Prototypes 总门户</a>
+    <h1>COE暗态光学仿真系统</h1>
+    <p class="subtitle">高保真原型版本历史与变更记录</p>
+
+    <article class="version-card">
+      <div class="v-head">
+        <div class="v-title">
+          <span class="v-tag">V1.0</span>
+          <span class="v-date">2026-12-22</span>
+        </div>
+        <div class="v-actions">
+          <a class="btn btn-primary" href="./prototypes/COE暗态光学仿真系统_V1.0.html" target="_blank">在线预览 V1.0</a>
+          <a class="btn" href="./CHANGELOG.md" target="_blank">完整变更记录</a>
+          <a class="btn" href="./chat-logs/2026-12-22_V1.0.md" target="_blank">原始对话</a>
+        </div>
+      </div>
+      <ul class="v-list">
+        <li>基于 BOE 业务模板「基础页面架构 · 侧边导航（side-blue）」生成离线单文件高保真原型。</li>
+        <li>配置系统名称为「COE暗态光学仿真系统」（自动后置 BOE AI+ 标识）。</li>
+        <li>按管理员完整视图配置侧边导航：首页、监控看板、任务中心、AI正向预测（任务列表、暂定）、AI反向预测（任务列表、暂定）、资源库（彩膜数据库、反射率库、内反系数库）。</li>
+        <li>预留角色权限控制（<code>data-user-role="rd"</code> 时自动隐藏监控看板与任务中心）。</li>
+      </ul>
+    </article>
+  </div>
+</body>
+</html>
