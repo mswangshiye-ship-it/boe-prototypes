@@ -654,3 +654,65 @@ shared/
 
 ### 用户
 先将以上对话内容和输出物推送到仓库，还想将目前AI正向预测 · 任务列表（多方案对比）做一个版本管理说明，每个版本对应的修改内容也需要记录，如何规划，先讨论，明天我换电脑的话，想继续在这个方案上做修改，如何做，先讨论
+
+### 助手
+已将**全部输出物 + 完整原始对话**推送到 GitHub（commit `4c8affe`）：
+- **在线总门户**：https://mswangshiye-ship-it.github.io/boe-prototypes/
+- **任务列表多方案对比页**：https://mswangshiye-ship-it.github.io/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/
+- **完整原始对话归档**（20 轮，41 KB）：[2026-12-22_forward-task-list_方案讨论.md](file:///d:/AI项目/boe-prototypes/projects/coe-dark-optical-sim/chat-logs/2026-12-22_forward-task-list_方案讨论.md)
+
+---
+
+### 讨论 1：如何给「多方案对比」做版本管理与修改记录？
+
+主系统有自己的正式版本（`V1.0`、`V1.1`），而**单个页面的方案探索期**迭代很频繁，建议用一套独立的**轻量方案版本号（`P1.0`、`P1.1`、`P1.2`）**来管理，避免和主系统版本混淆：
+
+1. **在 `proposals/forward-task-list/README.md` 顶部增加「方案变更日志」**：
+   ```markdown
+   ## 方案变更记录
+   | 版本 | 日期 | 修改范围 | 修改内容 | 关联对话 |
+   | --- | --- | --- | --- | --- |
+   | P1.4 | 2026-12-22 | A / B | 色相图自适应拉宽铺满、新增 -3~3 小字号坐标轴、项目标识改为紧凑标签 | `2026-12-22_forward-task-list_方案讨论.md` |
+   | P1.3 | 2026-12-22 | A / B | 右侧客户规格改为单行 `a* [最小]~[最大] b* [最小]~[最大]` | 同上 |
+   | P1.2 | 2026-12-22 | A / B | 列表状态筛选下拉框升级为带实时计数角标的 Tab 切换 | 同上 |
+   | P1.1 | 2026-12-22 | A / B / C | 方案 A 实现 `clamp(440px,46vw,880px)` 可拖拽双栏；方案 B/C 对齐 V2.1 | 同上 |
+   | P1.0 | 2026-12-22 | A / B / C | 初始化 3 套方案与顶部 Tab 对比页 | 同上 |
+   ```
+2. **是否需要保留历史 `scheme-a_P1.0.html` 文件？**
+   - **不建议**复制多份 HTML 快照（文件会很快变乱）。
+   - 用 **Git 历史 + `README.md` 变更表** 记录即可：需要回溯旧版时，按 commit 或 Git 标签（如 `ftl-p1.0`）随时能还原；平时目录里永远只有干净的 `scheme-a.html` / `scheme-b.html` / `scheme-c.html`。
+3. **顶部 Tab 对比页 `index.html`**：
+   - 在标题旁加一个轻量版本徽标（如 `P1.4 · 待评审`），评审时一眼就知道现在看的是不是最新版。
+
+---
+
+### 讨论 2：明天换电脑后，怎么继续在这个方案上修改？
+
+只需要 **3 步**：
+
+1. **新电脑拉取仓库**：
+   - 首次在这台电脑使用：
+     ```bash
+     git clone https://github.com/mswangshiye-ship-it/boe-prototypes.git
+     cd boe-prototypes
+     ```
+   - 如果之前已经克隆过：
+     ```bash
+     git pull origin main
+     ```
+2. **在新电脑开一个新对话，发这一句「接力口令」即可**：
+   > 「先读 `boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/` 下的 `README.md` 和 `scheme-a/b/c.html`，我们继续修改 AI正向预测-任务列表的方案 A/B/C。」
+   - AI 读完 `README.md` 的变更记录和代码，就能 **100% 无缝接上今天的全部进度和设计规范**（需要看历史讨论细节时，让它同时读 `chat-logs/2026-12-22_forward-task-list_方案讨论.md` 即可）。
+3. **明天改完收工前**：
+   - 发一句 **「同步到仓库」**，自动递增方案版本号（如 `P1.5`）、追加修改记录、导出新对话并 `git push`，后天再换回这台电脑只需 `git pull`。
+
+---
+
+如果觉得这套 **`P1.x` 方案版本管理 + 接力口令** 合适，告诉我一声，我可以直接帮你把 `P1.0 ~ P1.4` 变更表补进 [proposals/forward-task-list/README.md](file:///d:/AI项目/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/README.md)，并在对比页 [index.html](file:///d:/AI项目/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/index.html) 加上 `P1.4` 徽标后推送。
+
+---
+
+## Turn 21 （2026-12-22T15:07:28Z）
+
+### 用户
+可以，并且将如何给「多方案对比」做版本管理与修改记录？与明天换电脑后，怎么继续在这个方案上修改？同步推送

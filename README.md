@@ -41,9 +41,14 @@ boe-prototypes/
 
 ## 标准迭代与同步工作流
 
-### 节点 A：单页面方案探索
+### 节点 A：单页面方案探索（轻量版本号 `P1.x`）
 - 在 `projects/<项目>/proposals/<page-id>/` 下产出方案 A / B / C 轻量可交互 HTML 与顶部 Tab 对比页 `index.html`。
+- 方案探索期使用独立版本号 `P1.0 / P1.1 / P1.2...`，不与主系统正式版本（`V1.0 / V1.1`）混淆；修改记录维护在对应 `proposals/<page-id>/README.md` 变更表中，历史版本通过 Git 历史/标签（如 `ftl-p1.4`）回溯。
 - 同步完整原始对话到 `chat-logs/YYYY-MM-DD_<page-id>_方案讨论.md`，推送后即可通过 GitHub Pages 在线体验对比。
+
+### 换电脑接力修改某个方案
+在新电脑执行 `git pull origin main`（首次用 `git clone`）后，开新对话发送：
+> 「先读 `boe-prototypes/projects/<项目>/proposals/<page-id>/` 下的 `README.md` 和 `scheme-a/b/c.html`，我们继续修改该页面的方案。」
 
 ### 节点 B：方案定稿合入主系统
 - 在 `proposals/<page-id>/README.md` 与对比页标记最终采纳方案（历史方案保留不删）。
