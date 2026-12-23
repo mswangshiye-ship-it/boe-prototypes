@@ -1,6 +1,6 @@
 # AI正向预测 · 任务列表（`forward-task-list`）方案对比
 
-- **当前方案版本**：`P1.8`（`待评审`）
+- **当前方案版本**：`P1.8`（`✅ 已采纳方案 A → 合入 V1.1`）
 - **对应需求**：`M2_AI正向预测_信息架构与核心流程重构方案.md`、`AICOE云端平台_原型_V2.1.html`
 - **在线切换对比**：[`index.html`](./index.html)（顶部 Tab 切换方案 A / B / C / 交互规则表 / 交互与状态规范）
 - **交互规则与状态交付**：[`interaction-table.html`](./interaction-table.html)（可下载 CSV/MD/PDF） ｜ [`INTERACTION_SPEC.md`](./INTERACTION_SPEC.md) ｜ [`states-spec.html`](./states-spec.html)
@@ -40,8 +40,8 @@
 3. **改完收工前同步**：
    - 发一句 **「同步到仓库」**，递增 `P1.x` 版本号、追加本文件变更表、导出完整对话并 `git push origin main --tags`。
 
-## 评审结论（待填写）
+## 评审结论（已定稿）
 
-- **最终采纳方案**：待确定
-- **微调需求**：待讨论
-- **合入目标版本**：`COE暗态光学仿真系统_V1.1.html`
+- **最终采纳方案**：✅ **方案 A（`P1.8`）**
+- **历史方案留档**：`scheme-a.html` / `scheme-b.html` / `scheme-c.html` 冻结为历史评审档案，后续改动以主系统 `prototypes/COE暗态光学仿真系统_V1.1.html` 为唯一源头
+- **合入目标版本**：[`../../prototypes/COE暗态光学仿真系统_V1.1.html`](../../prototypes/COE暗态光学仿真系统_V1.1.html)（Tag: `coe-v1.1`）

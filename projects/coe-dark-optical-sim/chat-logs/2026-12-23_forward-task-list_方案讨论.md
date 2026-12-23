@@ -836,4 +836,68 @@ proposals/forward-task-list/
 ### 用户
 同步到仓库
 
+### 助手
+已同步推送 **`P1.8`** 到 GitHub（SSH 免密推送成功）：
+
+- **提交与标签**：`main`（`2828c06..abe0b42`）｜新标签 **`ftl-p1.8`**
+- **本次更新文件**：
+  - [scheme-a.html](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/scheme-a.html)（嵌入 V2.1 对比详情页与新建预测右抽屉 + 色相图高度自适应增高）
+  - [index.html](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/index.html)（顶部版本徽标更新为 `P1.8 · 待评审`）
+  - [README.md](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/README.md)（已追加 `P1.8` 变更记录）
+  - [2026-12-23_forward-task-list_方案讨论.md](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/chat-logs/2026-12-23_forward-task-list_方案讨论.md)（已导出 25 轮完整对话）
+- **在线预览**（GitHub Pages 约 1 分钟后生效）：
+  - https://mswangshiye-ship-it.github.io/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/
+
+---
+
+## Turn 26 （2026-12-23T07:23:39Z）
+
+### 用户
+目前已经确定方案A的内容和交互方案，我接下来如何合入到原型中，我担心的点是后续做完原型后，有修改的点，是怎么修改，不影响主支线原型？先讨论
+
+### 助手
+你担心的「**改坏主线 / 改完没法回退 / 影响其他页面**」完全可以靠下面这套规则彻底规避——其实你现在的仓库结构（`prototypes/` + `proposals/` + Git tag）就是专门为这个设计的：
+
+---
+
+### 一、合入 `COE暗态光学仿真系统_V1.1.html` 的 3 步流程
+
+1. **保留 `V1.0` 不动，复制生成 `V1.1`**
+   - `COE暗态光学仿真系统_V1.0.html` 永久保留为「纯骨架历史快照」；
+   - 复制出 `prototypes/COE暗态光学仿真系统_V1.1.html`，把 **方案 A（`P1.8`）** 嵌入侧边栏 **`AI正向预测 → 任务列表`** 对应的内容区容器。
+2. **做好作用域隔离（防污染其他页面）**
+   - 把方案 A 中的全局样式（如 `table`、`th`、`td`、`.btn`）统一收口到 **`.page-forward-task-list`** 命名空间下；
+   - 弹窗/抽屉/色板 Popover 使用页面专属 ID（如 `ftl-drawerMask`、`ftl-colorPop`），并保留明确的 `<!-- PAGE: forward-task-list START/END -->` 注释标记。
+3. **同步更新台账并打标签**
+   - `proposals/forward-task-list/README.md` 评审结论改为：`✅ 已采纳：方案 A（P1.8）→ 合入 V1.1`；
+   - `CHANGELOG.md` 追加 `V1.1` 记录；项目 `index.html` 新增 `V1.1` 在线预览入口；打标签 **`coe-v1.1`**。
+
+---
+
+### 二、后续合入完又想改，怎么做到「不影响主支线原型」？
+
+1. **明确「唯一源头」，避免双头维护**
+   - **合入前**：`proposals/forward-task-list/scheme-a.html` 是唯一源头；
+   - **合入后**：`prototypes/COE暗态光学仿真系统_V1.x.html` 是正式源头；`proposals/forward-task-list/` 冻结为**历史评审档案**（不再同步双写，也随时能回溯当时 A/B/C 怎么选的）。
+2. **后续修改分 3 种安全做法**：
+   - **小改微调**（文案/小样式/小交互）：基于上一个稳定版本复制升级（`V1.1 → V1.2`），或改完打新 tag；**上一个稳定版快照永远冻结可随时打开对比**。
+   - **单页试错 / 大重构**：新开 `proposals/forward-task-list-v2/` 做轻量方案探索，**完全不碰主系统 `V1.1`**，评审定稿后再一次性合入 `V1.x`。
+   - **跨多页大改版**（如整体换导航/视觉体系）：临时拉一条 Git 分支（如 `feat/v2.0`），`main` 分支继续稳稳服务 GitHub Pages 在线稳定演示，验收通过再合回 `main`。
+
+---
+
+### 三、合入前顺手确认
+
+如果你认可这套机制，回复 **「开始合入 V1.1」**，我就先读取 `COE暗态光学仿真系统_V1.0.html` 的内容区结构，把方案 A 安全隔离后合入并生成 **`COE暗态光学仿真系统_V1.1.html`**，在浏览器里验证侧边栏切换、拖拽双栏、画笔标记、对比详情页和新建右抽屉均正常。
+
+---
+
+## Turn 27 （2026-12-23T07:31:05Z）
+
+### 用户
+开始合入 V1.1
+
+### 助手
+已生成 [COE暗态光学仿真系统_V1.1.html](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/prototypes/COE暗态光学仿真系统_V1.1.html)（保留 `V1.0` 原封不动，方案 A 的全部 CSS/JS 已做作用域隔离并挂载到 `AI正向预测 → 任务列表` 路由），正在浏览器中验证与 BOE 侧栏、页签、抽屉及对比详情页的联动效果。
+
 ---
