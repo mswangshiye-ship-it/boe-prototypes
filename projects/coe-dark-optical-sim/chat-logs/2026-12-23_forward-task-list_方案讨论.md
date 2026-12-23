@@ -589,4 +589,95 @@ V2.1 的 `bindChartHover` 实际上是 **点位 ↔ 点位旁短标签 ↔ 下�
 ### 用户
 不做更改，先同步到仓库
 
+### 助手
+已递增至 **`P1.5`**、更新 [README.md](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/README.md) 与 [index.html](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/index.html)、导出 16 轮完整对话至 [2026-12-23_forward-task-list_方案讨论.md](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/chat-logs/2026-12-23_forward-task-list_方案讨论.md)，并完成本地提交（`19c5e22`）与标签 `ftl-p1.5`。正在推送到 GitHub，完成后立即通知你。
+
+### 助手
+本地同步已全部完成，推送到 GitHub 时需要你本机完成一次 HTTPS 账号认证：
+
+### 已完成本地提交（`19c5e22` · 标签 `ftl-p1.5`）
+- [README.md](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/README.md)：当前版本递增至 **`P1.5`**，已追加本轮完整变更记录。
+- [index.html](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/index.html)：顶部版本徽标更新为 **`P1.5 · 待评审`**。
+- [scheme-a.html](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/scheme-a.html) / [scheme-b.html](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/scheme-b.html)：包含本轮全部已验证交互。
+- [2026-12-23_forward-task-list_方案讨论.md](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/chat-logs/2026-12-23_forward-task-list_方案讨论.md)：已导出 16 轮完整原始对话。
+
+### 待完成推送（需本机 GitHub 凭据）
+由于推送时提示 `Username for 'https://github.com':`，当前环境未配置 GitHub 登录凭据（且 HTTP/2 偶发断连），请在你自己的终端执行以下命令并按提示输入 GitHub 账号 / Personal Access Token 即可完成推送：
+
+```bash
+cd /Users/wy/Downloads/项目/boe-prototypes
+git -c http.version=HTTP/1.1 push origin main --tags
+```
+
+推送成功后，GitHub Pages 链接会自动更新为 `P1.5`。后续需要继续调整跨页多选或其它交互时随时告诉我。
+
+---
+
+## Turn 17 （2026-12-23T06:30:09Z）
+
+### 用户
+目前布局、列表与色相图的交互细节已经调整完成，我希望将讨论最后定的交互细节规则说明也需要记录下来：
+后续整合后也需要给产品和开发有看：优化点、交互细节规则、交互状态说明、组件状态的说明和示意，我需要怎么做，先讨论
+
+### 助手
+非常适合现在沉淀一份**「交互规范与状态交付包」**，刚好卡在「方案细节刚敲定、准备合入主系统并交给产品/开发评审」的节点。
+
+建议用 **「1 份结构化规则文档 + 1 张可视化状态示意页」** 的轻量组合，以后其他页面（如 AI 反向优化）也能直接复用这套模板：
+
+---
+
+### 一、文件存放与形态规划
+
+直接放在当前方案目录下，和 `README.md`、`scheme-a/b/c.html` 放一起：
+
+```text
+proposals/forward-task-list/
+├── index.html                  # 对比页（可在顶部 Tab 新增「交互与状态规范」入口）
+├── README.md                   # 方案版本变更台账（P1.x）
+├── scheme-a.html / b / c.html  # 可交互原型
+├── INTERACTION_SPEC.md         # 【新增】给产品/开发/测试看的正式交互规则文档
+└── states-spec.html            # 【新增·可选】可视化组件与页面状态示意板（免手动构造数据）
+```
+
+> **为什么同时要 `INTERACTION_SPEC.md` 和 `states-spec.html`？**
+> - **Markdown 文档**：适合发给产品/开发做评审、写验收用例、追溯「为什么这么改」；
+> - **状态示意页**：开发最怕「某个异常态/空态/重合点态我得自己造数据才能看到」。把关键组件的各种状态直接用真实 HTML/CSS 并排铺在一页上，开发一眼就能抄样式和边界表现。
+
+---
+
+### 二、`INTERACTION_SPEC.md` 推荐的 6 章结构
+
+1. **优化点总览（Before vs After）**
+   - 对比 `V2.1` 基线与当前 `P1.5`，用表格列出每一项优化点：**原痛点 → 调整方案 → 收益**（方便产品评审和向上汇报）。
+2. **布局与响应式边界规则**
+   - 默认双栏比例 `clamp(440px, 46vw, 880px)`、拖拽范围（Min 440/520px，Max 1300px）、左表硬保底 520px 与极简列切换阈值（`< 680px`）、色相图容器自适应重绘、单行客户规格输入。
+3. **交互细节规则（按功能拆解，可直接转开发需求）**
+   - **列表勾选与状态分流**：全 5 态可勾 / 点击行切换热区避让、完成行色点 vs 非完成行仅管理、表头全选范围与半选态；
+   - **批量操作栏规则**：`批量开始 / 批量暂停 / 批量导出 / 删除所选` 的按需显隐公式、状态映射表、跳过运行中提示规则；
+   - **色相图色彩与标记规则**：V2.1 5 色 Token 表、默认石墨灰、取消勾选清除自定义色、双/三入口 Popover、重合点拼色合并与分列换色、连续画笔模式（再次点击同色回灰、`Esc` 退出）；
+   - **Hover 三向联动与 Tooltip**：点位 ↔ 短标签 ↔ 下方图例 ↔ 表格行高亮与降噪规则；
+   - **导出与查看详情入口**：`查看已标记详情 (N)` 与 `查看对比详情` 的启用条件与范围。
+4. **页面与交互状态说明矩阵**
+   - 用一张大表覆盖：初始态、仅勾选完成、混合勾选、仅勾选非完成（空图遮罩）、无已标记（按钮禁用）、画笔激活态、重合点态、客户规格已应用/未设置态等 → **触发条件 / 视觉表现 / 文案 / 可执行动作**。
+5. **组件状态说明**
+   - 逐个定义：表格行（默认/悬停/选中/联动高亮）、色点与图例胶囊（默认/悬停/高亮/弱化）、5 色 Popover（单点/重合点）、画笔条、批量条按钮、底部详情按钮的视觉态与对应色值/边框/透明度。
+6. **待定项与后续 Backlog**
+   - 把本轮已讨论但暂未改动的内容归档（如跨页 `Shift` 连选、本页/全部双层全选、`10/20/50` 分页器、页码已选小圆点、方案 C 对齐、对比页顶栏 `P1.5` 徽标窄屏重叠），方便下一轮接续或开发排期。
+
+---
+
+### 三、接下来怎么落地？确认 2 件事
+
+1. **交付范围**：先只生成 **`INTERACTION_SPEC.md`**，还是同时把可视化状态示意页 **`states-spec.html`**（并挂到对比页 `index.html` 顶部 Tab）也一起生成？
+2. **是否同步**：生成后是否顺便更新 `README.md` 索引并做一次本地提交（或等你手动 push 完 `P1.5` 后一并提交）？
+
+---
+
+## Turn 18 （2026-12-23T06:32:18Z）
+
+### 用户
+1、一起生成
+2、同步归档
+将SSH绑定mswangshiye-ship-it账户
+
 ---

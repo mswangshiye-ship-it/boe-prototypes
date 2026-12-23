@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>交互与组件状态规范示意 | AI正向预测-任务列表</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --text: #1d2129;
+      --text-secondary: #4e5969;
+      --muted: #86909c;
+      --border: #e5e6eb;
+      --border-light: #f2f3f5;
+      --primary: #165dff;
+      --primary-bg: #e8f3ff;
+      --success: #009a29;
+      --success-bg: #e8ffea;
+      --danger: #f53f3f;
+      --danger-bg: #ffece8;
+      --warn-text: #b25e00;
+      --warn-bg: #fff7e8;
+      --warn-border: #ffd591;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      /* V2.1 Project Palette */
+      --p-graphite: #6b7382;
+      --p-blue: #0000ff;
+      --p-green: #58a77e;
+      --p-purple: #9577cc;
+      --p-magenta: #c178a5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 24px 40px;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .spec-header {
+      max-width: 1200px;
+      margin: 0 auto 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .spec-header h1 { margin: 0 0 4px; font-size: 17px; }
+    .spec-header p { margin: 0; font-size: 12px; color: var(--text-secondary); }
+    .spec-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .link-btn {
+      display: inline-flex; align-items: center; height: 30px; padding: 0 12px;
+      border: 1px solid var(--border); border-radius: 6px; background: #fff;
+      color: var(--text); text-decoration: none; font-size: 12px;
+    }
+    .link-btn.is-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card.is-full { grid-column: 1 / -1; }
+    .card-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 400;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--border-light);
+      color: var(--text-secondary);
+      font-family: var(--mono);
+    }
+    .row-demo {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .demo-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .demo-row:last-child { border-bottom: none; }
+    .demo-row.is-hover { background: #f7f9fc; }
+    .demo-row.is-selected { background: #f2f7ff; }
+    .demo-row.is-linked { background: #e8f3ff; box-shadow: inset 2px 0 0 #165dff; }
+    .demo-left { display: flex; align-items: center; gap: 7px; font-weight: 500; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
+    .state-note { font-size: 11px; color: var(--muted); }
+    .status { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 500; }
+    .st-ok { background: var(--success-bg); color: var(--success); }
+    .st-pend { background: var(--border-light); color: var(--text-secondary); }
+    .st-run { background: var(--primary); color: #fff; }
+    .st-fail { background: var(--danger-bg); color: var(--danger); }
+
+    /* Swatches */
+    .swatch-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    @media (max-width: 640px) { .swatch-grid { grid-template-columns: repeat(2, 1fr); } }
+    .swatch-card {
+      border: 1px solid var(--border); border-radius: 8px; padding: 10px 8px;
+      text-align: center; background: #fff;
+    }
+    .swatch-circle {
+      width: 28px; height: 28px; border-radius: 50%; margin: 0 auto 6px;
+      border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,0.22);
+    }
+    .swatch-name { font-size: 12px; font-weight: 600; }
+    .swatch-hex { font-size: 11px; color: var(--muted); font-family: var(--mono); }
+    .swatch-role { font-size: 10.5px; color: var(--text-secondary); margin-top: 2px; }
+
+    /* Batch & Buttons */
+    .batch-box {
+      padding: 8px 12px; border-radius: 6px; background: var(--primary-bg);
+      border: 1px solid #bedaff; display: flex; align-items: center;
+      justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px;
+    }
+    .btn {
+      height: 26px; padding: 0 9px; border-radius: 4px; border: 1px solid var(--border);
+      background: #fff; color: var(--text); font-size: 12px;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-danger { border-color: #f9b0aa; color: var(--danger); }
+    .btn-disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Legend Pills */
+    .legend-wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .legend-item {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 11px;
+      padding: 3px 8px 3px 6px; border-radius: 999px; background: #fff;
+      border: 1px solid var(--border);
+    }
+    .legend-item.is-active { border-color: var(--p-blue); background: var(--primary-bg); }
+    .legend-item.is-dim { opacity: 0.32; }
+    .legend-dot { width: 9px; height: 9px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,0.28); }
+    .legend-rm { color: var(--muted); font-size: 13px; line-height: 1; margin-left: 2px; }
+
+    /* Color Popover */
+    .pop-demo-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+    .color-pop {
+      display: inline-flex; align-items: center; gap: 5px; padding: 6px;
+      border: 1px solid #d7dae0; border-radius: 999px; background: #fff;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+    .pop-btn {
+      width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+      border: 1px solid transparent;
+    }
+    .pop-btn.is-selected { border-color: var(--primary); background: var(--primary-bg); }
+    .pop-btn i { width: 16px; height: 16px; border-radius: 50%; display: block; box-shadow: 0 0 0 1px rgba(0,0,0,0.32); }
+    .pop-sep { width: 1px; height: 18px; background: var(--border); margin: 0 2px; }
+    .pop-rm { font-size: 11px; color: var(--danger); padding: 0 8px; }
+    .color-pop.is-multi {
+      flex-direction: column; align-items: stretch; border-radius: 10px;
+      padding: 8px 10px; gap: 6px; min-width: 256px;
+    }
+    .pop-multi-row { display: flex; justify-content: space-between; align-items: center; font-size: 11px; }
+    .pop-multi-row.is-head { padding-bottom: 5px; border-bottom: 1px solid var(--border-light); color: var(--text-secondary); font-weight: 500; }
+    .mini-dots { display: inline-flex; gap: 5px; }
+    .mini-dots i { width: 13px; height: 13px; border-radius: 50%; display: inline-block; box-shadow: 0 0 0 1px rgba(0,0,0,0.28); }
+
+    /* Brush Bar */
+    .brush-bar {
+      display: flex; align-items: center; gap: 6px; padding: 6px 10px;
+      border-radius: 6px; background: #f7f8fa; border: 1px solid var(--border-light);
+      font-size: 11.5px; color: var(--text-secondary);
+    }
+    .brush-bar.is-active { background: #eef4ff; border-color: #bedaff; color: var(--primary); }
+    .b-dot { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,0.28); }
+    .b-dot.is-active { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--primary); transform: scale(1.1); }
+
+    /* Warnings / Overlays */
+    .warn-strip {
+      font-size: 11.5px; color: var(--warn-text); background: var(--warn-bg);
+      border: 1px solid var(--warn-border); border-radius: 6px; padding: 6px 10px;
+    }
+    .empty-mock {
+      height: 116px; border-radius: 6px; border: 1px solid #c9cdd4;
+      background: linear-gradient(135deg, #d7f5f0 0%, #eef7e3 48%, #f8dfea 100%);
+      display: flex; align-items: center; justify-content: center; padding: 12px;
+    }
+    .empty-pill {
+      background: rgba(255,255,255,0.92); border: 1px solid var(--warn-border);
+      color: #8c5200; font-size: 11.5px; padding: 7px 14px; border-radius: 6px;
+      text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    /* Spec table */
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border-light); vertical-align: top; }
+    th { background: #f7f8fa; color: var(--text-secondary); font-weight: 500; }
+    code { font-family: var(--mono); font-size: 11px; background: var(--border-light); padding: 1px 4px; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <header class="spec-header">
+    <div>
+      <h1>AI正向预测 · 任务列表 · 交互与组件状态规范示意板</h1>
+      <p>版本 <code>P1.6</code> · 对应方案 A/B · 供产品、前端开发、测试快速对照各组件状态与边界表现（无需手工构造数据）</p>
+    </div>
+    <div class="spec-links">
+      <a class="link-btn" href="./INTERACTION_SPEC.md" target="_blank">打开完整 Markdown 规范 ↗</a>
+      <a class="link-btn is-primary" href="./scheme-a.html" target="_blank">打开方案 A 原型 ↗</a>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- 1. Palette -->
+    <section class="card is-full">
+      <h2 class="card-title">1. V2.1 色相图 5 色 Token 与默认规则 <span class="tag">COLOR_OPTS</span></h2>
+      <div class="swatch-grid">
+        <div class="swatch-card"><div class="swatch-circle" style="background:var(--p-graphite)"></div><div class="swatch-name">石墨灰</div><div class="swatch-hex">#6b7382</div><div class="swatch-role">新勾选默认色（未标记）</div></div>
+        <div class="swatch-card"><div class="swatch-circle" style="background:var(--p-blue)"></div><div class="swatch-name">蓝色</div><div class="swatch-hex">#0000ff</div><div class="swatch-role">主动标记色 1</div></div>
+        <div class="swatch-card"><div class="swatch-circle" style="background:var(--p-green)"></div><div class="swatch-name">绿色</div><div class="swatch-hex">#58a77e</div><div class="swatch-role">主动标记色 2</div></div>
+        <div class="swatch-card"><div class="swatch-circle" style="background:var(--p-purple)"></div><div class="swatch-name">紫色</div><div class="swatch-hex">#9577cc</div><div class="swatch-role">主动标记色 3</div></div>
+        <div class="swatch-card"><div class="swatch-circle" style="background:var(--p-magenta)"></div><div class="swatch-name">品红</div><div class="swatch-hex">#c178a5</div><div class="swatch-role">主动标记色 4</div></div>
+      </div>
+      <div class="state-note">规则：仅主动选色（≠ 石墨灰）写入 <code>taskColors</code>；取消勾选 / 移出对比 / 清空选择时同步删除记录，重新勾选回到默认石墨灰。</div>
+    </section>
+
+    <!-- 2. Table rows -->
+    <section class="card">
+      <h2 class="card-title">2. 表格行状态矩阵 <span class="tag">tr[data-task-id]</span></h2>
+      <div class="row-demo">
+        <div class="demo-row"><div class="demo-left"><input type="checkbox"><span>COE-261022-003</span></div><span class="state-note">默认未选态</span></div>
+        <div class="demo-row is-hover"><div class="demo-left"><input type="checkbox"><span>COE-261022-005</span></div><span class="state-note">Hover 态 (#f7f9fc)</span></div>
+        <div class="demo-row is-selected"><div class="demo-left"><input type="checkbox" checked><span class="dot" style="background:var(--p-graphite)"></span><span>COE-261022-004</span></div><span class="state-note">完成已选 · 已入图（有色点）</span></div>
+        <div class="demo-row is-selected"><div class="demo-left"><input type="checkbox" checked><span>COE-261022-009</span><span class="status st-pend">待执行</span></div><span class="state-note">非完成已选 · 仅管理（无色点）</span></div>
+        <div class="demo-row is-linked"><div class="demo-left"><input type="checkbox" checked><span class="dot" style="background:var(--p-blue)"></span><span>COE-261022-001</span></div><span class="state-note">色相图 Hover 反向联动态</span></div>
+      </div>
+    </section>
+
+    <!-- 3. Batch bar & Footer buttons -->
+    <section class="card">
+      <h2 class="card-title">3. 批量操作栏与底部详情按钮 <span class="tag">按需显隐</span></h2>
+      <div class="batch-box">
+        <span style="color:var(--primary);font-weight:500">已选 6 条（4 条已入图 · 2 条仅管理）</span>
+        <div class="btn-row">
+          <span class="btn">批量开始 (1)</span>
+          <span class="btn">批量暂停 (1)</span>
+          <span class="btn">批量导出 (4)</span>
+          <span class="btn btn-danger">删除所选 (5)</span>
+        </div>
+      </div>
+      <div class="state-note">删除所选时自动跳过 <code>运行中</code> 任务并在 Toast 中提示跳过条数。</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border:1px solid var(--border);border-radius:6px">
+        <span class="state-note">右栏底部按钮（无标记 → 已标记 2 条）</span>
+        <div class="btn-row">
+          <span class="btn btn-disabled">查看已标记详情</span>
+          <span class="btn">查看已标记详情 (2)</span>
+          <span class="btn btn-primary">查看对比详情</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Legend pills & Brush bar -->
+    <section class="card">
+      <h2 class="card-title">4. 图例胶囊与连续画笔条 <span class="tag">legend / brush</span></h2>
+      <div class="legend-wrap">
+        <span class="legend-item"><span class="legend-dot" style="background:var(--p-graphite)"></span><span>默认未标记</span><span class="legend-rm">×</span></span>
+        <span class="legend-item is-active"><span class="legend-dot" style="background:var(--p-blue)"></span><span>Hover 命中高亮</span><span class="legend-rm">×</span></span>
+        <span class="legend-item is-dim"><span class="legend-dot" style="background:var(--p-green)"></span><span>未命中降噪 (0.32)</span><span class="legend-rm">×</span></span>
+      </div>
+      <div class="brush-bar">
+        <span>画笔：</span>
+        <span class="b-dot" style="background:var(--p-graphite)"></span>
+        <span class="b-dot" style="background:var(--p-blue)"></span>
+        <span class="b-dot" style="background:var(--p-green)"></span>
+        <span class="b-dot" style="background:var(--p-purple)"></span>
+        <span class="b-dot" style="background:var(--p-magenta)"></span>
+        <span style="margin-left:4px;color:var(--muted)">Idle · 点击色点开启连续标记</span>
+      </div>
+      <div class="brush-bar is-active">
+        <span>画笔：</span>
+        <span class="b-dot" style="background:var(--p-graphite)"></span>
+        <span class="b-dot" style="background:var(--p-blue)"></span>
+        <span class="b-dot" style="background:var(--p-green)"></span>
+        <span class="b-dot is-active" style="background:var(--p-purple)"></span>
+        <span class="b-dot" style="background:var(--p-magenta)"></span>
+        <span style="margin-left:4px;font-weight:500">已启用「紫色」：点击点位直接着色</span>
+        <span style="margin-left:auto">退出</span>
+      </div>
+    </section>
+
+    <!-- 5. Popover states -->
+    <section class="card">
+      <h2 class="card-title">5. 5 色 Popover（单点 / 重合点） <span class="tag">#colorPop</span></h2>
+      <div class="pop-demo-row">
+        <div>
+          <div class="state-note" style="margin-bottom:6px">单点胶囊态（含 × 移出）：</div>
+          <div class="color-pop">
+            <span class="pop-btn"><i style="background:var(--p-graphite)"></i></span>
+            <span class="pop-btn is-selected"><i style="background:var(--p-blue)"></i></span>
+            <span class="pop-btn"><i style="background:var(--p-green)"></i></span>
+            <span class="pop-btn"><i style="background:var(--p-purple)"></i></span>
+            <span class="pop-btn"><i style="background:var(--p-magenta)"></i></span>
+            <span class="pop-sep"></span>
+            <span class="pop-rm">× 移出</span>
+          </div>
+        </div>
+        <div>
+          <div class="state-note" style="margin-bottom:6px">重合点扩展态（整叠设色 + 分列）：</div>
+          <div class="color-pop is-multi">
+            <div class="pop-multi-row is-head"><span>重合点（2）· 全部设为</span><span class="mini-dots"><i style="background:var(--p-graphite)"></i><i style="background:var(--p-blue)"></i><i style="background:var(--p-green)"></i><i style="background:var(--p-purple)"></i><i style="background:var(--p-magenta)"></i></span></div>
+            <div class="pop-multi-row"><span>COE-261022-001</span><span class="mini-dots"><i style="background:var(--p-graphite)"></i><i style="background:var(--p-blue)"></i><i style="background:var(--p-green)"></i><i style="background:var(--p-purple)"></i><i style="background:var(--p-magenta)"></i></span></div>
+            <div class="pop-multi-row"><span>COE-261022-006</span><span class="mini-dots"><i style="background:var(--p-graphite)"></i><i style="background:var(--p-blue)"></i><i style="background:var(--p-green)"></i><i style="background:var(--p-purple)"></i><i style="background:var(--p-magenta)"></i></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Warnings & empty state -->
+    <section class="card is-full">
+      <h2 class="card-title">6. 混合勾选提示条与「仅选非完成」空图遮罩 <span class="tag">#chartWarn / #chartEmptyOverlay</span></h2>
+      <div class="warn-strip">2 条未完成/失败任务仅参与批量管理，未在色相图展示</div>
+      <div class="empty-mock">
+        <div class="empty-pill">所选 1 条任务暂无色相结果（仅参与批量管理）<br>勾选「完成」任务可查看点位</div>
+      </div>
+    </section>
+
+    <!-- 7. Key thresholds -->
+    <section class="card is-full">
+      <h2 class="card-title">7. 开发关键阈值速查表 <span class="tag">Thresholds</span></h2>
+      <table>
+        <thead><tr><th>参数项</th><th>取值 / 公式</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>方案 A 默认右栏宽</td><td><code>clamp(440px, 46vw, 880px)</code></td><td>1920 视口约 45%~48%</td></tr>
+          <tr><td>方案 A 拖拽范围</td><td>Min <code>440px / 520px (≥1600px)</code> · Max <code>1300px</code></td><td>左表硬保底 <code>520px</code>，<code>&lt;680px</code> 切换极简列</td></tr>
+          <tr><td>色相图 Hover 联动</td><td>命中点 <code>r: 6.5 → 8.5</code> + 外环；非命中点 <code>opacity: 0.22</code>；图例 <code>0.32</code></td><td>表格行同步 <code>inset 2px 0 0 #165dff</code></td></tr>
+          <tr><td>重合点判定精度</td><td><code>`${t.a.toFixed(4)}|${t.b.toFixed(4)}`</code></td><td>同坐标渲染 SVG 扇形拼色圆 + 角标</td></tr>
+          <tr><td><code>查看已标记详情</code> 口径</td><td>已入图且 <code>colorKey !== 'graphite'</code></td><td>计数为 0 时 <code>disabled</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
