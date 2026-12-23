@@ -44006,25 +44006,140 @@ react/cjs/react-jsx-runtime.development.js:
 </script>
 <!-- PAGE: forward-task-list START -->
 <style data-page-style="forward-task-list">
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+:root {
+  --boe-component-button-size-sm-height: 24px;
+  --boe-component-button-size-sm-padding-x: 8px;
+  --boe-component-button-size-sm-font-size: 12px;
+  --boe-component-button-size-md-height: 32px;
+  --boe-component-button-size-md-padding-x: 16px;
+  --boe-component-button-size-md-font-size: 14px;
+  --boe-component-button-size-medium-height: 36px;
+  --boe-component-button-size-medium-min-width: 80px;
+  --boe-component-button-size-medium-padding-x: 14px;
+  --boe-component-button-size-medium-font-size: 16px;
+  --boe-component-button-size-lg-height: 40px;
+  --boe-component-button-size-lg-padding-x: 24px;
+  --boe-component-button-size-lg-font-size: 16px;
+  --boe-component-button-radius: 4px;
+  --boe-component-button-focus-ring-width: 2px;
+  --boe-component-button-focus-ring-offset: 2px;
+  --boe-component-button-dashed-background-default: var(--boe-semantic-color-surface-transparent);
+  --boe-component-button-dashed-background-disabled: var(--boe-semantic-color-surface-transparent);
+  --boe-component-button-text-background-default: var(--boe-semantic-color-surface-transparent);
+  --boe-component-button-text-background-disabled: var(--boe-semantic-color-surface-transparent);
+  --boe-component-button-text-border-default: var(--boe-semantic-color-surface-transparent);
+  --boe-component-button-text-border-hover: var(--boe-semantic-color-surface-transparent);
+  --boe-component-button-text-border-active: var(--boe-semantic-color-surface-transparent);
+  --boe-component-button-text-border-disabled: var(--boe-semantic-color-surface-transparent);
+  --boe-component-button-content-gap: var(--boe-primitive-spacing-1);
+  --boe-component-button-primary-background-default: var(--boe-semantic-color-primary-default);
+  --boe-component-button-primary-background-hover: var(--boe-semantic-color-primary-hover);
+  --boe-component-button-primary-background-active: var(--boe-semantic-color-primary-active);
+  --boe-component-button-primary-background-disabled: var(--boe-semantic-color-primary-disabled);
+  --boe-component-button-primary-text-default: var(--boe-semantic-color-text-inverse);
+  --boe-component-button-primary-text-hover: var(--boe-semantic-color-text-inverse);
+  --boe-component-button-primary-text-active: var(--boe-semantic-color-text-inverse);
+  --boe-component-button-primary-text-disabled: var(--boe-semantic-color-text-inverse);
+  --boe-component-button-primary-border-default: var(--boe-semantic-color-primary-default);
+  --boe-component-button-primary-border-hover: var(--boe-semantic-color-primary-hover);
+  --boe-component-button-primary-border-active: var(--boe-semantic-color-primary-active);
+  --boe-component-button-primary-border-disabled: var(--boe-semantic-color-primary-disabled);
+  --boe-component-button-success-background-default: var(--boe-semantic-color-success-default);
+  --boe-component-button-success-background-hover: var(--boe-semantic-color-success-hover);
+  --boe-component-button-success-background-active: var(--boe-semantic-color-success-active);
+  --boe-component-button-success-background-disabled: var(--boe-semantic-color-success-disabled);
+  --boe-component-button-success-text-default: var(--boe-semantic-color-text-inverse);
+  --boe-component-button-success-text-hover: var(--boe-semantic-color-text-inverse);
+  --boe-component-button-success-text-active: var(--boe-semantic-color-text-inverse);
+  --boe-component-button-success-text-disabled: var(--boe-semantic-color-text-inverse);
+  --boe-component-button-success-border-default: var(--boe-semantic-color-success-default);
+  --boe-component-button-success-border-hover: var(--boe-semantic-color-success-hover);
+  --boe-component-button-success-border-active: var(--boe-semantic-color-success-active);
+  --boe-component-button-success-border-disabled: var(--boe-semantic-color-success-disabled);
+  --boe-component-button-danger-background-default: var(--boe-semantic-color-danger-default);
+  --boe-component-button-danger-background-hover: var(--boe-semantic-color-danger-hover);
+  --boe-component-button-danger-background-active: var(--boe-semantic-color-danger-active);
+  --boe-component-button-danger-background-disabled: var(--boe-semantic-color-danger-disabled);
+  --boe-component-button-danger-text-default: var(--boe-semantic-color-text-inverse);
+  --boe-component-button-danger-text-hover: var(--boe-semantic-color-text-inverse);
+  --boe-component-button-danger-text-active: var(--boe-semantic-color-text-inverse);
+  --boe-component-button-danger-text-disabled: var(--boe-semantic-color-text-inverse);
+  --boe-component-button-danger-border-default: var(--boe-semantic-color-danger-default);
+  --boe-component-button-danger-border-hover: var(--boe-semantic-color-danger-hover);
+  --boe-component-button-danger-border-active: var(--boe-semantic-color-danger-active);
+  --boe-component-button-danger-border-disabled: var(--boe-semantic-color-danger-disabled);
+  --boe-component-button-secondary-background-default: var(--boe-semantic-color-surface-white);
+  --boe-component-button-secondary-background-hover: var(--boe-semantic-color-surface-primary-muted);
+  --boe-component-button-secondary-background-active: var(--boe-semantic-color-primary-disabled);
+  --boe-component-button-secondary-background-disabled: var(--boe-semantic-color-surface-white);
+  --boe-component-button-secondary-text-default: var(--boe-semantic-color-primary-default);
+  --boe-component-button-secondary-text-hover: var(--boe-semantic-color-primary-default);
+  --boe-component-button-secondary-text-active: var(--boe-semantic-color-primary-active);
+  --boe-component-button-secondary-text-disabled: var(--boe-semantic-color-primary-disabled);
+  --boe-component-button-secondary-border-default: var(--boe-semantic-color-primary-default);
+  --boe-component-button-secondary-border-hover: var(--boe-semantic-color-primary-default);
+  --boe-component-button-secondary-border-active: var(--boe-semantic-color-primary-default);
+  --boe-component-button-secondary-border-disabled: var(--boe-semantic-color-primary-disabled);
+  --boe-component-button-dashed-background-hover: var(--boe-semantic-color-surface-primary-muted);
+  --boe-component-button-dashed-background-active: var(--boe-semantic-color-primary-disabled);
+  --boe-component-button-dashed-text-default: var(--boe-semantic-color-primary-default);
+  --boe-component-button-dashed-text-hover: var(--boe-semantic-color-primary-default);
+  --boe-component-button-dashed-text-active: var(--boe-semantic-color-primary-active);
+  --boe-component-button-dashed-text-disabled: var(--boe-semantic-color-primary-disabled);
+  --boe-component-button-dashed-border-default: var(--boe-semantic-color-primary-default);
+  --boe-component-button-dashed-border-hover: var(--boe-semantic-color-primary-default);
+  --boe-component-button-dashed-border-active: var(--boe-semantic-color-primary-active);
+  --boe-component-button-dashed-border-disabled: var(--boe-semantic-color-primary-disabled);
+  --boe-component-button-default-background-default: var(--boe-semantic-color-surface-white);
+  --boe-component-button-default-background-hover: var(--boe-semantic-color-surface-white);
+  --boe-component-button-default-background-active: var(--boe-semantic-color-surface-pressed);
+  --boe-component-button-default-background-disabled: var(--boe-semantic-color-surface-muted);
+  --boe-component-button-default-text-default: var(--boe-semantic-color-text-default);
+  --boe-component-button-default-text-hover: var(--boe-semantic-color-primary-default);
+  --boe-component-button-default-text-active: var(--boe-semantic-color-text-default);
+  --boe-component-button-default-text-disabled: var(--boe-semantic-color-text-disabled);
+  --boe-component-button-default-border-default: var(--boe-semantic-color-border-default);
+  --boe-component-button-default-border-hover: var(--boe-semantic-color-primary-default);
+  --boe-component-button-default-border-active: var(--boe-semantic-color-border-default);
+  --boe-component-button-default-border-disabled: var(--boe-semantic-color-border-default);
+  --boe-component-button-text-background-hover: var(--boe-semantic-color-surface-primary-muted);
+  --boe-component-button-text-background-active: var(--boe-semantic-color-primary-disabled);
+  --boe-component-button-text-text-default: var(--boe-semantic-color-primary-default);
+  --boe-component-button-text-text-hover: var(--boe-semantic-color-primary-default);
+  --boe-component-button-text-text-active: var(--boe-semantic-color-primary-active);
+  --boe-component-button-text-text-disabled: var(--boe-semantic-color-primary-disabled);
+  --boe-component-button-focus-ring-color: var(--boe-semantic-color-primary-default);
+}
+
 .ftl-scope {
-      --bg: #f5f7fa;
-      --surface: #ffffff;
-      --text: #1d2129;
-      --text-secondary: #4e5969;
-      --muted: #86909c;
-      --border: #e5e6eb;
-      --border-light: #f2f3f5;
-      --primary: #165dff;
-      --primary-hover: #0e42d2;
-      --primary-bg: #e8f3ff;
-      --success: #009a29;
-      --success-bg: #e8ffea;
-      --danger: #f53f3f;
-      --danger-bg: #ffece8;
-      --radius: 8px;
-      --radius-sm: 4px;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    }
+  --bg: var(--color-bg-app, #F5F7FA);
+  --surface: var(--color-bg-page, #FFFFFF);
+  --text: var(--color-text-primary, #303133);
+  --text-secondary: var(--color-text-secondary, #606266);
+  --muted: var(--color-text-tertiary, #909399);
+  --border: var(--color-border-base, #E1E4EB);
+  --border-light: var(--color-neutral-2, #F0F2F5);
+  --primary: var(--color-primary-default, #0081FF);
+  --primary-hover: var(--color-primary-active, #0070DE);
+  --primary-bg: var(--color-primary-bg, #E6F2FF);
+  --primary-border: var(--color-blue-2, #B8DBFF);
+  --success: var(--color-success-active, #009C49);
+  --success-bg: var(--color-success-bg, #E6FFF2);
+  --danger: var(--color-error-default, #E6412E);
+  --danger-bg: var(--color-error-bg, #FFF1F0);
+  --danger-border: var(--color-red-3, #FFB5AD);
+  --warn: var(--color-warning-active, #D99100);
+  --warn-text: var(--color-orange-9, #8C5D00);
+  --warn-bg: var(--color-warning-bg, #FFF7E6);
+  --warn-border: var(--color-warning-border, #FFC552);
+  --radius: var(--radius-card, 8px);
+  --radius-sm: var(--radius-control, 4px);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
 .ftl-scope, .ftl-scope *, .ftl-scope *::before, .ftl-scope *::after { box-sizing: border-box; }
 .ftl-scope {
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
@@ -44067,7 +44182,7 @@ react/cjs/react-jsx-runtime.development.js:
       width: 3px;
       height: 44px;
       border-radius: 99px;
-      background: #c9cdd4;
+      background: var(--color-border-strong, #C0C4CC);
       transition: background 0.15s ease, height 0.15s ease;
     }
 .ftl-scope .ftl-resizer:hover::before, .ftl-scope .ftl-resizer.is-dragging::before {
@@ -44078,7 +44193,7 @@ react/cjs/react-jsx-runtime.development.js:
       display: none;
       position: absolute;
       top: 10px;
-      background: #1d2129;
+      background: var(--color-text-primary, #303133);
       color: #fff;
       font-size: 11px;
       padding: 2px 6px;
@@ -44199,7 +44314,7 @@ react/cjs/react-jsx-runtime.development.js:
       padding: 0 6px;
       font-size: 12px;
       color: var(--text-secondary);
-      background: #f7f8fa;
+      background: var(--color-neutral-1, #F5F7FA);
       height: 100%;
       display: inline-flex;
       align-items: center;
@@ -44214,7 +44329,7 @@ react/cjs/react-jsx-runtime.development.js:
       gap: 12px;
       padding: 7px 18px;
       background: var(--primary-bg);
-      border-bottom: 1px solid #bedaff;
+      border-bottom: 1px solid var(--color-blue-2, #B8DBFF);
       font-size: 12px;
     }
 .ftl-scope .ftl-batch-bar.is-visible { display: flex; }
@@ -44235,14 +44350,14 @@ react/cjs/react-jsx-runtime.development.js:
       gap: 5px;
       white-space: nowrap;
     }
-.ftl-scope .btn:hover { background: #f7f8fa; }
+.ftl-scope .btn:hover { background: var(--color-neutral-1, #F5F7FA); }
 .ftl-scope .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .ftl-scope .btn:disabled:hover { background: #fff; }
 .ftl-scope .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
 .ftl-scope .btn-primary:hover { background: var(--primary-hover); }
 .ftl-scope .btn-ghost { border-color: transparent; background: transparent; color: var(--text-secondary); }
 .ftl-scope .btn-ghost:hover { background: var(--border-light); }
-.ftl-scope .btn-danger-outline { border-color: #f9b0aa; color: var(--danger); background: #fff; }
+.ftl-scope .btn-danger-outline { border-color: var(--color-error-border, #FF9185); color: var(--danger); background: #fff; }
 .ftl-scope .btn-danger-outline:hover { background: var(--danger-bg); }
 .ftl-scope .btn-sm { height: 26px; padding: 0 8px; font-size: 12px; }
 .ftl-scope .btn-link { border: none; background: transparent; color: var(--primary); padding: 0 3px; font-size: 12px; cursor: pointer; }
@@ -44252,25 +44367,25 @@ react/cjs/react-jsx-runtime.development.js:
     .ftl-table-wrap { flex: 1; overflow: auto; }
 .ftl-scope table { width: 100%; border-collapse: collapse; min-width: 980px; }
 .ftl-scope th, .ftl-scope td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border-light); white-space: nowrap; font-size: 12px; }
-.ftl-scope th { position: sticky; top: 0; z-index: 2; background: #f7f8fa; color: var(--text-secondary); font-weight: 500; }
-.ftl-scope tbody tr:hover { background: #f7f9fc; }
+.ftl-scope th { position: sticky; top: 0; z-index: 2; background: var(--color-neutral-1, #F5F7FA); color: var(--text-secondary); font-weight: 500; }
+.ftl-scope tbody tr:hover { background: var(--color-primary-bg, #E6F2FF); }
 .ftl-scope tbody tr.is-selectable { cursor: pointer; }
 .ftl-scope tbody tr.is-disabled td:first-child { color: var(--text-secondary); }
-.ftl-scope tbody tr.is-selected { background: #f2f7ff; }
-.ftl-scope tbody tr.is-selected:hover { background: #e8f2ff; }
-.ftl-scope tbody tr.is-hover-linked { background: #e8f3ff !important; box-shadow: inset 2px 0 0 #165dff; }
+.ftl-scope tbody tr.is-selected { background: var(--color-primary-bg, #E6F2FF); }
+.ftl-scope tbody tr.is-selected:hover { background: var(--color-blue-1, #E6F2FF); }
+.ftl-scope tbody tr.is-hover-linked { background: var(--color-primary-bg, #E6F2FF) !important; box-shadow: inset 2px 0 0 var(--color-primary-default, #0081FF); }
 .ftl-scope .col-sticky-left { position: sticky; left: 0; z-index: 1; background: inherit; }
-.ftl-scope thead .col-sticky-left { z-index: 3; background: #f7f8fa; }
+.ftl-scope thead .col-sticky-left { z-index: 3; background: var(--color-neutral-1, #F5F7FA); }
 .ftl-scope .col-sticky-right { position: sticky; right: 0; z-index: 1; background: inherit; box-shadow: -4px 0 8px rgba(0, 0, 0, 0.03); }
-.ftl-scope thead .col-sticky-right { z-index: 3; background: #f7f8fa; }
+.ftl-scope thead .col-sticky-right { z-index: 3; background: var(--color-neutral-1, #F5F7FA); }
 .ftl-scope .task-name-cell { display: flex; align-items: center; gap: 6px; font-weight: 500; }
 .ftl-scope .color-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-.ftl-scope .struct-tag { display: inline-flex; padding: 1px 6px; border-radius: 4px; font-size: 11px; border: 1px solid #d9d9d9; background: #f7f8fa; color: #4e5969; }
-.ftl-scope .struct-tag.is-known { background: #e8f3ff; border-color: #bedaff; color: #165dff; }
-.ftl-scope .struct-tag.is-bm { background: #fff7e8; border-color: #ffd591; color: #d25f00; }
+.ftl-scope .struct-tag { display: inline-flex; padding: 1px 6px; border-radius: 4px; font-size: 11px; border: 1px solid var(--color-border-light, #D7DAE0); background: var(--color-neutral-1, #F5F7FA); color: var(--color-text-secondary, #606266); }
+.ftl-scope .struct-tag.is-known { background: var(--color-primary-bg, #E6F2FF); border-color: var(--color-blue-2, #B8DBFF); color: var(--color-primary-default, #0081FF); }
+.ftl-scope .struct-tag.is-bm { background: var(--color-warning-bg, #FFF7E6); border-color: var(--color-warning-border, #FFC552); color: var(--color-warning-active, #D99100); }
 .ftl-scope .status { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 500; }
 .ftl-scope .status-pending { background: var(--border-light); color: var(--text-secondary); }
-.ftl-scope .status-queued { background: #fff; color: var(--primary); border: 1px solid #94bfff; }
+.ftl-scope .status-queued { background: #fff; color: var(--primary); border: 1px solid var(--color-blue-3, #8AC5FF); }
 .ftl-scope .status-running { background: var(--primary); color: #fff; }
 .ftl-scope .status-completed { background: var(--success-bg); color: var(--success); }
 .ftl-scope .status-failed { background: var(--danger-bg); color: var(--danger); }
@@ -44318,8 +44433,8 @@ react/cjs/react-jsx-runtime.development.js:
 .ftl-scope .chart-empty-overlay.is-show { display: flex; }
 .ftl-scope .chart-empty-pill {
       background: rgba(255, 255, 255, 0.92);
-      border: 1px solid #ffd591;
-      color: #8c5200;
+      border: 1px solid var(--color-warning-border, #FFC552);
+      color: var(--color-orange-9, #8C5D00);
       font-size: 11.5px;
       padding: 7px 12px;
       border-radius: 6px;
@@ -44330,9 +44445,9 @@ react/cjs/react-jsx-runtime.development.js:
 .ftl-scope .chart-warn {
       display: none;
       font-size: 11px;
-      color: #b25e00;
-      background: #fff7e8;
-      border: 1px solid #ffd591;
+      color: var(--color-orange-8, #B37700);
+      background: var(--color-warning-bg, #FFF7E6);
+      border: 1px solid var(--color-warning-border, #FFC552);
       border-radius: 5px;
       padding: 5px 8px;
       line-height: 1.4;
@@ -44345,7 +44460,7 @@ react/cjs/react-jsx-runtime.development.js:
       z-index: 25;
       max-width: 220px;
       padding: 6px 9px;
-      border: 1px solid #d7dae0;
+      border: 1px solid var(--color-border-light, #D7DAE0);
       border-radius: 6px;
       background: #fff;
       box-shadow: 0 6px 16px rgba(0,0,0,0.12);
@@ -44407,7 +44522,7 @@ react/cjs/react-jsx-runtime.development.js:
       z-index: 80;
       width: max-content;
       padding: 6px;
-      border: 1px solid #d7dae0;
+      border: 1px solid var(--color-border-light, #D7DAE0);
       border-radius: 999px;
       background: #fff;
       box-shadow: 0 8px 20px rgba(0,0,0,0.14);
@@ -44482,7 +44597,7 @@ react/cjs/react-jsx-runtime.development.js:
       padding: 4px 8px;
       margin-bottom: 6px;
       border-radius: 5px;
-      background: #f7f8fa;
+      background: var(--color-neutral-1, #F5F7FA);
       border: 1px solid var(--border-light);
       font-size: 11px;
       color: var(--text-secondary);
@@ -44505,7 +44620,7 @@ react/cjs/react-jsx-runtime.development.js:
       box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--primary);
     }
 .ftl-scope .brush-status { color: var(--muted); margin-left: 2px; }
-.ftl-scope .brush-bar.is-active { background: #eef4ff; border-color: #bedaff; }
+.ftl-scope .brush-bar.is-active { background: var(--color-primary-bg, #E6F2FF); border-color: var(--color-blue-2, #B8DBFF); }
 .ftl-scope .brush-bar.is-active .brush-status { color: var(--primary); font-weight: 500; }
 .ftl-scope .brush-exit-btn {
       margin-left: auto;
@@ -44520,7 +44635,7 @@ react/cjs/react-jsx-runtime.development.js:
     }
 .ftl-scope .brush-exit-btn:hover { background: rgba(22,93,255,0.1); }
 .ftl-scope .brush-bar.is-active .brush-exit-btn { display: inline-flex; }
-.ftl-scope .chart-stage.is-brush-mode { border-radius: 4px; box-shadow: 0 0 0 2px var(--brush-hex, #165dff); cursor: crosshair; }
+.ftl-scope .chart-stage.is-brush-mode { border-radius: 4px; box-shadow: 0 0 0 2px var(--brush-hex, var(--color-primary-default, #0081FF)); cursor: crosshair; }
 .ftl-scope .chart-stage.is-brush-mode .hue-point, .ftl-scope .chart-stage.is-brush-mode .hue-point-label { cursor: crosshair; }
 .ftl-scope .side-footer { padding: 10px 16px; border-top: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fff; }
 .ftl-scope .ratio-pill { font-size: 11px; color: var(--muted); font-family: var(--mono); }
@@ -44531,7 +44646,7 @@ react/cjs/react-jsx-runtime.development.js:
 .ftl-scope .drawer-head { padding: 13px 20px; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between; }
 .ftl-scope .drawer-head h3 { margin: 0; font-size: 15px; font-weight: 600; }
 .ftl-scope .drawer-.ftl-scope { flex: 1; overflow-y: auto; padding: 14px 20px 20px; }
-.ftl-scope .v2-meta-line { padding: 8px 12px; border-radius: 6px; background: #f7f8fa; color: var(--text-secondary); font-size: 12px; margin-bottom: 12px; }
+.ftl-scope .v2-meta-line { padding: 8px 12px; border-radius: 6px; background: var(--color-neutral-1, #F5F7FA); color: var(--text-secondary); font-size: 12px; margin-bottom: 12px; }
 .ftl-scope .v2-name-row { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border-light); margin-bottom: 12px; }
 .ftl-scope .v2-name-row label { font-size: 12px; font-weight: 600; }
 .ftl-scope .v2-name-row span { font-size: 11px; color: var(--muted); font-family: var(--mono); }
@@ -44546,7 +44661,7 @@ react/cjs/react-jsx-runtime.development.js:
 .ftl-scope .v2-seg label:last-child { border-right: 0; }
 .ftl-scope .v2-seg input { position: absolute; opacity: 0; width: 0; height: 0; }
 .ftl-scope .v2-seg label.is-on { background: var(--primary-bg); color: var(--primary); font-weight: 600; }
-.ftl-scope .v2-seg label.is-disabled { background: #f7f8fa; color: var(--muted); cursor: not-allowed; }
+.ftl-scope .v2-seg label.is-disabled { background: var(--color-neutral-1, #F5F7FA); color: var(--muted); cursor: not-allowed; }
 .ftl-scope .v2-note { font-size: 11px; color: var(--muted); }
 .ftl-scope .v2-sim-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px 12px; }
 @media (max-width: 600px) {
@@ -44582,17 +44697,17 @@ react/cjs/react-jsx-runtime.development.js:
 .ftl-scope .v2-toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--border-light); font-size: 12.5px; font-weight: 600; }
 .ftl-scope .v2-switch { position: relative; display: inline-flex; width: 38px; height: 22px; cursor: pointer; }
 .ftl-scope .v2-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.ftl-scope .v2-switch span { width: 38px; height: 22px; border-radius: 999px; background: #c9cdd4; position: relative; transition: background 0.16s ease; }
+.ftl-scope .v2-switch span { width: 38px; height: 22px; border-radius: 999px; background: var(--color-border-strong, #C0C4CC); position: relative; transition: background 0.16s ease; }
 .ftl-scope .v2-switch span::after { content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.22); transition: transform 0.16s ease; }
 .ftl-scope .v2-switch input:checked + span { background: var(--primary); }
 .ftl-scope .v2-switch input:checked + span::after { transform: translateX(16px); }
 .ftl-scope .v2-calib-field { padding: 0 0 10px; border-bottom: 1px solid var(--border-light); }
 .ftl-scope .v2-calib-field[hidden] { display: none !important; }
 .ftl-scope .v2-calib-field label { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; gap: 6px; font-size: 12px; color: var(--text-secondary); }
-.ftl-scope .v2-invalid { border-color: var(--danger) !important; background: #fff7f6 !important; }
+.ftl-scope .v2-invalid { border-color: var(--danger) !important; background: var(--color-error-bg, #FFF1F0) !important; }
 .ftl-scope .drawer-error { font-size: 12px; color: var(--danger); margin-right: auto; }
 .ftl-scope .drawer-foot { padding: 12px 20px; border-top: 1px solid var(--border-light); display: flex; align-items: center; justify-content: flex-end; gap: 8px; background: #fff; }
-.ftl-scope .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: #1d2129; color: #fff; padding: 7px 14px; border-radius: 6px; font-size: 12px; z-index: 99; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+.ftl-scope .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: var(--color-text-primary, #303133); color: #fff; padding: 7px 14px; border-radius: 6px; font-size: 12px; z-index: 99; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
 .ftl-scope .toast.is-show { opacity: 1; }
 .ftl-scope /* Full-screen compare detail page (aligned with V2.1 ai2-compare-page) */
     .compare-page {
@@ -44634,7 +44749,7 @@ react/cjs/react-jsx-runtime.development.js:
 .ftl-scope .detail-card h3 { margin: 0; font-size: 13.5px; font-weight: 600; }
 .ftl-scope .detail-spec-line {
       display: flex; gap: 16px; flex-wrap: wrap;
-      padding: 8px 12px; border-radius: 6px; background: #f7f8fa;
+      padding: 8px 12px; border-radius: 6px; background: var(--color-neutral-1, #F5F7FA);
       font-size: 12px; color: var(--text-secondary);
     }
 .ftl-scope .detail-spec-line b { color: var(--text); font-family: var(--mono); margin-left: 4px; }
@@ -44643,18 +44758,18 @@ react/cjs/react-jsx-runtime.development.js:
       padding: 10px 12px;
       border: 1px solid var(--border-light);
       border-radius: 6px;
-      background: #fafbfc;
+      background: var(--color-neutral-1, #F5F7FA);
     }
 .ftl-scope .detail-kpi span { display: block; font-size: 11px; color: var(--muted); }
 .ftl-scope .detail-kpi b { display: block; margin-top: 2px; font-size: 15px; font-weight: 600; font-family: var(--mono); color: var(--text); }
 .ftl-scope .detail-table-wrap { overflow: auto; border: 1px solid var(--border-light); border-radius: 6px; max-height: 360px; }
 .ftl-scope .detail-table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 680px; }
 .ftl-scope .detail-table th, .ftl-scope .detail-table td { padding: 8px 10px; border-bottom: 1px solid var(--border-light); font-size: 12px; white-space: nowrap; text-align: left; }
-.ftl-scope .detail-table th { position: sticky; top: 0; z-index: 2; background: #f7f8fa; color: var(--text-secondary); font-weight: 500; }
+.ftl-scope .detail-table th { position: sticky; top: 0; z-index: 2; background: var(--color-neutral-1, #F5F7FA); color: var(--text-secondary); font-weight: 500; }
 .ftl-scope .detail-table th:first-child, .ftl-scope .detail-table td:first-child { position: sticky; left: 0; z-index: 3; background: #fff; min-width: 170px; }
-.ftl-scope .detail-table th:first-child { background: #f7f8fa; z-index: 4; }
-.ftl-scope .detail-table tbody tr.is-hover-linked td { background: #e8f3ff !important; }
-.ftl-scope .detail-table td.is-diff { background: #fff7e8; color: #8c5200; font-weight: 600; }
+.ftl-scope .detail-table th:first-child { background: var(--color-neutral-1, #F5F7FA); z-index: 4; }
+.ftl-scope .detail-table tbody tr.is-hover-linked td { background: var(--color-primary-bg, #E6F2FF) !important; }
+.ftl-scope .detail-table td.is-diff { background: var(--color-warning-bg, #FFF7E6); color: var(--color-orange-9, #8C5D00); font-weight: 600; }
 .ftl-scope .struct-mini { display: block; font-size: 10px; font-weight: 400; color: var(--muted); margin-top: 1px; }
 .ftl-scope .verdict { display: inline-flex; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 500; }
 .ftl-scope .verdict.is-met { background: var(--success-bg); color: var(--success); }
@@ -44676,6 +44791,7 @@ react/cjs/react-jsx-runtime.development.js:
   flex-direction: column;
   width: 100%;
   overflow: hidden;
+  background: transparent;
 }
 .page-forward-task-list-wrap[hidden] { display: none !important; }
 .page-forward-task-list-wrap .page-forward-task-list {
@@ -44684,24 +44800,490 @@ react/cjs/react-jsx-runtime.development.js:
   height: 100%;
   max-height: 100%;
   padding: 0;
+  background: transparent;
+}
+.ftl-scope.page-forward-task-list-portal {
+  background: transparent;
+}
+.page-forward-task-list-wrap .ftl-side {
+  width: 30%;
+  min-width: 320px;
+  max-width: 1300px;
+  flex: 0 0 auto;
+}
+.ftl-scope .side-head .side-title {
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+.ftl-scope .side-head .side-title > span:first-child,
+.ftl-scope .side-head .spec-state,
+.ftl-scope .side-head #widthBadge,
+.ftl-scope .side-head #clearTargetBtn {
+  white-space: nowrap;
+}
+.ftl-scope .side-head .spec-rows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.ftl-scope .side-head .spec-row {
+  flex: 1 1 200px;
+  min-width: 0;
 }
 .page-forward-task-list-wrap .ftl-surface {
   min-height: 0;
   height: 100%;
+  padding: var(--boe-primitive-spacing-6, 24px);
+  /* BOE UIKIT 2-2-content-surface panel gradient (exact match to side-nav content area) */
+  background: linear-gradient(180deg, rgba(248,249,255,0.851) 0%, rgba(247,248,251,1) 100%);
+  border: 1px solid rgba(255,255,255,0.851);
+  border-radius: var(--radius-card, 8px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.059);
+}
+.page-forward-task-list-wrap .ftl-header { padding: 0 0 12px; }
+.page-forward-task-list-wrap .ftl-status-tabs { padding: 0; }
+.page-forward-task-list-wrap .ftl-filters { padding: 12px 0; }
+.page-forward-task-list-wrap .ftl-batch-bar { padding: 7px 0; }
+.page-forward-task-list-wrap .ftl-footer { padding: 12px 0 0; }
+.page-forward-task-list-wrap .side-head { padding: 0 0 12px; }
+.page-forward-task-list-wrap .side-body { padding: 12px 0; }
+.page-forward-task-list-wrap .side-footer { padding: 12px 0 0; }
+.boe-content-surface-stack[data-boe-theme="dark"] .page-forward-task-list-wrap .ftl-surface {
+  background: linear-gradient(180deg, rgba(33,41,56,0.851) 0%, rgba(33,41,56,1) 100%);
+  border-color: rgba(49,49,49,0.851);
+}
+.page-forward-task-list-wrap .ftl-status-tabs,
+.page-forward-task-list-wrap .side-footer,
+.page-forward-task-list-wrap .ftl-header,
+.page-forward-task-list-wrap .side-head {
+  background: transparent;
+}
+/* BOE UIKIT v3.1 Basic Query List + Table (6-15-table) + Pagination + Button Tokens */
+.page-forward-task-list-wrap .ftl-toolbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 0 8px;
+}
+.page-forward-task-list-wrap .ftl-status-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-bottom: 0;
+  border-radius: var(--radius-control, 4px);
+  background: var(--color-neutral-2, #F0F2F5);
+  overflow-x: auto;
+  max-width: 100%;
+  flex: 0 1 auto;
+}
+.page-forward-task-list-wrap .ftl-status-tabs .status-tab {
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 3px;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--color-text-secondary, #606266);
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border: 0;
+  transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+.page-forward-task-list-wrap .ftl-status-tabs .status-tab::after {
+  display: none !important;
+}
+.page-forward-task-list-wrap .ftl-status-tabs .status-tab:hover:not(.is-active) {
+  color: var(--color-text-primary, #303133);
+}
+.page-forward-task-list-wrap .ftl-status-tabs .status-tab.is-active {
+  background: var(--color-bg-page, #FFFFFF);
+  color: var(--color-primary-default, #0081FF);
+  font-weight: var(--font-weight-medium, 500);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+.page-forward-task-list-wrap .ftl-status-tabs .status-tab .tab-cnt {
+  font-size: 11px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--color-text-tertiary, #909399);
+}
+.page-forward-task-list-wrap .ftl-status-tabs .status-tab.is-active .tab-cnt {
+  background: var(--color-primary-bg, #E6F2FF);
+  color: var(--color-primary-default, #0081FF);
+}
+.page-forward-task-list-wrap .ftl-toolbar-row .ftl-input--search {
+  flex: 1 1 150px;
+  min-width: 140px;
+  max-width: 260px;
+  width: auto;
+  height: 32px;
+}
+.page-forward-task-list-wrap .ftl-filters {
+  background: transparent;
+  border-bottom: 1px solid var(--color-border-base);
+  padding: 0 0 12px;
+}
+.page-forward-task-list-wrap .ftl-input,
+.page-forward-task-list-wrap .ftl-select {
+  border-color: var(--color-border-base);
+  border-radius: var(--radius-control, 4px);
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+}
+.page-forward-task-list-wrap .ftl-input::placeholder,
+.page-forward-task-list-wrap .ftl-filter-group input::placeholder {
+  color: var(--primitive-color-neutral-6, var(--color-text-tertiary));
+}
+.page-forward-task-list-wrap .ftl-input:focus,
+.page-forward-task-list-wrap .ftl-select:focus,
+.page-forward-task-list-wrap .ftl-filter-group:focus-within {
+  border-color: var(--color-primary-default);
+  box-shadow: 0 0 0 var(--component-input-focus-ring-width, 2px) var(--color-primary-bg);
+}
+.page-forward-task-list-wrap .ftl-filter-group > span {
+  background: var(--color-neutral-1);
+  color: var(--color-text-secondary);
+  border-right-color: var(--color-border-light);
+}
+.page-forward-task-list-wrap .ftl-batch-bar {
+  background: transparent;
+  border-bottom: 1px solid var(--color-border-light);
+}
+.page-forward-task-list-wrap .ftl-table-wrap {
+  background: transparent;
+}
+.page-forward-task-list-wrap table {
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--component-table-cell-color, var(--color-text-primary));
+}
+.page-forward-task-list-wrap th {
+  height: 40px;
+  padding: 0 12px;
+  background: var(--component-table-header-bg, var(--color-neutral-1));
+  color: var(--component-table-header-color, var(--color-text-secondary));
+  font-weight: var(--font-weight-medium, 500);
+  border-bottom: 0;
+  box-shadow: inset 0 -1px 0 var(--component-table-cell-border-color, var(--color-border-light));
+}
+.page-forward-task-list-wrap td,
+.page-forward-task-list-wrap tbody td.col-sticky-left,
+.page-forward-task-list-wrap tbody td.col-sticky-right {
+  height: 42px;
+  padding: 0 12px;
+  background: #fcfcfc;
+  color: var(--component-table-cell-color, var(--color-text-primary));
+  border-bottom: 0;
+  box-shadow: inset 0 -1px 0 var(--component-table-cell-border-color, var(--color-border-light));
+}
+.page-forward-task-list-wrap tbody tr:last-child td {
+  box-shadow: none;
+}
+.page-forward-task-list-wrap tbody tr:hover td {
+  background: var(--color-primary-bg);
+}
+.page-forward-task-list-wrap tbody tr.is-selected td {
+  background: var(--color-primary-bg);
+  color: var(--color-text-primary);
+}
+.page-forward-task-list-wrap tbody tr.is-selected:hover td {
+  background: var(--color-primary-bg);
+}
+.page-forward-task-list-wrap tbody tr.is-hover-linked td {
+  background: var(--color-primary-bg) !important;
+}
+.page-forward-task-list-wrap tbody tr.is-hover-linked td:first-child {
+  box-shadow: inset 2px 0 0 var(--color-primary-default), inset 0 -1px 0 var(--component-table-cell-border-color, var(--color-border-light));
+}
+.page-forward-task-list-wrap thead .col-sticky-left,
+.page-forward-task-list-wrap thead .col-sticky-right {
+  background: var(--component-table-header-bg, var(--color-neutral-1));
+}
+.page-forward-task-list-wrap input[type="checkbox"] {
+  accent-color: var(--color-primary-default);
+}
+.page-forward-task-list-wrap .ftl-footer {
+  background: transparent;
+  border-top: 0;
+  color: var(--color-text-secondary);
+}
+.page-forward-task-list-wrap .pager {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--component-pagination-gap, 4px);
+  user-select: none;
+}
+.page-forward-task-list-wrap .pager-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border: var(--component-pagination-item-border-width, 1px) solid var(--component-pagination-item-border-color, var(--color-border-base));
+  border-radius: var(--component-pagination-item-radius, var(--radius-control, 4px));
+  background: var(--component-pagination-item-bg-default, var(--color-bg-page));
+  color: var(--component-pagination-item-color-default, var(--color-text-primary));
+  font-size: var(--component-pagination-item-font-size, 14px);
+  font-weight: var(--component-pagination-item-font-weight, 500);
+  font-family: var(--font-family-base, inherit);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+.page-forward-task-list-wrap .pager-btn:hover:not(:disabled):not(.is-active) {
+  background: var(--component-pagination-item-bg-hover, var(--color-neutral-2));
+  border-color: var(--component-pagination-item-bg-active, var(--color-primary-default));
+  color: var(--component-pagination-item-bg-active, var(--color-primary-default));
+}
+.page-forward-task-list-wrap .pager-btn.is-active {
+  background: var(--component-pagination-item-bg-active, var(--color-primary-default));
+  border-color: var(--component-pagination-item-bg-active, var(--color-primary-default));
+  color: var(--component-pagination-item-color-active, var(--color-text-inverse, #FFFFFF));
+  cursor: default;
+}
+.page-forward-task-list-wrap .pager-btn:disabled {
+  background: var(--component-pagination-item-bg-disabled, transparent);
+  color: var(--component-pagination-item-color-disabled, var(--color-text-disabled));
+  border-color: var(--component-pagination-item-border-color, var(--color-border-base));
+  cursor: not-allowed;
+}
+/* BOE UIKIT v3.1 Button Component Tokens (--boe-component-button-*) */
+.ftl-scope .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--boe-component-button-content-gap);
+  height: var(--boe-component-button-size-md-height);
+  padding: 0 var(--boe-component-button-size-md-padding-x);
+  border-radius: var(--boe-component-button-radius);
+  font-size: var(--boe-component-button-size-md-font-size);
+  font-family: var(--font-family-base, inherit);
+  background: var(--boe-component-button-default-background-default);
+  color: var(--boe-component-button-default-text-default);
+  border: 1px solid var(--boe-component-button-default-border-default);
+  box-shadow: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.ftl-scope .btn:hover:not(:disabled) {
+  background: var(--boe-component-button-default-background-hover);
+  border-color: var(--boe-component-button-default-border-hover);
+  color: var(--boe-component-button-default-text-hover);
+  box-shadow: none;
+}
+.ftl-scope .btn:active:not(:disabled) {
+  background: var(--boe-component-button-default-background-active);
+  border-color: var(--boe-component-button-default-border-active);
+  color: var(--boe-component-button-default-text-active);
+  box-shadow: none;
+}
+.ftl-scope .btn:focus-visible {
+  outline: var(--boe-component-button-focus-ring-width) solid var(--boe-component-button-focus-ring-color);
+  outline-offset: var(--boe-component-button-focus-ring-offset);
+}
+.ftl-scope .btn:disabled {
+  background: var(--boe-component-button-default-background-disabled);
+  border-color: var(--boe-component-button-default-border-disabled);
+  color: var(--boe-component-button-default-text-disabled);
+  opacity: 1;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.ftl-scope .btn-sm {
+  height: var(--boe-component-button-size-sm-height);
+  padding: 0 var(--boe-component-button-size-sm-padding-x);
+  font-size: var(--boe-component-button-size-sm-font-size);
+}
+.ftl-scope .btn-primary {
+  background: var(--boe-component-button-primary-background-default);
+  border-color: var(--boe-component-button-primary-border-default);
+  color: var(--boe-component-button-primary-text-default);
+  box-shadow: none;
+}
+.ftl-scope .btn-primary:hover:not(:disabled) {
+  background: var(--boe-component-button-primary-background-hover);
+  border-color: var(--boe-component-button-primary-border-hover);
+  color: var(--boe-component-button-primary-text-hover);
+  box-shadow: none;
+}
+.ftl-scope .btn-primary:active:not(:disabled) {
+  background: var(--boe-component-button-primary-background-active);
+  border-color: var(--boe-component-button-primary-border-active);
+  color: var(--boe-component-button-primary-text-active);
+  box-shadow: none;
+}
+.ftl-scope .btn-primary:disabled {
+  background: var(--boe-component-button-primary-background-disabled);
+  border-color: var(--boe-component-button-primary-border-disabled);
+  color: var(--boe-component-button-primary-text-disabled);
+  opacity: 1;
+}
+.ftl-scope .btn-ghost {
+  background: var(--boe-component-button-text-background-default);
+  border-color: var(--boe-component-button-text-border-default);
+  color: var(--boe-component-button-text-text-default);
+  box-shadow: none;
+}
+.ftl-scope .btn-ghost:hover:not(:disabled) {
+  background: var(--boe-component-button-text-background-hover);
+  border-color: var(--boe-component-button-text-border-hover);
+  color: var(--boe-component-button-text-text-hover);
+  box-shadow: none;
+}
+.ftl-scope .btn-ghost:active:not(:disabled) {
+  background: var(--boe-component-button-text-background-active);
+  border-color: var(--boe-component-button-text-border-active);
+  color: var(--boe-component-button-text-text-active);
+  box-shadow: none;
+}
+.ftl-scope .btn-ghost:disabled {
+  background: var(--boe-component-button-text-background-disabled);
+  border-color: var(--boe-component-button-text-border-disabled);
+  color: var(--boe-component-button-text-text-disabled);
+}
+.ftl-scope .btn-danger-outline {
+  background: var(--boe-component-button-default-background-default);
+  border-color: var(--boe-component-button-danger-border-default);
+  color: var(--boe-component-button-danger-background-default);
+  box-shadow: none;
+}
+.ftl-scope .btn-danger-outline:hover:not(:disabled) {
+  background: var(--boe-component-button-danger-background-hover);
+  border-color: var(--boe-component-button-danger-border-hover);
+  color: var(--boe-component-button-danger-text-hover);
+  box-shadow: none;
+}
+.ftl-scope .btn-danger-outline:active:not(:disabled) {
+  background: var(--boe-component-button-danger-background-active);
+  border-color: var(--boe-component-button-danger-border-active);
+  color: var(--boe-component-button-danger-text-active);
+  box-shadow: none;
+}
+.ftl-scope .btn-danger-outline:disabled {
+  background: var(--boe-component-button-danger-background-disabled);
+  border-color: var(--boe-component-button-danger-border-disabled);
+  color: var(--boe-component-button-danger-text-disabled);
+}
+.ftl-scope .btn-link {
+  background: var(--boe-component-button-text-background-default);
+  border-color: var(--boe-component-button-text-border-default);
+  color: var(--boe-component-button-text-text-default);
+  border-radius: var(--boe-component-button-radius);
+}
+.ftl-scope .btn-link:hover:not(:disabled) {
+  color: var(--boe-component-button-text-text-hover);
+}
+.ftl-scope .btn-link:active:not(:disabled) {
+  color: var(--boe-component-button-text-text-active);
+}
+.ftl-scope .btn-link:focus-visible {
+  outline: var(--boe-component-button-focus-ring-width) solid var(--boe-component-button-focus-ring-color);
+  outline-offset: var(--boe-component-button-focus-ring-offset);
+}
+.ftl-scope .btn-link.is-danger {
+  color: var(--boe-component-button-danger-background-default);
+}
+.ftl-scope .btn-link.is-danger:hover:not(:disabled) {
+  color: var(--boe-component-button-danger-background-hover);
+}
+.ftl-scope .btn-link.is-danger:active:not(:disabled) {
+  color: var(--boe-component-button-danger-background-active);
+}
+.ftl-scope .brush-exit-btn {
+  border-radius: var(--boe-component-button-radius);
+  background: var(--boe-component-button-secondary-background-default);
+  border-color: var(--boe-component-button-secondary-border-default);
+  color: var(--boe-component-button-secondary-text-default);
+  font-size: var(--boe-component-button-size-sm-font-size);
+  height: var(--boe-component-button-size-sm-height);
+  padding: 0 var(--boe-component-button-size-sm-padding-x);
+  box-shadow: none;
+}
+.ftl-scope .brush-exit-btn:hover {
+  background: var(--boe-component-button-secondary-background-hover);
+  border-color: var(--boe-component-button-secondary-border-hover);
+  color: var(--boe-component-button-secondary-text-hover);
+}
+.ftl-scope .brush-exit-btn:active {
+  background: var(--boe-component-button-secondary-background-active);
+  border-color: var(--boe-component-button-secondary-border-active);
+  color: var(--boe-component-button-secondary-text-active);
+}
+.ftl-scope .color-pop-rm {
+  border-radius: var(--boe-component-button-radius);
+  background: var(--boe-component-button-text-background-default);
+  border-color: var(--boe-component-button-text-border-default);
+  color: var(--boe-component-button-danger-background-default);
+  font-size: var(--boe-component-button-size-sm-font-size);
+}
+.ftl-scope .color-pop-rm:hover {
+  background: var(--boe-component-button-danger-background-hover);
+  color: var(--boe-component-button-danger-text-hover);
+}
+.ftl-scope .legend-main,
+.ftl-scope .legend-rm {
+  background: var(--boe-component-button-text-background-default);
+  border-color: var(--boe-component-button-text-border-default);
+  color: var(--boe-component-button-default-text-default);
+}
+.ftl-scope .legend-main:focus-visible,
+.ftl-scope .legend-rm:focus-visible,
+.ftl-scope .brush-exit-btn:focus-visible,
+.ftl-scope .color-pop-rm:focus-visible {
+  outline: var(--boe-component-button-focus-ring-width) solid var(--boe-component-button-focus-ring-color);
+  outline-offset: var(--boe-component-button-focus-ring-offset);
+}
+.ftl-scope.page-forward-task-list-portal .drawer-mask {
+  align-items: stretch;
 }
 .ftl-scope.page-forward-task-list-portal .drawer {
-  height: 100vh;
+  height: 100%;
   max-height: 100dvh;
+}
+.ftl-scope .side-footer {
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ftl-scope .side-footer .btn {
+  height: var(--boe-component-button-size-md-height);
+  padding: 0 10px;
+  font-size: var(--boe-component-button-size-sm-font-size);
+}
+.ftl-scope .side-head,
+.ftl-scope .drawer-head,
+.ftl-scope .drawer-foot {
+  flex-shrink: 0;
+}
+.ftl-scope .side-body,
+.ftl-scope .drawer-body {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
 }
 .ftl-scope.page-forward-task-list-portal .compare-page {
   height: 100vh;
   max-height: 100dvh;
 }
+.ftl-scope .ftl-filter-group select {
+  min-width: 34px;
+  padding: 0 4px;
+}
 .ftl-scope {
-  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  font-family: var(--font-family-base, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif);
   font-size: 13px;
   line-height: 1.5;
-  color: var(--text);
+  color: var(--color-text-primary, #303133);
 }
 
 </style>
@@ -44717,14 +45299,15 @@ react/cjs/react-jsx-runtime.development.js:
   host.id = "pageForwardTaskListHost";
   host.className = "ftl-scope page-forward-task-list-wrap";
   host.hidden = true;
-  host.innerHTML = '<div class="page-forward-task-list is-analysis" id="appRoot">\n    <!-- Left main task surface (10 columns matching V2.1 M2) -->\n    <section class="ftl-surface ftl-main" id="leftPanel">\n      <header class="ftl-header">\n        <div class="ftl-title-group">\n          <h1 class="ftl-title">AI 正向预测</h1>\n          <span class="ftl-count" id="totalBadge">0 条</span>\n          <span class="ftl-subtitle">默认右栏 46vw（1920 下 ~880px / 45%~48%），支持拖动 520px ~ 1300px，左表保底 520px 自动极简列</span>\n        </div>\n        <div class="ftl-actions">\n          <button class="btn" id="toggleAnalysisBtn">收起色相图</button>\n          <button class="btn btn-primary" id="newTaskBtn">＋ 新建预测</button>\n        </div>\n      </header>\n\n      <div class="ftl-status-tabs" id="statusTabs" role="tablist" aria-label="任务状态切换"></div>\n\n      <div class="ftl-filters">\n        <input class="ftl-input ftl-input--search" id="searchInput" type="search" placeholder="搜索任务名称 / 来源">\n        <div class="ftl-filter-group"><span>R%</span><select id="rOp"><option value="<=">≤</option><option value=">=">≥</option><option value="=">=</option></select><input id="rVal" type="number" step="0.01" placeholder="值"></div>\n        <div class="ftl-filter-group"><span>a*</span><select id="aOp"><option value="<=">≤</option><option value=">=">≥</option><option value="=">=</option></select><input id="aVal" type="number" step="0.01" placeholder="值"></div>\n        <div class="ftl-filter-group"><span>b*</span><select id="bOp"><option value="<=">≤</option><option value=">=">≥</option><option value="=">=</option></select><input id="bVal" type="number" step="0.01" placeholder="值"></div>\n        <button class="btn btn-ghost" id="resetFilterBtn">重置</button>\n      </div>\n\n      <div class="ftl-batch-bar" id="batchBar">\n        <span class="ftl-batch-info" id="batchText">已选 0 条</span>\n        <div class="ftl-batch-ops">\n          <button class="btn btn-sm" id="batchStartBtn" style="display:none">批量开始</button>\n          <button class="btn btn-sm" id="batchPauseBtn" style="display:none">批量暂停</button>\n          <button class="btn btn-sm" id="batchExportBtn" style="display:none">批量导出</button>\n          <button class="btn btn-sm btn-danger-outline" id="stopAllBtn" style="display:none">全部停止</button>\n          <button class="btn btn-sm btn-danger-outline" id="batchDeleteBtn" style="display:none">删除所选</button>\n        </div>\n      </div>\n\n      <div class="ftl-table-wrap">\n        <table>\n          <thead>\n            <tr>\n              <th class="col-sticky-left" style="width:200px"><label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="checkAll"> 任务名称</label></th>\n              <th class="col-hide-compact">结构类型</th>\n              <th>R</th>\n              <th class="col-hide-compact">a*</th>\n              <th class="col-hide-compact">b*</th>\n              <th class="col-hide-compact">状态</th>\n              <th class="col-hide-compact">创建时间</th>\n              <th class="col-hide-compact">参数</th>\n              <th class="col-sticky-right col-hide-compact">操作</th>\n            </tr>\n          </thead>\n          <tbody id="taskTbody"></tbody>\n        </table>\n      </div>\n\n      <footer class="ftl-footer">\n        <span id="footerSummary">共 0 条</span>\n        <div class="pager" id="pagerBox"></div>\n      </footer>\n    </section>\n\n    <!-- Draggable resizer -->\n    <div class="ftl-resizer" id="splitResizer" title="左右拖动调整色相图宽度，双击恢复默认">\n      <span class="ftl-resizer-tip" id="resizerTip">640px</span>\n    </div>\n\n    <!-- Right resizable analysis panel -->\n    <aside class="ftl-surface ftl-side" id="analysisPanel">\n      <div class="side-head">\n        <div class="side-title">\n          <span>客户规格（a* / b*）</span>\n          <div style="display:flex;align-items:center;gap:6px">\n            <span class="ratio-pill" id="widthBadge"></span>\n            <span class="spec-state is-on" id="targetState">已应用</span>\n            <button class="btn btn-ghost btn-sm" id="clearTargetBtn" style="padding:0 4px">清除规格</button>\n          </div>\n        </div>\n        <div class="spec-rows">\n          <div class="spec-row"><span class="spec-name">a*</span><input class="ftl-input" id="specAMin" type="number" step="0.01" placeholder="最小" value="-1.2"><span class="spec-tilde">~</span><input class="ftl-input" id="specAMax" type="number" step="0.01" placeholder="最大" value="0.6"></div>\n          <div class="spec-row"><span class="spec-name">b*</span><input class="ftl-input" id="specBMin" type="number" step="0.01" placeholder="最小" value="-1.8"><span class="spec-tilde">~</span><input class="ftl-input" id="specBMax" type="number" step="0.01" placeholder="最大" value="0.4"></div>\n        </div>\n      </div>\n      <div class="side-body">\n        <div class="chart-box">\n          <div class="chart-head">\n            <strong style="font-size:12px">a* / b* 色相图</strong>\n            <div style="display:flex;align-items:center;gap:6px">\n              <span style="font-size:11px;color:var(--muted)" id="chartMeta">已选 0 条</span>\n              <button class="btn btn-ghost btn-sm" id="clearSelBtn" style="padding:0 4px;height:20px">清空选择</button>\n            </div>\n          </div>\n          <div class="brush-bar" id="brushBar">\n            <span>画笔：</span>\n            <div class="brush-dots" id="brushDots"></div>\n            <span class="brush-status" id="brushStatus">点击色点开启连续标记</span>\n            <button type="button" class="brush-exit-btn" onclick="window.FTL.setBrushColor(null)">退出</button>\n          </div>\n          <div class="chart-stage" id="chartStage">\n            <svg id="hueSvg" style="display:block;width:100%;height:auto"></svg>\n            <div class="hue-tooltip" id="hueTooltip" role="tooltip"></div>\n            <div class="chart-empty-overlay" id="chartEmptyOverlay">\n              <div class="chart-empty-pill" id="chartEmptyText"></div>\n            </div>\n          </div>\n        </div>\n        <div class="chart-warn" id="chartWarn"></div>\n        <div class="legend-tip"><span>项目标识</span><span>点击点位/标签换色 · 或启用画笔连点标记</span></div>\n        <div class="legend-list" id="legendList"></div>\n      </div>\n      <div class="side-footer">\n        <button class="btn" id="closeAnalysisBtn">收起</button>\n        <div style="display:flex;align-items:center;gap:8px">\n          <button class="btn" id="viewMarkedBtn" disabled title="请先在色相图中标记颜色（非石墨灰）" onclick="window.FTL.openComparePage(\'marked\')">查看已标记详情</button>\n          <button class="btn btn-primary" id="viewCompareBtn" onclick="window.FTL.openComparePage(\'all\')">查看对比详情</button>\n        </div>\n      </div>\n    </aside>\n  </div>\n\n  ';
+  host.innerHTML = '<div class="page-forward-task-list is-analysis" id="appRoot">\n    <!-- Left main task surface (10 columns matching V2.1 M2) -->\n    <section class="ftl-surface ftl-main" id="leftPanel">\n      <header class="ftl-header">\n        <div class="ftl-title-group">\n          <h1 class="ftl-title">AI 正向预测</h1>\n          <span class="ftl-count" id="totalBadge">0 条</span>\n          <span class="ftl-subtitle">默认右栏 30%，支持拖动调整宽度，左表保底 520px 自动极简列</span>\n        </div>\n        <div class="ftl-actions">\n          <button class="btn" id="toggleAnalysisBtn">收起色相图</button>\n          <button class="btn btn-primary" id="newTaskBtn">＋ 新建预测</button>\n        </div>\n      </header>\n\n      <div class="ftl-toolbar-row">\n        <div class="ftl-status-tabs" id="statusTabs" role="tablist" aria-label="任务状态切换"></div>\n        <input class="ftl-input ftl-input--search" id="searchInput" type="search" placeholder="搜索任务名称 / 来源">\n      </div>\n\n      <div class="ftl-filters">\n        <div class="ftl-filter-group"><span>R%</span><select id="rOp"><option value="<=">≤</option><option value=">=">≥</option><option value="=">=</option></select><input id="rVal" type="number" step="0.01" placeholder="值"></div>\n        <div class="ftl-filter-group"><span>a*</span><select id="aOp"><option value="<=">≤</option><option value=">=">≥</option><option value="=">=</option></select><input id="aVal" type="number" step="0.01" placeholder="值"></div>\n        <div class="ftl-filter-group"><span>b*</span><select id="bOp"><option value="<=">≤</option><option value=">=">≥</option><option value="=">=</option></select><input id="bVal" type="number" step="0.01" placeholder="值"></div>\n        <button class="btn btn-ghost" id="resetFilterBtn">重置</button>\n      </div>\n\n      <div class="ftl-batch-bar" id="batchBar">\n        <span class="ftl-batch-info" id="batchText">已选 0 条</span>\n        <div class="ftl-batch-ops">\n          <button class="btn btn-sm" id="batchStartBtn" style="display:none">批量开始</button>\n          <button class="btn btn-sm" id="batchPauseBtn" style="display:none">批量暂停</button>\n          <button class="btn btn-sm" id="batchExportBtn" style="display:none">批量导出</button>\n          <button class="btn btn-sm btn-danger-outline" id="stopAllBtn" style="display:none">全部停止</button>\n          <button class="btn btn-sm btn-danger-outline" id="batchDeleteBtn" style="display:none">删除所选</button>\n        </div>\n      </div>\n\n      <div class="ftl-table-wrap">\n        <table>\n          <thead>\n            <tr>\n              <th class="col-sticky-left" style="width:200px"><label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="checkAll"> 任务名称</label></th>\n              <th class="col-hide-compact">结构类型</th>\n              <th>R</th>\n              <th class="col-hide-compact">a*</th>\n              <th class="col-hide-compact">b*</th>\n              <th class="col-hide-compact">状态</th>\n              <th class="col-hide-compact">创建时间</th>\n              <th class="col-hide-compact">参数</th>\n              <th class="col-sticky-right col-hide-compact">操作</th>\n            </tr>\n          </thead>\n          <tbody id="taskTbody"></tbody>\n        </table>\n      </div>\n\n      <footer class="ftl-footer">\n        <span id="footerSummary">共 0 条</span>\n        <div class="pager" id="pagerBox"></div>\n      </footer>\n    </section>\n\n    <!-- Draggable resizer -->\n    <div class="ftl-resizer" id="splitResizer" title="左右拖动调整色相图宽度，双击恢复默认">\n      <span class="ftl-resizer-tip" id="resizerTip">640px</span>\n    </div>\n\n    <!-- Right resizable analysis panel -->\n    <aside class="ftl-surface ftl-side" id="analysisPanel">\n      <div class="side-head">\n        <div class="side-title">\n          <span>客户规格（a* / b*）</span>\n          <div style="display:flex;align-items:center;gap:6px">\n            <span class="ratio-pill" id="widthBadge"></span>\n            <span class="spec-state is-on" id="targetState">已应用</span>\n            <button class="btn btn-ghost btn-sm" id="clearTargetBtn" style="padding:0 4px">清除规格</button>\n          </div>\n        </div>\n        <div class="spec-rows">\n          <div class="spec-row"><span class="spec-name">a*</span><input class="ftl-input" id="specAMin" type="number" step="0.01" placeholder="最小" value="-1.2"><span class="spec-tilde">~</span><input class="ftl-input" id="specAMax" type="number" step="0.01" placeholder="最大" value="0.6"></div>\n          <div class="spec-row"><span class="spec-name">b*</span><input class="ftl-input" id="specBMin" type="number" step="0.01" placeholder="最小" value="-1.8"><span class="spec-tilde">~</span><input class="ftl-input" id="specBMax" type="number" step="0.01" placeholder="最大" value="0.4"></div>\n        </div>\n      </div>\n      <div class="side-body">\n        <div class="chart-box">\n          <div class="chart-head">\n            <strong style="font-size:12px">a* / b* 色相图</strong>\n            <div style="display:flex;align-items:center;gap:6px">\n              <span style="font-size:11px;color:var(--muted)" id="chartMeta">已选 0 条</span>\n              <button class="btn btn-ghost btn-sm" id="clearSelBtn" style="padding:0 4px;height:20px">清空选择</button>\n            </div>\n          </div>\n          <div class="brush-bar" id="brushBar">\n            <span>画笔：</span>\n            <div class="brush-dots" id="brushDots"></div>\n            <span class="brush-status" id="brushStatus">点击色点开启连续标记</span>\n            <button type="button" class="brush-exit-btn" onclick="window.FTL.setBrushColor(null)">退出</button>\n          </div>\n          <div class="chart-stage" id="chartStage">\n            <svg id="hueSvg" style="display:block;width:100%;height:auto"></svg>\n            <div class="hue-tooltip" id="hueTooltip" role="tooltip"></div>\n            <div class="chart-empty-overlay" id="chartEmptyOverlay">\n              <div class="chart-empty-pill" id="chartEmptyText"></div>\n            </div>\n          </div>\n        </div>\n        <div class="chart-warn" id="chartWarn"></div>\n        <div class="legend-tip"><span>项目标识</span><span>点击点位/标签换色 · 或启用画笔连点标记</span></div>\n        <div class="legend-list" id="legendList"></div>\n      </div>\n      <div class="side-footer">\n        <button class="btn" id="closeAnalysisBtn">收起</button>\n        <div style="display:flex;align-items:center;gap:8px">\n          <button class="btn" id="viewMarkedBtn" disabled title="请先在色相图中标记颜色（非石墨灰）" onclick="window.FTL.openComparePage(\'marked\')">查看已标记详情</button>\n          <button class="btn btn-primary" id="viewCompareBtn" onclick="window.FTL.openComparePage(\'all\')">查看对比详情</button>\n        </div>\n      </div>\n    </aside>\n  </div>\n\n  ';
   stack.appendChild(host);
 
   const portal = document.createElement("div");
   portal.id = "pageForwardTaskListPortal";
   portal.className = "ftl-scope page-forward-task-list-portal";
   portal.innerHTML = '<!-- V2.1-aligned New Forward Prediction drawer -->\n\n  <div class="drawer-mask" id="drawerMask" onclick="if(event.target===this)window.FTL.closeDrawer()">\n    <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="newDrawerTitle">\n      <div class="drawer-head"><h3 id="newDrawerTitle">新建预测任务</h3><button class="btn btn-ghost btn-sm" onclick="window.FTL.closeDrawer()" aria-label="关闭">✕</button></div>\n      <div class="drawer-body" id="newDrawerBody"></div>\n      <div class="drawer-foot">\n        <span class="drawer-error" id="drawerError" role="status" aria-live="polite"></span>\n        <button class="btn btn-ghost" onclick="window.FTL.resetNewDrawer()">重置</button>\n        <button class="btn" onclick="window.FTL.submitNewTask(false)">保存</button>\n        <button class="btn btn-primary" onclick="window.FTL.submitNewTask(true)">开始预测</button>\n      </div>\n    </div>\n  </div>\n  <div class="color-pop" id="colorPop" role="dialog" aria-label="项目颜色" aria-hidden="true"></div>\n  <!-- Full-screen compare detail page (aligned with V2.1) -->\n  <section class="compare-page" id="comparePage" aria-labelledby="compareTitle">\n    <div class="compare-head">\n      <button class="btn" onclick="window.FTL.closeComparePage()">← 返回 AI 正向预测</button>\n      <h2 id="compareTitle">正向预测对比详情</h2>\n      <span class="ftl-count" id="compareCount">0 条</span>\n    </div>\n    <div class="compare-content" id="compareContent"></div>\n  </section>\n  <div class="toast" id="toast"></div>';
-  document.body.appendChild(portal);
+  // Mount portal inside shellRoot so all overlays inherit BOE UIKIT v3.1 Tokens
+  shellRoot.appendChild(portal);
 
   let initialized = false;
   function initFTL() {
@@ -44884,18 +45467,18 @@ react/cjs/react-jsx-runtime.development.js:
       const xS = v => x0 + ((v + 3) / 6) * w, yS = v => y0 + h - ((v + 3) / 6) * h;
       let ticks = '';
       for (let v = -3; v <= 3; v++) {
-        ticks += `<line x1="${xS(v)}" y1="${y0+h}" x2="${xS(v)}" y2="${y0+h+3}" stroke="#86909c" stroke-width="0.8"/>`;
-        ticks += `<text x="${xS(v)}" y="${y0+h+12}" font-size="9" fill="#86909c" text-anchor="middle" font-family="ui-monospace,monospace">${v}</text>`;
-        ticks += `<line x1="${x0-3}" y1="${yS(v)}" x2="${x0}" y2="${yS(v)}" stroke="#86909c" stroke-width="0.8"/>`;
-        ticks += `<text x="${x0-6}" y="${yS(v)+3}" font-size="9" fill="#86909c" text-anchor="end" font-family="ui-monospace,monospace">${v}</text>`;
+        ticks += `<line x1="${xS(v)}" y1="${y0+h}" x2="${xS(v)}" y2="${y0+h+3}" stroke="#909399" stroke-width="0.8"/>`;
+        ticks += `<text x="${xS(v)}" y="${y0+h+12}" font-size="9" fill="#909399" text-anchor="middle" font-family="ui-monospace,monospace">${v}</text>`;
+        ticks += `<line x1="${x0-3}" y1="${yS(v)}" x2="${x0}" y2="${yS(v)}" stroke="#909399" stroke-width="0.8"/>`;
+        ticks += `<text x="${x0-6}" y="${yS(v)+3}" font-size="9" fill="#909399" text-anchor="end" font-family="ui-monospace,monospace">${v}</text>`;
       }
       let svgBody = `<image href="${hueBgUrl}" x="${x0}" y="${y0}" width="${w}" height="${h}" preserveAspectRatio="none"/>
-        <rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="none" stroke="#c9cdd4"/>
+        <rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="none" stroke="#C0C4CC"/>
         <line x1="${xS(0)}" y1="${y0}" x2="${xS(0)}" y2="${y0+h}" stroke="rgba(29,33,41,0.25)" stroke-dasharray="3 3"/>
         <line x1="${x0}" y1="${yS(0)}" x2="${x0+w}" y2="${yS(0)}" stroke="rgba(29,33,41,0.25)" stroke-dasharray="3 3"/>
         ${ticks}`;
       if (spec && spec.a && spec.b) {
-        svgBody += `<rect x="${xS(spec.a.min)}" y="${yS(spec.b.max)}" width="${Math.max(4, xS(spec.a.max)-xS(spec.a.min))}" height="${Math.max(4, yS(spec.b.min)-yS(spec.b.max))}" fill="rgba(22,93,255,0.08)" stroke="#165dff" stroke-width="1.5" stroke-dasharray="5 3"/>`;
+        svgBody += `<rect x="${xS(spec.a.min)}" y="${yS(spec.b.max)}" width="${Math.max(4, xS(spec.a.max)-xS(spec.a.min))}" height="${Math.max(4, yS(spec.b.min)-yS(spec.b.max))}" fill="rgba(0,129,255,0.08)" stroke="#0081FF" stroke-width="1.5" stroke-dasharray="5 3"/>`;
       }
       const groups = new Map();
       items.forEach(t => { const k = `${t.a.toFixed(4)}|${t.b.toFixed(4)}`; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(t); });
@@ -44903,9 +45486,9 @@ react/cjs/react-jsx-runtime.development.js:
         const t0 = group[0], cx = xS(t0.a), cy = yS(t0.b), ids = group.map(x => x.id).join(',');
         if (group.length > 1) {
           svgBody += `<g class="hue-point" data-detail-pt="${ids}" onmouseenter="window.FTL.setDetailHover('${ids}'.split(','), true)" onmouseleave="window.FTL.setDetailHover([], false)">
-            <circle class="hue-ring" cx="${cx}" cy="${cy}" r="11.5" fill="none" stroke="#1d2129" stroke-width="2" opacity="0"/>
+            <circle class="hue-ring" cx="${cx}" cy="${cy}" r="11.5" fill="none" stroke="#303133" stroke-width="2" opacity="0"/>
             ${pieSlicesSvg(cx, cy, 7.5, group.map(x => colorOf(x.id).hex))}
-            <text x="${cx+11}" y="${cy+3}" font-size="9.5" font-weight="600" fill="#1d2129">${group.length} 项</text>
+            <text x="${cx+11}" y="${cy+3}" font-size="9.5" font-weight="600" fill="#303133">${group.length} 项</text>
           </g>`;
         } else {
           const c = colorOf(t0.id);
@@ -45161,7 +45744,7 @@ react/cjs/react-jsx-runtime.development.js:
       const base = tasks.filter(t => !q || t.name.toLowerCase().includes(q) || t.source.toLowerCase().includes(q) || t.param.toLowerCase().includes(q));
       document.getElementById('statusTabs').innerHTML = defs.map(([key, label]) => {
         const cnt = key === 'all' ? base.length : base.filter(t => t.status === key).length;
-        return `<button type="button" role="tab" aria-selected="${statusFilter === key}" class="status-tab ${statusFilter === key ? 'is-active' : ''}" onclick="window.FTL.__setStatusFilter('${key}';page=1;window.FTL.render()">${label}<span class="tab-cnt">${cnt}</span></button>`;
+        return `<button type="button" role="tab" aria-selected="${statusFilter === key}" class="status-tab ${statusFilter === key ? 'is-active' : ''}" onclick="window.FTL.setStatusFilter('${key}')">${label}<span class="tab-cnt">${cnt}</span></button>`;
       }).join('');
     }
     function getFiltered() {
@@ -45199,8 +45782,8 @@ react/cjs/react-jsx-runtime.development.js:
       const boxW = Math.max(320, Math.round(svg.parentElement.clientWidth - 18) || 420);
       const plotW = boxW - 40;
       const sideBodyEl = svg.closest('.side-body');
-      const availH = sideBodyEl ? Math.max(360, sideBodyEl.clientHeight - 200) : 480;
-      const plotH = Math.max(360, Math.min(680, Math.round(Math.max(plotW * 0.85, availH))));
+      const availH = sideBodyEl ? Math.max(260, sideBodyEl.clientHeight - 230) : 420;
+      const plotH = Math.max(260, Math.min(640, Math.round(availH)));
       const boxH = plotH + 34;
       const x0 = 28, y0 = 10, w = plotW, h = plotH;
       svg.setAttribute('viewBox', `0 0 ${boxW} ${boxH}`);
@@ -45210,21 +45793,21 @@ react/cjs/react-jsx-runtime.development.js:
       let ticks = '';
       for (let v = -3; v <= 3; v++) {
         const tx = xS(v), ty = yS(v);
-        ticks += `<line x1="${tx}" y1="${y0+h}" x2="${tx}" y2="${y0+h+3}" stroke="#86909c" stroke-width="0.8"/>`;
-        ticks += `<text x="${tx}" y="${y0+h+12}" font-size="9" fill="#86909c" text-anchor="middle" font-family="ui-monospace,monospace">${v}</text>`;
-        ticks += `<line x1="${x0-3}" y1="${ty}" x2="${x0}" y2="${ty}" stroke="#86909c" stroke-width="0.8"/>`;
-        ticks += `<text x="${x0-6}" y="${ty+3}" font-size="9" fill="#86909c" text-anchor="end" font-family="ui-monospace,monospace">${v}</text>`;
+        ticks += `<line x1="${tx}" y1="${y0+h}" x2="${tx}" y2="${y0+h+3}" stroke="#909399" stroke-width="0.8"/>`;
+        ticks += `<text x="${tx}" y="${y0+h+12}" font-size="9" fill="#909399" text-anchor="middle" font-family="ui-monospace,monospace">${v}</text>`;
+        ticks += `<line x1="${x0-3}" y1="${ty}" x2="${x0}" y2="${ty}" stroke="#909399" stroke-width="0.8"/>`;
+        ticks += `<text x="${x0-6}" y="${ty+3}" font-size="9" fill="#909399" text-anchor="end" font-family="ui-monospace,monospace">${v}</text>`;
       }
 
       let out = `<image href="${hueBgUrl}" x="${x0}" y="${y0}" width="${w}" height="${h}" preserveAspectRatio="none"/>
-        <rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="none" stroke="#c9cdd4"/>
+        <rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="none" stroke="#C0C4CC"/>
         <line x1="${xS(0)}" y1="${y0}" x2="${xS(0)}" y2="${y0+h}" stroke="rgba(29,33,41,0.28)" stroke-dasharray="3 3"/>
         <line x1="${x0}" y1="${yS(0)}" x2="${x0+w}" y2="${yS(0)}" stroke="rgba(29,33,41,0.28)" stroke-dasharray="3 3"/>
         ${ticks}
-        <text x="${x0+w}" y="${y0+h+21}" font-size="9" fill="#4e5969" text-anchor="end">a*</text>
-        <text x="8" y="${y0+8}" font-size="9" fill="#4e5969">b*</text>`;
+        <text x="${x0+w}" y="${y0+h+21}" font-size="9" fill="#606266" text-anchor="end">a*</text>
+        <text x="8" y="${y0+8}" font-size="9" fill="#606266">b*</text>`;
       if (hasSpec) {
-        out += `<rect x="${xS(Math.min(aMin,aMax))}" y="${yS(Math.max(bMin,bMax))}" width="${Math.max(4,xS(Math.max(aMin,aMax))-xS(Math.min(aMin,aMax)))}" height="${Math.max(4,yS(Math.min(bMin,bMax))-yS(Math.max(bMin,bMax)))}" fill="rgba(22,93,255,0.08)" stroke="#165dff" stroke-width="1.5" stroke-dasharray="5 3"/>`;
+        out += `<rect x="${xS(Math.min(aMin,aMax))}" y="${yS(Math.max(bMin,bMax))}" width="${Math.max(4,xS(Math.max(aMin,aMax))-xS(Math.min(aMin,aMax)))}" height="${Math.max(4,yS(Math.min(bMin,bMax))-yS(Math.max(bMin,bMax)))}" fill="rgba(0,129,255,0.08)" stroke="#0081FF" stroke-width="1.5" stroke-dasharray="5 3"/>`;
       }
       const plot = allFiltered.filter(t => selectedIds.has(t.id) && isPlotable(t));
       // Group identical (a*, b*) points (exact V2.1 overlap merging)
@@ -45244,12 +45827,12 @@ react/cjs/react-jsx-runtime.development.js:
         if (group.length > 1) {
           const colors = group.map(x => colorOf(x.id).hex);
           out += `<g class="hue-point" data-point-ids="${ids}">
-            <circle class="hue-ring" cx="${cx}" cy="${cy}" r="11.5" fill="none" stroke="#1d2129" stroke-width="2" opacity="0"/>
+            <circle class="hue-ring" cx="${cx}" cy="${cy}" r="11.5" fill="none" stroke="#303133" stroke-width="2" opacity="0"/>
             ${pieSlicesSvg(cx, cy, 7.5, colors)}
-            <circle cx="${cx + 7.5}" cy="${cy - 7.5}" r="6.5" fill="#1d2129" stroke="#fff" stroke-width="1"/>
+            <circle cx="${cx + 7.5}" cy="${cy - 7.5}" r="6.5" fill="#303133" stroke="#fff" stroke-width="1"/>
             <text x="${cx + 7.5}" y="${cy - 4.5}" font-size="8" fill="#fff" text-anchor="middle" font-family="ui-monospace,monospace">${group.length}</text>
           </g>
-          <text class="hue-point-label" data-label-ids="${ids}" x="${cx + 11}" y="${cy + 3}" font-size="9.5" font-weight="600" fill="#1d2129">${group.length} 项</text>`;
+          <text class="hue-point-label" data-label-ids="${ids}" x="${cx + 11}" y="${cy + 3}" font-size="9.5" font-weight="600" fill="#303133">${group.length} 项</text>`;
         } else {
           const c = colorOf(t0.id);
           const shortName = t0.name.slice(-3);
@@ -45612,7 +46195,7 @@ react/cjs/react-jsx-runtime.development.js:
     window.addEventListener('mousemove', e => {
       if (!dragging) return;
       const rect = appRoot.getBoundingClientRect();
-      const minRight = rect.width >= 1600 ? 520 : 440;
+      const minRight = 320;
       const maxRight = Math.min(1300, rect.width - 520 - 40);
       const newW = Math.max(minRight, Math.min(maxRight, rect.right - e.clientX - 14));
       sidePanel.style.width = `${Math.round(newW)}px`;

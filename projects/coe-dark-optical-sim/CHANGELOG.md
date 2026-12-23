@@ -16,6 +16,14 @@
   - 全屏 **`对比详情页`**（打通 `查看对比详情` 与 `查看已标记详情 (N)`，含规格 KPI、联动点图、结果判定表与 `仅看差异` 参数矩阵）。
   - 右侧 `720px` 宽抽屉 **`新建预测任务`**（完整对齐 `V2.1`：结构分流、`已有开口`/`未知开口` 草稿保留、`RGB椭圆` 联动、`COC` 四分区、CF 彩膜、实测校准与内反系数校验）。
 
+### 样式打磨（BOE UIKIT v3.1 组件 Token 对齐与布局优化 · 2026-12-23）
+- **面板与画布**：左右双栏（`AI 正向预测` / `客户规格（a* / b*）`）直接应用 BOE `2-2-content-surface` 渐变底色（含深色模式适配），统一面板内边距为 `24px`（`--boe-primitive-spacing-6`），移除外层容器多余实心底色，使面板直接浮于原生画布之上。
+- **查询列表与表格**：引用 `basic-query-list` + `6-15-table` / `--component-table-*` Token；内容行及固定列（`.col-sticky-left` / `.col-sticky-right`）默认底色统一为 `#fcfcfc`，选中/悬停/联动高亮统一为 `var(--color-primary-bg)`（`#E6F2FF`）；去掉「已选 N 条」批量栏底色。
+- **状态 Tab 与搜索框**：状态切换改造为分段式 Tab 标签样式（灰底胶囊槽 + 白色激活标签 + 主蓝文字），并与搜索框并排放在同一行；修复 Tab 点击事件 `onclick` 括号缺失问题。
+- **分页器**：去掉分页上方分割线，页码按钮对齐 BOE `.boe-page-btn` `32×32` 与 `--component-pagination-*` Token。
+- **按钮组件 Token**：内嵌 BOE 官方 `boe-button-tokens.css`（补齐浅色模式 `:root` 缺失定义），全页面所有按钮（`.btn`、`.btn-sm`、`.btn-primary`、`.btn-ghost`、`.btn-danger-outline`、`.btn-link`、`.brush-exit-btn`、`.color-pop-rm`、`.legend-main`、`.legend-rm`）全面切换为 `--boe-component-button-*` Token（主按钮扁平纯色填充、幽灵按钮主蓝文字、无多余渐变与阴影）。
+- **右侧色相图比例**：默认宽度由 `46vw` 调整为 `30%`（`min-width: 320px`），同步优化窄栏下客户规格标题与双行输入框、双行图例及底部按钮防溢出与高度适配。
+
 ### 产出物
 - 原型文件：`prototypes/COE暗态光学仿真系统_V1.1.html`
 - 关联方案档案：`proposals/forward-task-list/`（`INTERACTION_SPEC.md`、`interaction-table.html`、`states-spec.html`）
