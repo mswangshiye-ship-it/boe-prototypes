@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>交互规则汇总表 | AI正向预测-任务列表</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px 20px 28px;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: #f5f7fa;
+      color: #1d2129;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      background: #fff;
+      border: 1px solid #e5e6eb;
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+    .title { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .cnt { font-size: 11px; font-weight: 500; padding: 1px 8px; border-radius: 999px; background: #e8f3ff; color: #165dff; }
+    .ops { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 5px;
+      border: 1px solid #d7dae0;
+      background: #fff;
+      color: #1d2129;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn:hover { background: #f7f8fa; }
+    .btn-primary { background: #165dff; border-color: #165dff; color: #fff; }
+    .btn-primary:hover { background: #0e42d2; }
+    .table-wrap {
+      background: #fff;
+      border: 1px solid #e5e6eb;
+      border-radius: 8px;
+      overflow: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1040px;
+    }
+    th, td {
+      padding: 9px 11px;
+      border: 1px solid #e5e6eb;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #f7f8fa;
+      color: #4e5969;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    tbody tr:hover td.detail-cell, tbody tr:hover td.idx-cell { background: #f7faff; }
+    .idx-cell { width: 52px; text-align: center; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #4e5969; }
+    .type-cell { width: 100px; text-align: center; font-weight: 600; background: #fafbfd; white-space: nowrap; }
+    .type-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+    .type-layout { background: #e8f3ff; color: #165dff; }
+    .type-link { background: #e8ffea; color: #009a29; }
+    .pain-cell { width: 19%; color: #4e5969; background: #fcfcfd; }
+    .rule-cell { width: 17%; font-weight: 500; color: #1d2129; background: #fcfcfd; }
+    .detail-cell { width: 32%; }
+    .adv-cell { width: 22%; color: #1d2129; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      background: #f2f3f5;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none; }
+      .table-wrap { border: none; overflow: visible; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="title">
+      <span>AI正向预测 · 任务列表 · 交互规则汇总表</span>
+      <span class="cnt" id="rowCnt">0 条</span>
+    </div>
+    <div class="ops">
+      <button class="btn btn-primary" onclick="downloadCsv()">下载 Excel / CSV</button>
+      <button class="btn" onclick="downloadMd()">下载 Markdown (.md)</button>
+      <button class="btn" onclick="window.print()">打印 / 存为 PDF</button>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table id="specTable">
+      <thead>
+        <tr>
+          <th style="width:52px;text-align:center">序号</th>
+          <th style="width:100px;text-align:center">优化类型</th>
+          <th>原有痛点</th>
+          <th>本次优化交互规则说明</th>
+          <th>具体交互说明</th>
+          <th>改后优势说明</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <script>
+    const rows = [
+      { type: '布局', pain: '固定左右分栏，宽屏下色相图区域局促，小屏下易挤压破版', rule: '渐进式可拖拽双栏比例与左表自适应极简列', detail: '默认分析态右栏宽度 clamp(440px, 46vw, 880px)（1920 视口下约 820~880px / 45%~48%）', adv: '兼顾批量管理态与多任务光学分析态，1280~1920 屏幕均不破版' },
+      { type: '布局', pain: '固定左右分栏，宽屏下色相图区域局促，小屏下易挤压破版', rule: '渐进式可拖拽双栏比例与左表自适应极简列', detail: '拖拽边界：≥1600px 视口右栏最小 520px（小屏保底 440px），最大 1300px，左表硬保底 520px', adv: '保证规格输入不换行、色相图清晰可读，左表始终可用' },
+      { type: '布局', pain: '固定左右分栏，宽屏下色相图区域局促，小屏下易挤压破版', rule: '渐进式可拖拽双栏比例与左表自适应极简列', detail: '左栏实际宽 < 680px 时自动切换为极简列（仅保留：勾选 + 任务名称 + R%）', adv: '拉宽看色相图时避免表格横向挤压，仍可顺手选点' },
+      { type: '布局', pain: '固定左右分栏，宽屏下色相图区域局促，小屏下易挤压破版', rule: '渐进式可拖拽双栏比例与左表自适应极简列', detail: '双击中间分隔条一键恢复默认双栏比例并提示', adv: '误拖后可快速复位，降低操作成本' },
+      { type: '布局', pain: '色相图随容器变化留白或变形，难以读数', rule: '色相图容器自适应与小字号坐标轴', detail: '动态测量容器宽度重绘 viewBox，铺满分析区并随拉宽实时适配', adv: '大屏看图视野最大化，无多余留白' },
+      { type: '布局', pain: '色相图随容器变化留白或变形，难以读数', rule: '色相图容器自适应与小字号坐标轴', detail: '横纵轴显示 -3 ~ 3 刻度线与 9px 等宽小字号数值标签', adv: '坐标读数更直观，不抢占散点视觉重心' },
+      { type: '布局', pain: '列表状态筛选用下拉框，隐藏各状态数量且切换需 2 次点击', rule: '状态筛选升级为带实时计数角标的 Tab', detail: '顶部展示 全部 / 待执行 / 排队 / 运行中 / 完成 / 失败 Tab，自动显示当前搜索条件下的实时计数，点击切换筛选', adv: '一眼掌握各状态任务分布，切换筛选只需 1 次点击' },
+      { type: '布局', pain: '客户规格双行输入占用过多纵向空间', rule: '客户规格改为单行紧凑输入排版', detail: '单行展示：a* [最小] ~ [最大]  b* [最小] ~ [最大]', adv: '释放纵向空间，让色相图展示面积更大' },
+      { type: '布局', pain: '新建预测任务采用居中弹窗遮挡主列表与色相图，长表单阅读与参考对比不便', rule: '新建预测任务由弹窗改为右侧宽抽屉', detail: '点击「＋ 新建预测」从右侧滑出 700px 宽抽屉（含基础与结构、CF 彩膜配置等分段表单，底部固定取消/保存/保存并开始预测）', adv: '保留左侧任务上下文不跳出页面，长表单纵向浏览更顺畅，扩展空间更充足' },
+      { type: '列表-色相图', pain: '禁用未完成状态无法批量操作；放开勾选后又困惑「勾了为何图上没点」', rule: '列表勾选职责定义（统一全 5 态勾选 + 状态自动分流 + 显式反馈）', detail: '单选 / 多选操作：点击 Checkbox 支持自由单选（只看 1 个点）或多选（多点叠加对比）', adv: '一个勾选体系同时满足单点定位与多点对比' },
+      { type: '列表-色相图', pain: '禁用未完成状态无法批量操作；放开勾选后又困惑「勾了为何图上没点」', rule: '列表勾选职责定义（统一全 5 态勾选 + 状态自动分流 + 显式反馈）', detail: '点击行区域切换：点击行内非按钮/输入区域等价于切换该行 Checkbox 状态', adv: '放大点击热区，高频勾选更顺手不易误触' },
+      { type: '列表-色相图', pain: '禁用未完成状态无法批量操作；放开勾选后又困惑「勾了为何图上没点」', rule: '列表勾选职责定义（统一全 5 态勾选 + 状态自动分流 + 显式反馈）', detail: '全 5 态可勾选：待执行 / 排队 / 运行中 / 完成 / 失败 均允许勾选，不禁用 Checkbox', adv: '解除批量开始/暂停/删除被禁用的阻塞' },
+      { type: '列表-色相图', pain: '禁用未完成状态无法批量操作；放开勾选后又困惑「勾了为何图上没点」', rule: '列表勾选职责定义（统一全 5 态勾选 + 状态自动分流 + 显式反馈）', detail: '行内视觉区分：已勾选且「完成」行显示色相图同色圆点（已入图）；未完成/失败勾选行仅打勾、不显示色点（仅管理）', adv: '一眼区分「已入图对比」与「仅参与批量管理」' },
+      { type: '列表-色相图', pain: '禁用未完成状态无法批量操作；放开勾选后又困惑「勾了为何图上没点」', rule: '列表勾选职责定义（统一全 5 态勾选 + 状态自动分流 + 显式反馈）', detail: '表头全选范围：作用于当前筛选结果中的全部行，实时同步全选（checked）/ 半选（indeterminate）/ 空列表禁用态', adv: '全选结果可预期，半选状态反馈准确' },
+      { type: '列表-色相图', pain: '禁用未完成状态无法批量操作；放开勾选后又困惑「勾了为何图上没点」', rule: '列表勾选职责定义（统一全 5 态勾选 + 状态自动分流 + 显式反馈）', detail: '批量操作栏按需显隐与计数：根据选中项状态动态显隐并标注生效条数——批量开始 (N)（待执行+失败）、批量暂停 (N)（排队+运行中）、批量导出 (N)（完成）、删除所选 (N)（非运行中，自动跳过运行中并提示）', adv: '避免无效按钮干扰，操作前即可明确生效范围与条数' },
+      { type: '列表-色相图', pain: '禁用未完成状态无法批量操作；放开勾选后又困惑「勾了为何图上没点」', rule: '列表勾选职责定义（统一全 5 态勾选 + 状态自动分流 + 显式反馈）', detail: '批量摘要与右栏反馈：存在非完成勾选项时，批量条提示「已选 X 条（Y 条已入图 · Z 条仅管理）」，图表右上角显示「已选 X 条 · Y 条已入图」，图下显示琥珀色提示条「Z 条未完成/失败任务仅参与批量管理，未在色相图展示」', adv: '彻底消除「勾了任务但右侧没点」的认知疑惑' },
+      { type: '列表-色相图', pain: '禁用未完成状态无法批量操作；放开勾选后又困惑「勾了为何图上没点」', rule: '列表勾选职责定义（统一全 5 态勾选 + 状态自动分流 + 显式反馈）', detail: '仅选非完成态空图遮罩：勾选项中 0 条可入图时，图表中央显示遮罩「所选 X 条任务暂无色相结果（仅参与批量管理） / 勾选「完成」任务可查看点位」', adv: '极端筛选/勾选场景下仍给出清晰原因与引导' },
+      { type: '列表-色相图', pain: '禁用未完成状态无法批量操作；放开勾选后又困惑「勾了为何图上没点」', rule: '列表勾选职责定义（统一全 5 态勾选 + 状态自动分流 + 显式反馈）', detail: '双向实时同步：点击右侧「清空选择」、图例胶囊 × 或 Popover 内 × 移出，立即同步取消左侧 Checkbox 勾选并清除自定义颜色', adv: '左右两侧状态永远一致，不出现残留勾选或孤儿配色' },
+      { type: '列表-色相图', pain: '密集点位长标签重叠，Hover 点位难以对照下方图例与表格行', rule: '点位 Hover 三向联动高亮、Tooltip 与重合点合并', detail: '图上短标签：每个单点旁显示任务名后 3 位（如 001，带虚线下划线），避免长名称遮挡', adv: '大幅减少密集区域的文字重叠' },
+      { type: '列表-色相图', pain: '密集点位长标签重叠，Hover 点位难以对照下方图例与表格行', rule: '点位 Hover 三向联动高亮、Tooltip 与重合点合并', detail: '三向联动高亮：Hover 图上圆点、短标签或下方图例胶囊时，命中点放大（r: 6.5 → 8.5）并显示外环，命中图例边框变该项目色并浅蓝底，左侧表格对应行浅蓝底 + 左侧 2px 蓝色指示条', adv: '从图上看到异常点后，能瞬间对照图例和表格参数' },
+      { type: '列表-色相图', pain: '密集点位长标签重叠，Hover 点位难以对照下方图例与表格行', rule: '点位 Hover 三向联动高亮、Tooltip 与重合点合并', detail: '未命中降噪：Hover 聚焦时，其余点位与短标签降为 opacity: 0.22，其余图例降为 opacity: 0.32', adv: '在多点密集中让当前聚焦对象清晰跳出' },
+      { type: '列表-色相图', pain: '密集点位长标签重叠，Hover 点位难以对照下方图例与表格行', rule: '点位 Hover 三向联动高亮、Tooltip 与重合点合并', detail: 'Hover Tooltip：Hover 点位或短标签时在点位正上方浮出任务名与 R% · a* · b*（重合点以细线分隔列出全部）', adv: '无需转头查表即可快速读取精确光学指标' },
+      { type: '列表-色相图', pain: '密集点位长标签重叠，Hover 点位难以对照下方图例与表格行', rule: '点位 Hover 三向联动高亮、Tooltip 与重合点合并', detail: '重合点合并：完全相同 (a*, b*) 坐标的点位合并渲染为 SVG 扇形拼色圆点 + 右上角深色数量角标 + N 项 标签', adv: '避免相同坐标点互相覆盖导致漏看数据' },
+      { type: '列表-色相图', pain: '方案 A/B 色板不统一，新勾点位自动循环着色导致重点不突出', rule: '色相图默认颜色与 5 色 Popover 换色规则（对齐 V2.1）', detail: '5 色色板 Token：石墨灰 #6b7382、蓝色 #0000ff、绿色 #58a77e、紫色 #9577cc、品红 #c178a5', adv: '视觉规范与主平台 V2.1 1:1 保持一致' },
+      { type: '列表-色相图', pain: '方案 A/B 色板不统一，新勾点位自动循环着色导致重点不突出', rule: '色相图默认颜色与 5 色 Popover 换色规则（对齐 V2.1）', detail: '默认颜色规则：所有新勾选入图任务统一默认石墨灰 #6b7382；仅主动选色（≠ 石墨灰）写入记录；取消勾选/移出/清空时清除颜色记录，重选恢复石墨灰', adv: '未标记数据保持低视觉噪声，主动标记的重点点位更醒目' },
+      { type: '列表-色相图', pain: '方案 A/B 色板不统一，新勾点位自动循环着色导致重点不突出', rule: '色相图默认颜色与 5 色 Popover 换色规则（对齐 V2.1）', detail: '三入口统一弹出 5 色 Popover：点击图上圆点、点击点位旁短标签、或点击下方图例胶囊左侧主体（色点+任务名），均弹出同一个 5 色 Popover；点击空白处、选色、再点触发器或按 Esc 关闭', adv: '无论用户视线在图上还是图例区，都能就近一步换色' },
+      { type: '列表-色相图', pain: '点位多时需「看图 → 去下方找图例 → 换色」，标记效率低', rule: '点位直接标记与连续画笔模式', detail: '单点 Popover 快捷移出：单点 Popover 末尾附「× 移出」，可直接从图上移出对比', adv: '清理干扰点无需再回到列表或下方查找' },
+      { type: '列表-色相图', pain: '点位多时需「看图 → 去下方找图例 → 换色」，标记效率低', rule: '点位直接标记与连续画笔模式', detail: '重合点分列换色：点击重合点弹出扩展面板，顶部支持「重合点（N）· 全部设为」一键整叠换色，下方分列各任务独立换色', adv: '解决重叠点难以逐个选中的痛点' },
+      { type: '列表-色相图', pain: '点位多时需「看图 → 去下方找图例 → 换色」，标记效率低', rule: '点位直接标记与连续画笔模式', detail: '连续画笔模式：色相图上方提供「画笔：」5 色圆点条，选中颜色后画布呈对应色描边 + crosshair 光标，连点任意点位/短标签直接着色（再点同色恢复石墨灰），点「退出」、再点当前色、Esc 或「清空选择」退出', adv: '多点批量打标无需反复开关弹窗，操作耗时大幅缩短' },
+      { type: '列表-色相图', pain: '标记完重点点位后，需逐个移出未标记灰色点才能看目标报告', rule: '已标记点位详情直达入口', detail: '查看对比详情旁新增「查看已标记详情」按钮：仅统计当前已入图且颜色 ≠ 石墨灰的点位；计数为 0 时置灰禁用，> 0 时启用并显示「查看已标记详情 (N)」', adv: '无需手动清理未标记灰色点，一步直达目标点位详情与报告' },
+    ];
+
+    function computeSpans(key, requirePrevSame = null) {
+      const spans = new Array(rows.length).fill(1);
+      for (let i = rows.length - 1; i > 0; i--) {
+        const same = rows[i][key] === rows[i - 1][key] && (!requirePrevSame || rows[i][requirePrevSame] === rows[i - 1][requirePrevSame]);
+        if (same) {
+          spans[i - 1] += spans[i];
+          spans[i] = 0;
+        }
+      }
+      return spans;
+    }
+
+    const typeSpans = computeSpans('type');
+    const painSpans = computeSpans('pain', 'type');
+    const ruleSpans = computeSpans('rule', 'pain');
+
+    document.getElementById('rowCnt').textContent = `共 ${rows.length} 条`;
+    document.getElementById('tbody').innerHTML = rows.map((r, i) => {
+      const typeCls = r.type === '布局' ? 'type-layout' : 'type-link';
+      const tdType = typeSpans[i] ? `<td class="type-cell" rowspan="${typeSpans[i]}"><span class="type-badge ${typeCls}">${r.type}</span></td>` : '';
+      const tdPain = painSpans[i] ? `<td class="pain-cell" rowspan="${painSpans[i]}">${r.pain}</td>` : '';
+      const tdRule = ruleSpans[i] ? `<td class="rule-cell" rowspan="${ruleSpans[i]}">${r.rule}</td>` : '';
+      return `<tr>
+        <td class="idx-cell">${i + 1}</td>
+        ${tdType}
+        ${tdPain}
+        ${tdRule}
+        <td class="detail-cell">${r.detail}</td>
+        <td class="adv-cell">${r.adv}</td>
+      </tr>`;
+    }).join('');
+
+    function csvCell(v) { return `"${String(v).replace(/"/g, '""')}"`; }
+    function downloadBlob(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 100);
+    }
+    function downloadCsv() {
+      const header = ['序号', '优化类型', '原有痛点', '本次优化交互规则说明', '具体交互说明', '改后优势说明'];
+      const lines = [header.map(csvCell).join(',')];
+      rows.forEach((r, i) => {
+        const pain = (i > 0 && rows[i].type === rows[i - 1].type && rows[i].pain === rows[i - 1].pain) ? '' : r.pain;
+        const rule = (i > 0 && rows[i].pain === rows[i - 1].pain && rows[i].rule === rows[i - 1].rule) ? '' : r.rule;
+        lines.push([i + 1, r.type, pain, rule, r.detail, r.adv].map(csvCell).join(','));
+      });
+      downloadBlob('\uFEFF' + lines.join('\r\n'), 'AI正向预测_任务列表_交互规则表.csv', 'text/csv;charset=utf-8;');
+    }
+    function downloadMd() {
+      const lines = [
+        '| 序号 | 优化类型 | 原有痛点 | 本次优化交互规则说明 | 具体交互说明 | 改后优势说明 |',
+        '| --- | --- | --- | --- | --- | --- |',
+      ];
+      rows.forEach((r, i) => {
+        const pain = (i > 0 && rows[i].type === rows[i - 1].type && rows[i].pain === rows[i - 1].pain) ? '同上' : r.pain;
+        const rule = (i > 0 && rows[i].pain === rows[i - 1].pain && rows[i].rule === rows[i - 1].rule) ? '同上' : r.rule;
+        lines.push(`| ${i + 1} | ${r.type} | ${pain} | ${rule} | ${r.detail} | ${r.adv} |`);
+      });
+      downloadBlob(lines.join('\n'), 'AI正向预测_任务列表_交互规则表.md', 'text/markdown;charset=utf-8;');
+    }
+  </script>
+</body>
+</html>

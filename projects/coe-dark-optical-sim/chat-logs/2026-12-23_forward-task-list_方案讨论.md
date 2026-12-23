@@ -680,4 +680,69 @@ proposals/forward-task-list/
 2、同步归档
 将SSH绑定mswangshiye-ship-it账户
 
+### 助手
+全部 3 项已一次性完成并推送成功：
+
+### 1. 交互规则与组件状态交付包（`P1.6`）
+- **[INTERACTION_SPEC.md](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/INTERACTION_SPEC.md)**：完整 6 章规范文档（优化点 Before/After、布局与响应阈值、勾选/批量/色彩/画笔/三向联动/重合点/查看已标记规则、页面状态矩阵、组件状态清单、待定 Backlog）。
+- **[states-spec.html](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/states-spec.html)**：可视化组件状态示意板（7 个区块覆盖 5 色 Token、表格行状态、批量栏、底部按钮、图例与画笔条、单点/重合点 Popover、空图遮罩、开发阈值速查），已在浏览器中验证 0 报错。
+- **[index.html](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/index.html)**：顶部版本徽标更新为 **`P1.6 · 待评审`**，新增第 4 个 Tab **`交互与状态规范`** 及 `.md` 规范直达链接。
+
+### 2. SSH 绑定 `mswangshiye-ship-it` 账户
+- 检测到本机 `~/.ssh/config` 已配置 `github-mswangshiye` 别名（绑定密钥 `/Users/wy/.ssh/id_ed25519_mswangshiye`）。
+- 已将仓库 `origin` 从 HTTPS 切换为：
+  `git@github-mswangshiye:mswangshiye-ship-it/boe-prototypes.git`
+- 后续在本机直接 `git pull` / `git push` 即可免密同步。
+
+### 3. 已归档并推送到 GitHub
+- **分支与标签**：`main`（`6396523..0bf1aea`）｜新增标签 **`ftl-p1.5`**、**`ftl-p1.6`**
+- **完整对话归档**：[2026-12-23_forward-task-list_方案讨论.md](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/chat-logs/2026-12-23_forward-task-list_方案讨论.md)（18 轮）
+- **变更记录**：[README.md](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/README.md) 已同步至 `P1.6`
+- **在线预览（GitHub Pages 自动构建约 1 分钟后生效）**：
+  - 方案对比与状态规范页：https://mswangshiye-ship-it.github.io/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/
+  - 可视化状态示意板直达：https://mswangshiye-ship-it.github.io/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/states-spec.html
+
+---
+
+## Turn 19 （2026-12-23T06:45:48Z）
+
+### 用户
+我想要的是一个表直接查看完全，表的内容有：优化类型：布局/列表-色相图、 原有痛点、本次优化交互规则说明：只说明整个交互规则：比如列表-色相图中就是列表勾选职责定义说明、具体交互说明：比如列表-色相图中修改了好多点：一行一个点说明：比如单选 / 多选操作：点击 Checkbox：自由单选（只看 1 个点）或多选（多点叠加对比）等信息，其余内容全不要，后续会一个个增加上去
+
+### 助手
+已将 [INTERACTION_SPEC.md](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/INTERACTION_SPEC.md) 精简为**单一表格**，仅保留你指定的 4 列（`优化类型` ｜ `原有痛点` ｜ `本次优化交互规则说明` ｜ `具体交互说明`），其余章节与说明已全部移除，方便后续一行一条持续追加。
+
+现在要直接同步推送到仓库，还是先继续往表里补条目？
+
+---
+
+## Turn 20 （2026-12-23T06:57:38Z）
+
+### 用户
+表里加上序号，并且将同一个内容的表格合并就行，这个表格支持本地下载；加一条新建预测任务的弹窗形式改变：由弹窗改成右抽屉；并且将表格新增一列：改后优势说明
+
+### 助手
+已更新 [INTERACTION_SPEC.md](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/INTERACTION_SPEC.md)，并新增带**真实单元格合并（`rowspan`）与本地下载（Excel/CSV、Markdown、打印 PDF）**的 [interaction-table.html](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/interaction-table.html)（已挂到对比页 `交互规则表` Tab），正在浏览器中验证渲染效果。
+
+### 助手
+已全部完成并在浏览器中验证通过（0 报错）：
+
+### 更新内容（共 30 条）
+- **[interaction-table.html](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/interaction-table.html)**（已挂载至对比页顶部 **`交互规则表`** Tab）：
+  - **6 列结构**：`序号` ｜ `优化类型` ｜ `原有痛点` ｜ `本次优化交互规则说明` ｜ `具体交互说明` ｜ `改后优势说明`。
+  - **真实合并单元格**：相同的 `优化类型`、`原有痛点`、`本次优化交互规则说明` 自动按 `rowspan` 合并（共 22 个合并单元格）。
+  - **新增第 9 条**：`新建预测任务由弹窗改为右侧宽抽屉`（`布局`）。
+  - **本地下载与导出**：右上角支持一键 **`下载 Excel / CSV`**（带 UTF-8 BOM，Excel 打开无乱码）、**`下载 Markdown (.md)`** 及 **`打印 / 存为 PDF`**。
+- **[INTERACTION_SPEC.md](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/INTERACTION_SPEC.md)**：同步更新为同构的 6 列单一表格（含序号、第 9 条右抽屉、改后优势说明）。
+- **[index.html](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/index.html)**：顶部新增 **`交互规则表`** Tab。
+
+预览页刷新后点 **`交互规则表`** 即可直接查看与下载。确认没问题后，说一句 **「同步到仓库」** 我就帮你推送到 GitHub。
+
+---
+
+## Turn 21 （2026-12-23T07:12:57Z）
+
+### 用户
+同步到仓库
+
 ---
