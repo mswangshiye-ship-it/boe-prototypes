@@ -239,6 +239,8 @@
       white-space: nowrap;
     }
     .btn:hover { background: #f7f8fa; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn:disabled:hover { background: #fff; }
     .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-ghost { border-color: transparent; background: transparent; color: var(--text-secondary); }
@@ -256,7 +258,11 @@
     th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border-light); white-space: nowrap; font-size: 12px; }
     th { position: sticky; top: 0; z-index: 2; background: #f7f8fa; color: var(--text-secondary); font-weight: 500; }
     tbody tr:hover { background: #f7f9fc; }
+    tbody tr.is-selectable { cursor: pointer; }
+    tbody tr.is-disabled td:first-child { color: var(--text-secondary); }
     tbody tr.is-selected { background: #f2f7ff; }
+    tbody tr.is-selected:hover { background: #e8f2ff; }
+    tbody tr.is-hover-linked { background: #e8f3ff !important; box-shadow: inset 2px 0 0 #165dff; }
     .col-sticky-left { position: sticky; left: 0; z-index: 1; background: inherit; }
     thead .col-sticky-left { z-index: 3; background: #f7f8fa; }
     .col-sticky-right { position: sticky; right: 0; z-index: 1; background: inherit; box-shadow: -4px 0 8px rgba(0, 0, 0, 0.03); }
@@ -305,25 +311,224 @@
     .spec-row input { width: 100%; min-width: 56px; height: 28px; font-size: 12px; border-radius: 6px; }
     .side-body { flex: 1; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
     .chart-box { border: 1px solid var(--border); border-radius: 6px; padding: 8px; background: #fff; display: flex; flex-direction: column; width: 100%; }
+    .chart-stage { position: relative; width: 100%; }
+    .chart-empty-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      pointer-events: none;
+    }
+    .chart-empty-overlay.is-show { display: flex; }
+    .chart-empty-pill {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #ffd591;
+      color: #8c5200;
+      font-size: 11.5px;
+      padding: 7px 12px;
+      border-radius: 6px;
+      text-align: center;
+      line-height: 1.5;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .chart-warn {
+      display: none;
+      font-size: 11px;
+      color: #b25e00;
+      background: #fff7e8;
+      border: 1px solid #ffd591;
+      border-radius: 5px;
+      padding: 5px 8px;
+      line-height: 1.4;
+    }
+    .chart-warn.is-show { display: block; }
     .chart-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-bottom: 6px; }
+    .hue-tooltip {
+      display: none;
+      position: absolute;
+      z-index: 25;
+      max-width: 220px;
+      padding: 6px 9px;
+      border: 1px solid #d7dae0;
+      border-radius: 6px;
+      background: #fff;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+      font-size: 11px;
+      line-height: 1.45;
+      pointer-events: none;
+      transform: translate(-50%, calc(-100% - 10px));
+      white-space: nowrap;
+    }
+    .hue-tooltip.is-show { display: block; }
+    .hue-tooltip b { display: block; color: var(--text); }
+    .hue-tooltip span { display: block; color: var(--text-secondary); font-family: var(--mono); font-size: 10.5px; }
+    .hue-tooltip hr { border: 0; border-top: 1px solid var(--border-light); margin: 4px 0; }
+    .hue-point, .hue-point-label { transition: opacity 0.14s ease; }
+    .hue-point { cursor: pointer; }
+    .hue-point.is-dim, .hue-point-label.is-dim { opacity: 0.22; }
+    .hue-point-label { cursor: pointer; user-select: none; }
+    .hue-point-label:hover { filter: drop-shadow(0 0 1px rgba(0,0,0,0.25)); }
     .legend-tip { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; }
     .legend-list { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .legend-item {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 2px;
       font-size: 11px;
-      padding: 3px 7px;
+      padding: 1px 4px 1px 2px;
       border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+      max-width: 100%;
+      transition: opacity 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .legend-item:hover, .legend-item.is-active {
+      border-color: var(--item-color, var(--primary));
+      background: var(--primary-bg);
+    }
+    .legend-item.is-dim { opacity: 0.32; }
+    .legend-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-size: 11px;
+      padding: 2px 4px 2px 5px;
+      border-radius: 999px;
+      cursor: pointer;
+      min-width: 0;
+    }
+    .legend-dot { width: 9px; height: 9px; border-radius: 50%; border: 1.2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,0.28); flex-shrink: 0; }
+    .legend-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .legend-rm { border: none; background: transparent; color: var(--muted); cursor: pointer; font-size: 13px; line-height: 1; padding: 1px 3px; border-radius: 50%; }
+    .legend-rm:hover { color: var(--danger); background: var(--danger-bg); }
+    /* 5-color popover (exact V2.1 pill bar) */
+    .color-pop {
+      display: none;
+      position: fixed;
+      z-index: 80;
+      width: max-content;
+      padding: 6px;
+      border: 1px solid #d7dae0;
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.14);
+      gap: 5px;
+      align-items: center;
+    }
+    .color-pop.is-open { display: flex; }
+    .color-pop button {
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border: 1px solid transparent;
+      border-radius: 50%;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+    }
+    .color-pop button:hover { background: #f0f2f5; }
+    .color-pop button.is-selected { border-color: var(--primary); background: var(--primary-bg); }
+    .color-pop button i {
+      display: block;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.32);
+    }
+    .color-pop-sep { width: 1px; height: 18px; background: var(--border); margin: 0 2px; flex-shrink: 0; }
+    .color-pop-rm {
+      width: auto !important;
+      height: 26px !important;
+      border-radius: 999px !important;
+      padding: 0 8px !important;
+      font-size: 11px;
+      color: var(--danger);
+      display: inline-flex !important;
+      align-items: center;
+      gap: 2px;
+      white-space: nowrap;
+    }
+    .color-pop-rm:hover { background: var(--danger-bg) !important; }
+    .color-pop.is-multi {
+      flex-direction: column;
+      align-items: stretch;
+      border-radius: 10px;
+      padding: 8px 10px;
+      gap: 6px;
+      min-width: 248px;
+    }
+    .color-pop-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text);
+    }
+    .color-pop-row.is-head {
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    .color-pop-swatches { display: inline-flex; align-items: center; gap: 2px; }
+    .color-pop.is-multi .color-pop-swatches button { width: 22px; height: 22px; }
+    .color-pop.is-multi .color-pop-swatches button i { width: 13px; height: 13px; }
+    /* Continuous Brush Coloring toolbar */
+    .brush-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      margin-bottom: 6px;
+      border-radius: 5px;
       background: #f7f8fa;
       border: 1px solid var(--border-light);
-      max-width: 100%;
+      font-size: 11px;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
     }
-    .legend-item:hover { border-color: #c9cdd4; }
-    .legend-color-btn { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,0.2); cursor: pointer; flex-shrink: 0; padding: 0; }
-    .legend-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .legend-rm { border: none; background: transparent; color: var(--muted); cursor: pointer; font-size: 12px; line-height: 1; padding: 0; margin-left: 1px; }
-    .legend-rm:hover { color: var(--danger); }
+    .brush-dots { display: inline-flex; align-items: center; gap: 4px; }
+    .brush-dot-btn {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid #fff;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.28);
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .brush-dot-btn:hover { transform: scale(1.12); }
+    .brush-dot-btn.is-active {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--primary);
+    }
+    .brush-status { color: var(--muted); margin-left: 2px; }
+    .brush-bar.is-active { background: #eef4ff; border-color: #bedaff; }
+    .brush-bar.is-active .brush-status { color: var(--primary); font-weight: 500; }
+    .brush-exit-btn {
+      margin-left: auto;
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      font-size: 11px;
+      cursor: pointer;
+      padding: 1px 6px;
+      border-radius: 4px;
+      display: none;
+    }
+    .brush-exit-btn:hover { background: rgba(22,93,255,0.1); }
+    .brush-bar.is-active .brush-exit-btn { display: inline-flex; }
+    .chart-stage.is-brush-mode { border-radius: 4px; box-shadow: 0 0 0 2px var(--brush-hex, #165dff); cursor: crosshair; }
+    .chart-stage.is-brush-mode .hue-point,
+    .chart-stage.is-brush-mode .hue-point-label { cursor: crosshair; }
     .side-footer { padding: 10px 16px; border-top: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fff; }
     .ratio-pill { font-size: 11px; color: var(--muted); font-family: var(--mono); }
 
@@ -374,10 +579,11 @@
       <div class="ftl-batch-bar" id="batchBar">
         <span class="ftl-batch-info" id="batchText">已选 0 条</span>
         <div class="ftl-batch-ops">
-          <button class="btn btn-sm" id="batchStartBtn">批量开始</button>
-          <button class="btn btn-sm" id="batchExportBtn">批量导出</button>
+          <button class="btn btn-sm" id="batchStartBtn" style="display:none">批量开始</button>
+          <button class="btn btn-sm" id="batchPauseBtn" style="display:none">批量暂停</button>
+          <button class="btn btn-sm" id="batchExportBtn" style="display:none">批量导出</button>
           <button class="btn btn-sm btn-danger-outline" id="stopAllBtn" style="display:none">全部停止</button>
-          <button class="btn btn-sm btn-danger-outline" id="batchDeleteBtn">删除所选</button>
+          <button class="btn btn-sm btn-danger-outline" id="batchDeleteBtn" style="display:none">删除所选</button>
         </div>
       </div>
 
@@ -436,14 +642,30 @@
               <button class="btn btn-ghost btn-sm" id="clearSelBtn" style="padding:0 4px;height:20px">清空选择</button>
             </div>
           </div>
-          <svg id="hueSvg" style="display:block;width:100%;height:auto"></svg>
+          <div class="brush-bar" id="brushBar">
+            <span>画笔：</span>
+            <div class="brush-dots" id="brushDots"></div>
+            <span class="brush-status" id="brushStatus">点击色点开启连续标记</span>
+            <button type="button" class="brush-exit-btn" onclick="setBrushColor(null)">退出</button>
+          </div>
+          <div class="chart-stage" id="chartStage">
+            <svg id="hueSvg" style="display:block;width:100%;height:auto"></svg>
+            <div class="hue-tooltip" id="hueTooltip" role="tooltip"></div>
+            <div class="chart-empty-overlay" id="chartEmptyOverlay">
+              <div class="chart-empty-pill" id="chartEmptyText"></div>
+            </div>
+          </div>
         </div>
-        <div class="legend-tip"><span>项目标识</span><span>点击标签换色 · × 移出对比 · 色块 = 规格范围</span></div>
+        <div class="chart-warn" id="chartWarn"></div>
+        <div class="legend-tip"><span>项目标识</span><span>点击点位/标签换色 · 或启用画笔连点标记</span></div>
         <div class="legend-list" id="legendList"></div>
       </div>
       <div class="side-footer">
         <button class="btn" id="closeAnalysisBtn">收起</button>
-        <button class="btn btn-primary" onclick="showToast('查看多任务对比详情')">查看对比详情</button>
+        <div style="display:flex;align-items:center;gap:8px">
+          <button class="btn" id="viewMarkedBtn" disabled title="请先在色相图中标记颜色（非石墨灰）" onclick="viewMarkedDetails()">查看已标记详情</button>
+          <button class="btn btn-primary" id="viewCompareBtn" onclick="showToast('查看多任务对比详情')">查看对比详情</button>
+        </div>
       </div>
     </aside>
   </div>
@@ -477,16 +699,19 @@
       </div>
     </div>
   </div>
+  <div class="color-pop" id="colorPop" role="dialog" aria-label="项目颜色" aria-hidden="true"></div>
   <div class="toast" id="toast"></div>
 
   <script>
+    // Exact V2.1 light-theme project palette; default color for all newly selected tasks is graphite
     const COLOR_OPTS = [
-      { key: 'graphite', label: '石墨灰', hex: '#4e5969' },
-      { key: 'blue', label: '蓝色', hex: '#165dff' },
-      { key: 'green', label: '绿色', hex: '#00b42a' },
-      { key: 'purple', label: '紫色', hex: '#722ed1' },
-      { key: 'magenta', label: '品红', hex: '#eb2f96' },
+      { key: 'graphite', label: '石墨灰', hex: '#6b7382' },
+      { key: 'blue', label: '蓝色', hex: '#0000ff' },
+      { key: 'green', label: '绿色', hex: '#58a77e' },
+      { key: 'purple', label: '紫色', hex: '#9577cc' },
+      { key: 'magenta', label: '品红', hex: '#c178a5' },
     ];
+    const DEFAULT_COLOR_KEY = 'graphite';
     const statusMap = { pending: ['待执行','status-pending'], queued: ['排队','status-queued'], running: ['运行中','status-running'], completed: ['完成','status-completed'], failed: ['失败','status-failed'] };
     const structMeta = { known: ['标准 · 已有开口','is-known'], unknown: ['标准 · 未知开口',''], bmSkip: ['BM Skip','is-bm'] };
 
@@ -508,7 +733,9 @@
       { id: 'PRD-1033', name: 'COE-BMSKIP-002', struct: 'bmSkip', status: 'pending', r: null, a: null, b: null, time: '2026-10-22 14:56', param: 'BM Skip 演示', source: 'BM Skip 演示' },
     ];
     let selectedIds = new Set(['PRD-1001', 'PRD-1002', 'PRD-1004', 'PRD-1032']);
-    let taskColorIdx = new Map([['PRD-1001', 1], ['PRD-1002', 2], ['PRD-1004', 3], ['PRD-1032', 4]]);
+    let taskColors = new Map();
+    let popTaskKey = null;
+    let brushColorKey = null;
     let statusFilter = 'all';
     let page = 1;
     const pageSize = 10;
@@ -532,8 +759,176 @@
 
     const showToast = msg => { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('is-show'); setTimeout(() => el.classList.remove('is-show'), 2000); };
     const cmp = (v, op, t) => v !== null && (op === '<=' ? v <= t : op === '>=' ? v >= t : Math.abs(v - t) < 0.005);
-    const colorOf = id => COLOR_OPTS[(taskColorIdx.get(id) ?? 1) % COLOR_OPTS.length];
-    function cycleColor(id) { taskColorIdx.set(id, ((taskColorIdx.get(id) ?? 1) + 1) % COLOR_OPTS.length); render(); }
+    const colorOf = id => {
+      const key = taskColors.get(id) || DEFAULT_COLOR_KEY;
+      return COLOR_OPTS.find(c => c.key === key) || COLOR_OPTS[0];
+    };
+    function removeSelected(id) { selectedIds.delete(id); taskColors.delete(id); closeColorPop(); }
+    function viewMarkedDetails() {
+      const marked = getFiltered().filter(t => selectedIds.has(t.id) && isPlotable(t) && colorOf(t.id).key !== DEFAULT_COLOR_KEY);
+      if (!marked.length) { showToast('请先在色相图中标记颜色（非石墨灰）'); return; }
+      const preview = marked.slice(0, 3).map(t => t.name).join('、') + (marked.length > 3 ? ` 等` : '');
+      showToast(`查看已标记详情：${preview}（共 ${marked.length} 条）`);
+    }
+    function syncMarkedBtn(plot) {
+      const btn = document.getElementById('viewMarkedBtn');
+      if (!btn) return;
+      const markedCnt = plot.filter(t => colorOf(t.id).key !== DEFAULT_COLOR_KEY).length;
+      btn.disabled = markedCnt === 0;
+      btn.textContent = markedCnt > 0 ? `查看已标记详情 (${markedCnt})` : '查看已标记详情';
+      btn.title = markedCnt > 0 ? `仅查看已标记颜色的 ${markedCnt} 条任务对比与报告` : '请先在色相图中标记颜色（非石墨灰）';
+    }
+    function clearAllSelected() { selectedIds.clear(); taskColors.clear(); brushColorKey = null; closeColorPop(); }
+    function setBrushColor(key) {
+      brushColorKey = (brushColorKey === key) ? null : key;
+      closeColorPop();
+      renderBrushBar();
+    }
+    function renderBrushBar() {
+      const bar = document.getElementById('brushBar');
+      const dots = document.getElementById('brushDots');
+      const status = document.getElementById('brushStatus');
+      const stage = document.getElementById('chartStage');
+      if (!bar || !dots || !status || !stage) return;
+      dots.innerHTML = COLOR_OPTS.map(c =>
+        `<button type="button" class="brush-dot-btn ${brushColorKey === c.key ? 'is-active' : ''}" title="${brushColorKey === c.key ? `退出「${c.label}」画笔` : `用「${c.label}」连续标记`}" style="background:${c.hex}" onclick="event.stopPropagation();setBrushColor('${c.key}')"></button>`
+      ).join('');
+      const activeOpt = COLOR_OPTS.find(c => c.key === brushColorKey);
+      bar.classList.toggle('is-active', !!activeOpt);
+      stage.classList.toggle('is-brush-mode', !!activeOpt);
+      if (activeOpt) {
+        stage.style.setProperty('--brush-hex', activeOpt.hex);
+        status.textContent = `已启用「${activeOpt.label}」：点击点位直接着色（再点恢复灰）`;
+      } else {
+        stage.style.removeProperty('--brush-hex');
+        status.textContent = '点击色点开启连续标记';
+      }
+    }
+    function paintIdsWithBrush(ids) {
+      if (!brushColorKey || !ids.length) return;
+      const opt = COLOR_OPTS.find(c => c.key === brushColorKey);
+      const allSame = ids.every(id => colorOf(id).key === brushColorKey);
+      const nextKey = (allSame && brushColorKey !== DEFAULT_COLOR_KEY) ? DEFAULT_COLOR_KEY : brushColorKey;
+      ids.forEach(id => {
+        if (nextKey === DEFAULT_COLOR_KEY) taskColors.delete(id);
+        else taskColors.set(id, nextKey);
+      });
+      const nextLabel = COLOR_OPTS.find(c => c.key === nextKey)?.label || '石墨灰';
+      showToast(ids.length > 1 ? `已将 ${ids.length} 个重合点设为「${nextLabel}」` : `已标记为「${nextLabel}」`);
+      render();
+    }
+    function closeColorPop() {
+      const pop = document.getElementById('colorPop');
+      if (!pop) return;
+      pop.classList.remove('is-open', 'is-multi');
+      pop.setAttribute('aria-hidden', 'true');
+      popTaskKey = null;
+    }
+    function positionColorPop(anchor) {
+      const pop = document.getElementById('colorPop');
+      const r = anchor.getBoundingClientRect();
+      pop.classList.add('is-open');
+      pop.setAttribute('aria-hidden', 'false');
+      const pw = pop.offsetWidth || 210, ph = pop.offsetHeight || 42;
+      let left = Math.min(window.innerWidth - pw - 8, Math.max(8, r.left + r.width / 2 - pw / 2));
+      let top = r.bottom + 8;
+      if (top + ph > window.innerHeight - 8) top = Math.max(8, r.top - ph - 8);
+      pop.style.left = `${Math.round(left)}px`;
+      pop.style.top = `${Math.round(top)}px`;
+    }
+    function setTaskColor(id, key) {
+      if (key === DEFAULT_COLOR_KEY) taskColors.delete(id);
+      else taskColors.set(id, key);
+    }
+    function openColorPop(ids, e) {
+      e.stopPropagation();
+      const idArr = Array.isArray(ids) ? ids : [ids];
+      const keyStr = idArr.join(',');
+      const pop = document.getElementById('colorPop');
+      if (popTaskKey === keyStr && pop.classList.contains('is-open')) { closeColorPop(); return; }
+      popTaskKey = keyStr;
+      if (idArr.length > 1) {
+        pop.classList.add('is-multi');
+        const allSwatches = COLOR_OPTS.map(c =>
+          `<button type="button" title="全部设为${c.label}" onclick="event.stopPropagation();${JSON.stringify(idArr).replace(/"/g,"'")}.forEach(x=>setTaskColor(x,'${c.key}'));closeColorPop();render()"><i style="background:${c.hex}"></i></button>`
+        ).join('');
+        const rowsHtml = idArr.map(id => {
+          const t = tasks.find(x => x.id === id);
+          const curKey = colorOf(id).key;
+          const swatches = COLOR_OPTS.map(c =>
+            `<button type="button" title="${c.label}" class="${c.key === curKey ? 'is-selected' : ''}" onclick="event.stopPropagation();setTaskColor('${id}','${c.key}');closeColorPop();render()"><i style="background:${c.hex}"></i></button>`
+          ).join('');
+          return `<div class="color-pop-row"><span>${t ? t.name : id}</span><span class="color-pop-swatches">${swatches}</span></div>`;
+        }).join('');
+        pop.innerHTML = `<div class="color-pop-row is-head"><span>重合点（${idArr.length}）· 全部设为</span><span class="color-pop-swatches">${allSwatches}</span></div>${rowsHtml}`;
+      } else {
+        const id = idArr[0];
+        pop.classList.remove('is-multi');
+        const curKey = colorOf(id).key;
+        pop.innerHTML = COLOR_OPTS.map(c =>
+          `<button type="button" title="${c.label}" aria-label="${c.label}" class="${c.key === curKey ? 'is-selected' : ''}" onclick="event.stopPropagation();setTaskColor('${id}','${c.key}');closeColorPop();render()"><i style="background:${c.hex}"></i></button>`
+        ).join('') + `<span class="color-pop-sep"></span><button type="button" class="color-pop-rm" title="从色相图移出对比" onclick="event.stopPropagation();removeSelected('${id}');render()">× 移出</button>`;
+      }
+      positionColorPop(e.currentTarget || e.target);
+    }
+    window.addEventListener('click', closeColorPop);
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeColorPop();
+        if (brushColorKey) { brushColorKey = null; renderBrushBar(); }
+      }
+    });
+
+    function pieSlicesSvg(cx, cy, r, colors) {
+      const n = colors.length;
+      if (n <= 1) return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${colors[0] || '#6b7382'}" stroke="#fff" stroke-width="1.8"/>`;
+      let d = '';
+      for (let i = 0; i < n; i++) {
+        const a0 = (i / n) * Math.PI * 2 - Math.PI / 2;
+        const a1 = ((i + 1) / n) * Math.PI * 2 - Math.PI / 2;
+        const x1 = cx + r * Math.cos(a0), y1 = cy + r * Math.sin(a0);
+        const x2 = cx + r * Math.cos(a1), y2 = cy + r * Math.sin(a1);
+        const large = (a1 - a0) > Math.PI ? 1 : 0;
+        d += `<path d="M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z" fill="${colors[i]}"/>`;
+      }
+      return `${d}<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#fff" stroke-width="1.8"/>`;
+    }
+    function setHoverIds(ids, on, tipInfo) {
+      const idSet = new Set(ids);
+      const svg = document.getElementById('hueSvg');
+      svg.querySelectorAll('[data-point-ids]').forEach(el => {
+        const hit = el.dataset.pointIds.split(',').some(id => idSet.has(id));
+        el.classList.toggle('is-active', on && hit);
+        el.classList.toggle('is-dim', on && !hit);
+        const ring = el.querySelector('.hue-ring');
+        if (ring) ring.setAttribute('opacity', on && hit ? '1' : '0');
+        const mainC = el.querySelector('.hue-main-dot');
+        if (mainC) mainC.setAttribute('r', on && hit ? '8.5' : '6.5');
+      });
+      svg.querySelectorAll('[data-label-ids]').forEach(el => {
+        const hit = el.dataset.labelIds.split(',').some(id => idSet.has(id));
+        el.classList.toggle('is-dim', on && !hit);
+      });
+      document.querySelectorAll('#legendList [data-legend-id]').forEach(el => {
+        const hit = idSet.has(el.dataset.legendId);
+        el.classList.toggle('is-active', on && hit);
+        el.classList.toggle('is-dim', on && !hit);
+      });
+      document.querySelectorAll('#taskTbody tr[data-task-id]').forEach(el => {
+        el.classList.toggle('is-hover-linked', on && idSet.has(el.dataset.taskId));
+      });
+      const tip = document.getElementById('hueTooltip');
+      if (tip) {
+        if (on && tipInfo) {
+          tip.innerHTML = tipInfo.html;
+          tip.style.left = `${tipInfo.pxPct}%`;
+          tip.style.top = `${tipInfo.pyPct}%`;
+          tip.classList.add('is-show');
+        } else {
+          tip.classList.remove('is-show');
+        }
+      }
+    }
     function renderStatusTabs() {
       const defs = [
         ['all', '全部'],
@@ -610,23 +1005,108 @@
       if (hasSpec) {
         out += `<rect x="${xS(Math.min(aMin,aMax))}" y="${yS(Math.max(bMin,bMax))}" width="${Math.max(4,xS(Math.max(aMin,aMax))-xS(Math.min(aMin,aMax)))}" height="${Math.max(4,yS(Math.min(bMin,bMax))-yS(Math.max(bMin,bMax)))}" fill="rgba(22,93,255,0.08)" stroke="#165dff" stroke-width="1.5" stroke-dasharray="5 3"/>`;
       }
-      const plot = allFiltered.filter(t => selectedIds.has(t.id) && t.a !== null);
+      const plot = allFiltered.filter(t => selectedIds.has(t.id) && isPlotable(t));
+      // Group identical (a*, b*) points (exact V2.1 overlap merging)
+      const groups = new Map();
       plot.forEach(t => {
-        const c = colorOf(t.id);
-        out += `<circle cx="${xS(t.a)}" cy="${yS(t.b)}" r="5.5" fill="${c.hex}" stroke="#fff" stroke-width="1.6"/>
-                <text x="${xS(t.a)+7}" y="${yS(t.b)+3}" font-size="9.5" font-weight="500" fill="#1d2129">${t.name}</text>`;
+        const k = `${t.a.toFixed(4)}|${t.b.toFixed(4)}`;
+        if (!groups.has(k)) groups.set(k, []);
+        groups.get(k).push(t);
+      });
+      const tipMeta = new Map();
+      groups.forEach(group => {
+        const t0 = group[0];
+        const cx = xS(t0.a), cy = yS(t0.b);
+        const ids = group.map(x => x.id).join(',');
+        const html = group.map(t => `<b>${t.name}</b><span>R ${t.r.toFixed(2)}% · a* ${t.a.toFixed(2)} · b* ${t.b.toFixed(2)}</span>`).join('<hr>');
+        tipMeta.set(ids, { html, pxPct: (cx / boxW) * 100, pyPct: (cy / boxH) * 100 });
+        if (group.length > 1) {
+          const colors = group.map(x => colorOf(x.id).hex);
+          out += `<g class="hue-point" data-point-ids="${ids}">
+            <circle class="hue-ring" cx="${cx}" cy="${cy}" r="11.5" fill="none" stroke="#1d2129" stroke-width="2" opacity="0"/>
+            ${pieSlicesSvg(cx, cy, 7.5, colors)}
+            <circle cx="${cx + 7.5}" cy="${cy - 7.5}" r="6.5" fill="#1d2129" stroke="#fff" stroke-width="1"/>
+            <text x="${cx + 7.5}" y="${cy - 4.5}" font-size="8" fill="#fff" text-anchor="middle" font-family="ui-monospace,monospace">${group.length}</text>
+          </g>
+          <text class="hue-point-label" data-label-ids="${ids}" x="${cx + 11}" y="${cy + 3}" font-size="9.5" font-weight="600" fill="#1d2129">${group.length} 项</text>`;
+        } else {
+          const c = colorOf(t0.id);
+          const shortName = t0.name.slice(-3);
+          out += `<g class="hue-point" data-point-ids="${ids}">
+            <circle class="hue-ring" cx="${cx}" cy="${cy}" r="11.5" fill="none" stroke="${c.hex}" stroke-width="2.2" opacity="0"/>
+            <circle class="hue-main-dot" cx="${cx}" cy="${cy}" r="6.5" fill="${c.hex}" stroke="#fff" stroke-width="1.8" style="filter:drop-shadow(0 0 1px rgba(0,0,0,0.35))"/>
+          </g>
+          <g class="hue-point-label" data-label-ids="${ids}" data-color-trigger="${t0.id}">
+            <text x="${cx + 9}" y="${cy - 4}" font-size="9.5" font-weight="600" fill="${c.hex}" font-family="ui-monospace,monospace" text-decoration="underline dotted">${shortName}</text>
+          </g>`;
+        }
       });
       svg.innerHTML = out;
-      document.getElementById('chartMeta').textContent = `已选 ${plot.length} 条`;
+      // Bind hover, direct dot click-to-color, and brush continuous marking
+      renderBrushBar();
+      svg.querySelectorAll('[data-point-ids]').forEach(el => {
+        const idsStr = el.dataset.pointIds;
+        const ids = idsStr.split(',');
+        el.addEventListener('mouseenter', () => setHoverIds(ids, true, tipMeta.get(idsStr)));
+        el.addEventListener('mouseleave', () => setHoverIds(ids, false));
+        el.addEventListener('click', e => {
+          e.stopPropagation();
+          if (brushColorKey) paintIdsWithBrush(ids);
+          else openColorPop(ids, e);
+        });
+      });
+      svg.querySelectorAll('[data-label-ids]').forEach(el => {
+        const idsStr = el.dataset.labelIds;
+        const ids = idsStr.split(',');
+        el.addEventListener('mouseenter', () => setHoverIds(ids, true, tipMeta.get(idsStr)));
+        el.addEventListener('mouseleave', () => setHoverIds(ids, false));
+        el.addEventListener('click', e => {
+          e.stopPropagation();
+          if (brushColorKey) paintIdsWithBrush(ids);
+          else openColorPop(ids, e);
+        });
+      });
+
+      const totalSelectedInFilter = allFiltered.filter(t => selectedIds.has(t.id)).length;
+      const nonPlotCount = Math.max(0, totalSelectedInFilter - plot.length);
+      document.getElementById('chartMeta').textContent = nonPlotCount > 0
+        ? `已选 ${totalSelectedInFilter} 条 · ${plot.length} 条已入图`
+        : `已选 ${plot.length} 条`;
+      const warnEl = document.getElementById('chartWarn');
+      warnEl.classList.toggle('is-show', nonPlotCount > 0);
+      warnEl.textContent = nonPlotCount > 0 ? `${nonPlotCount} 条未完成/失败任务仅参与批量管理，未在色相图展示` : '';
+      const emptyEl = document.getElementById('chartEmptyOverlay');
+      const showNoPointOverlay = totalSelectedInFilter > 0 && plot.length === 0;
+      emptyEl.classList.toggle('is-show', showNoPointOverlay);
+      if (showNoPointOverlay) {
+        document.getElementById('chartEmptyText').innerHTML = `所选 ${totalSelectedInFilter} 条任务暂无色相结果（仅参与批量管理）<br>勾选「完成」任务可查看点位`;
+      }
       document.getElementById('legendList').innerHTML = plot.length ? plot.map(t => {
         const c = colorOf(t.id);
-        return `<span class="legend-item" title="${t.name} | a* ${t.a.toFixed(2)}, b* ${t.b.toFixed(2)}"><button class="legend-color-btn" title="点击换色" style="background:${c.hex}" onclick="cycleColor('${t.id}')"></button><span class="legend-name">${t.name}</span><button class="legend-rm" title="移出对比" onclick="selectedIds.delete('${t.id}');render()">×</button></span>`;
-      }).join('') : '<div style="width:100%;text-align:center;color:var(--muted);padding:10px 0;font-size:12px">勾选左侧「完成」任务加入对比</div>';
+        return `<span class="legend-item" data-legend-id="${t.id}" style="--item-color:${c.hex}" title="${t.name} | R ${t.r.toFixed(2)}%, a* ${t.a.toFixed(2)}, b* ${t.b.toFixed(2)}"><button type="button" class="legend-main" onclick="openColorPop('${t.id}', event)" onmouseenter="setHoverIds(['${t.id}'], true)" onmouseleave="setHoverIds(['${t.id}'], false)"><span class="legend-dot" style="background:${c.hex}"></span><span class="legend-name">${t.name}</span></button><button type="button" class="legend-rm" title="移出对比" onclick="removeSelected('${t.id}');render()">×</button></span>`;
+      }).join('') : `<div style="width:100%;text-align:center;color:var(--muted);padding:10px 0;font-size:12px">${showNoPointOverlay ? '当前勾选项暂无可对比点位' : '勾选左侧「完成」任务加入对比'}</div>`;
+      syncMarkedBtn(plot);
+    }
+
+    function isPlotable(t) { return t.status === 'completed' && t.a !== null && t.b !== null; }
+    function toggleRow(id) {
+      const t = tasks.find(x => x.id === id);
+      if (!t) return;
+      if (selectedIds.has(id)) removeSelected(id); else selectedIds.add(id);
+      render();
+    }
+    function syncCheckAll(list) {
+      const checkedCount = list.filter(t => selectedIds.has(t.id)).length;
+      const checkAllEl = document.getElementById('checkAll');
+      checkAllEl.disabled = list.length === 0;
+      checkAllEl.checked = list.length > 0 && checkedCount === list.length;
+      checkAllEl.indeterminate = checkedCount > 0 && checkedCount < list.length;
     }
 
     function render() {
       renderStatusTabs();
       const list = getFiltered();
+      syncCheckAll(list);
       const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
       if (page > totalPages) page = totalPages;
       const slice = list.slice((page - 1) * pageSize, page * pageSize);
@@ -636,21 +1116,43 @@
       document.getElementById('pagerBox').innerHTML = Array.from({ length: totalPages }, (_, i) => i + 1).map(p => `<button class="pager-btn ${p === page ? 'is-active' : ''}" onclick="page=${p};render()">${p}</button>`).join('');
 
       const activeQ = tasks.filter(t => t.status === 'running' || t.status === 'queued').length;
+      const selTasks = tasks.filter(t => selectedIds.has(t.id));
+      const startCnt = selTasks.filter(t => t.status === 'pending' || t.status === 'failed').length;
+      const pauseCnt = selTasks.filter(t => t.status === 'queued' || t.status === 'running').length;
+      const exportCnt = selTasks.filter(t => t.status === 'completed').length;
+      const delCnt = selTasks.filter(t => t.status !== 'running').length;
+
+      const setBtn = (id, cnt, label) => {
+        const el = document.getElementById(id);
+        el.style.display = cnt > 0 ? 'inline-flex' : 'none';
+        if (cnt > 0) el.textContent = `${label} (${cnt})`;
+      };
+      setBtn('batchStartBtn', startCnt, '批量开始');
+      setBtn('batchPauseBtn', pauseCnt, '批量暂停');
+      setBtn('batchExportBtn', exportCnt, '批量导出');
+      setBtn('batchDeleteBtn', delCnt, '删除所选');
       document.getElementById('stopAllBtn').style.display = activeQ > 0 ? 'inline-flex' : 'none';
+
       const batchBar = document.getElementById('batchBar');
       if (selectedIds.size > 0 || activeQ > 0) {
         batchBar.classList.add('is-visible');
-        document.getElementById('batchText').textContent = selectedIds.size > 0 ? `已选 ${selectedIds.size} 条` : `当前 ${activeQ} 条运行/排队中`;
+        const selPlotCnt = selTasks.filter(isPlotable).length;
+        const selNonPlotCnt = selTasks.length - selPlotCnt;
+        document.getElementById('batchText').textContent = selectedIds.size > 0
+          ? (selNonPlotCnt > 0 ? `已选 ${selTasks.length} 条（${selPlotCnt} 条已入图 · ${selNonPlotCnt} 条仅管理）` : `已选 ${selTasks.length} 条`)
+          : `当前 ${activeQ} 条运行/排队中`;
       } else batchBar.classList.remove('is-visible');
 
       document.getElementById('taskTbody').innerHTML = slice.length ? slice.map(t => {
-        const [sl, sc] = statusMap[t.status], [stl, stc] = structMeta[t.struct], checked = selectedIds.has(t.id);
+        const [sl, sc] = statusMap[t.status], [stl, stc] = structMeta[t.struct];
+        const checked = selectedIds.has(t.id);
+        const plotable = isPlotable(t);
         const ops = t.status === 'running' ? `<button class="btn-link is-danger" onclick="stopTask('${t.id}')">取消</button>`
           : t.status === 'pending' ? `<button class="btn-link" onclick="startTask('${t.id}')">开始预测</button><button class="btn-link" onclick="showToast('已复制：${t.name}')">复制</button><button class="btn-link is-danger" onclick="delTask('${t.id}')">删除</button>`
           : t.status === 'failed' ? `<button class="btn-link" onclick="startTask('${t.id}')">重新预测</button><button class="btn-link is-danger" onclick="delTask('${t.id}')">删除</button>`
           : `<button class="btn-link" onclick="showToast('查看：${t.name}')">查看</button><button class="btn-link" onclick="showToast('已复制：${t.name}')">复制</button><button class="btn-link" onclick="showToast('导出：${t.name}.csv')">导出</button>`;
-        return `<tr class="${checked ? 'is-selected' : ''}">
-          <td class="col-sticky-left"><div class="task-name-cell"><input type="checkbox" ${checked ? 'checked' : ''} ${t.status === 'running' ? 'disabled' : ''} onchange="if(this.checked)selectedIds.add('${t.id}');else selectedIds.delete('${t.id}');render()">${checked ? `<span class="color-dot" style="background:${colorOf(t.id).hex}"></span>` : ''}<span>${t.name}</span></div></td>
+        return `<tr data-task-id="${t.id}" class="${checked ? 'is-selected' : ''} is-selectable" onclick="if(event.target.closest('input,button,a,label'))return;toggleRow('${t.id}')">
+          <td class="col-sticky-left"><div class="task-name-cell"><input type="checkbox" ${checked ? 'checked' : ''} onchange="if(this.checked)selectedIds.add('${t.id}');else removeSelected('${t.id}');render()">${checked && plotable ? `<span class="color-dot" style="background:${colorOf(t.id).hex}" title="已在色相图展示"></span>` : ''}<span>${t.name}</span></div></td>
           <td class="col-hide-compact"><span class="struct-tag ${stc}">${stl}</span></td>
           <td class="num">${t.r !== null ? t.r.toFixed(2) + '%' : '-'}</td>
           <td class="num col-hide-compact">${t.a !== null ? t.a.toFixed(2) : '-'}</td>
@@ -701,17 +1203,44 @@
     ['searchInput', 'rVal', 'aVal', 'bVal'].forEach(id => document.getElementById(id).addEventListener('input', () => { page = 1; render(); }));
     ['rOp', 'aOp', 'bOp'].forEach(id => document.getElementById(id).addEventListener('change', () => { page = 1; render(); }));
     document.getElementById('resetFilterBtn').addEventListener('click', () => { ['searchInput','rVal','aVal','bVal'].forEach(id => document.getElementById(id).value = ''); statusFilter = 'all'; page = 1; render(); });
-    document.getElementById('checkAll').addEventListener('change', e => { getFiltered().forEach(t => { if (t.status !== 'running') { if (e.target.checked) selectedIds.add(t.id); else selectedIds.delete(t.id); } }); render(); });
+    document.getElementById('checkAll').addEventListener('change', e => {
+      getFiltered().forEach(t => {
+        if (e.target.checked) selectedIds.add(t.id); else removeSelected(t.id);
+      });
+      render();
+    });
     document.getElementById('toggleAnalysisBtn').addEventListener('click', () => { appRoot.classList.toggle('is-analysis'); document.getElementById('toggleAnalysisBtn').textContent = appRoot.classList.contains('is-analysis') ? '收起色相图' : '打开色相图'; updateWidthBadge(); });
     document.getElementById('closeAnalysisBtn').addEventListener('click', () => { appRoot.classList.remove('is-analysis'); document.getElementById('toggleAnalysisBtn').textContent = '打开色相图'; });
     ['specAMin','specAMax','specBMin','specBMax'].forEach(id => document.getElementById(id).addEventListener('input', () => renderChart(getFiltered())));
     document.getElementById('clearTargetBtn').addEventListener('click', () => { ['specAMin','specAMax','specBMin','specBMax'].forEach(id => document.getElementById(id).value = ''); renderChart(getFiltered()); });
-    document.getElementById('clearSelBtn').addEventListener('click', () => { selectedIds.clear(); render(); });
+    document.getElementById('clearSelBtn').addEventListener('click', () => { clearAllSelected(); render(); });
     document.getElementById('newTaskBtn').addEventListener('click', () => document.getElementById('drawerMask').classList.add('is-open'));
-    document.getElementById('batchStartBtn').addEventListener('click', () => showToast('已批量开始'));
-    document.getElementById('batchExportBtn').addEventListener('click', () => showToast(`已导出 ${selectedIds.size} 条 CSV`));
+    document.getElementById('batchStartBtn').addEventListener('click', () => {
+      const targets = tasks.filter(t => selectedIds.has(t.id) && (t.status === 'pending' || t.status === 'failed'));
+      targets.forEach(t => { t.status = 'running'; });
+      showToast(`已批量开始 ${targets.length} 条任务`);
+      render();
+    });
+    document.getElementById('batchPauseBtn').addEventListener('click', () => {
+      const targets = tasks.filter(t => selectedIds.has(t.id) && (t.status === 'queued' || t.status === 'running'));
+      targets.forEach(t => { t.status = 'pending'; });
+      showToast(`已批量暂停 ${targets.length} 条任务`);
+      render();
+    });
+    document.getElementById('batchExportBtn').addEventListener('click', () => {
+      const targets = tasks.filter(t => selectedIds.has(t.id) && t.status === 'completed');
+      const skipped = selectedIds.size - targets.length;
+      showToast(`已导出 ${targets.length} 条 CSV${skipped > 0 ? `（跳过 ${skipped} 条未完成）` : ''}`);
+    });
     document.getElementById('stopAllBtn').addEventListener('click', () => { tasks.forEach(t => { if (t.status === 'running' || t.status === 'queued') t.status = 'pending'; }); showToast('已全部停止'); render(); });
-    document.getElementById('batchDeleteBtn').addEventListener('click', () => { tasks = tasks.filter(t => !selectedIds.has(t.id)); selectedIds.clear(); render(); });
+    document.getElementById('batchDeleteBtn').addEventListener('click', () => {
+      const runningSkipped = tasks.filter(t => selectedIds.has(t.id) && t.status === 'running').length;
+      const toDel = new Set(tasks.filter(t => selectedIds.has(t.id) && t.status !== 'running').map(t => t.id));
+      tasks = tasks.filter(t => !toDel.has(t.id));
+      toDel.forEach(id => selectedIds.delete(id));
+      showToast(`已删除 ${toDel.size} 条${runningSkipped > 0 ? `（跳过 ${runningSkipped} 条运行中任务）` : ''}`);
+      render();
+    });
 
     render();
   </script>
