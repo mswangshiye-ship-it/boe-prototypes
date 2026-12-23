@@ -745,4 +745,95 @@ proposals/forward-task-list/
 ### 用户
 同步到仓库
 
+### 助手
+已同步推送 **`P1.7`** 到 GitHub（SSH 免密推送成功）：
+
+- **提交与标签**：`main`（`0bf1aea..2828c06`）｜新标签 **`ftl-p1.7`**
+- **本次更新文件**：
+  - [interaction-table.html](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/interaction-table.html)（合并单元格 6 列交互规则表，支持下载 CSV / MD / PDF）
+  - [INTERACTION_SPEC.md](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/INTERACTION_SPEC.md)（6 列单一 Markdown 表格）
+  - [index.html](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/index.html)（版本徽标更新为 `P1.7 · 待评审`，挂载 `交互规则表` Tab）
+  - [README.md](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/README.md)（已追加 `P1.7` 变更记录）
+  - [2026-12-23_forward-task-list_方案讨论.md](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/chat-logs/2026-12-23_forward-task-list_方案讨论.md)（已导出 21 轮完整对话）
+- **在线预览**（GitHub Pages 约 1 分钟后更新）：
+  - 对比与规则总入口：https://mswangshiye-ship-it.github.io/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/
+  - 交互规则表直达：https://mswangshiye-ship-it.github.io/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/interaction-table.html
+
+---
+
+## Turn 22 （2026-12-23T07:16:15Z）
+
+### 用户
+先读取AICOE云端平台_原型_V2.1.html里查看对比详情的内容，将内容嵌入到方案A中
+
+### 助手
+已读取 [AICOE云端平台_原型_V2.1.html](file:///Users/wy/Downloads/AICOE云端平台_原型_V2.1.html) 中 `ai2-compare-page` / `renderDetail` 的完整实现，并已将对比详情页嵌入 [scheme-a.html](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/scheme-a.html)（同时打通了 **`查看对比详情`** 与 **`查看已标记详情 (N)`**），正在浏览器中验证。
+
+### 助手
+已读取 [AICOE云端平台_原型_V2.1.html](file:///Users/wy/Downloads/AICOE云端平台_原型_V2.1.html) 中 `查看对比详情`（`ai2-compare-page` / `renderDetail`）的完整实现，并已嵌入 [scheme-a.html](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/scheme-a.html)，在浏览器中验证通过（0 报错）：
+
+### 已嵌入内容（对齐 V2.1）
+1. **双入口复用同一全屏对比详情页**：
+   - 点击 **`查看对比详情`**：标题 `正向预测对比详情`，展示全部已入图任务；
+   - 点击 **`查看已标记详情 (N)`**：标题 `已标记预测对比详情`，仅展示颜色 ≠ 石墨灰的已标记任务。
+2. **4 大核心区块**：
+   - **客户规格与范围**：`a*` / `b*` 规格摘要 + 4 张 KPI 概览卡（`规格状态`、`纳入对比`、`满足规格`、`当前显示`）。
+   - **对比点图**：真实全彩背景色相图 + 规格虚线框 + 重合点拼色合并 + 可点击换色 / `×` 移出对比的图例胶囊（与主列表实时同步）。
+   - **结果与规格**：`任务`、`R`、`a*`、`b*`、`Δa*`、`Δb*`、`判定`（`满足` / `未满足` / `未设置规格`），与点图和图例支持 Hover 三向联动高亮。
+   - **参数对比矩阵**：10 项核心仿真参数对比（差异单元格琥珀色高亮），支持一键 **`仅看差异` / `显示全部`**。
+
+预览页刷新方案 A 即可体验。下一步需要继续微调，还是发 **「同步到仓库」** 推送 **`P1.8`**？
+
+---
+
+## Turn 23 （2026-12-23T07:18:08Z）
+
+### 用户
+先读取AICOE云端平台_原型_V2.1.html里新建预测弹窗里的内容，将内容嵌入到方案A中
+
+### 助手
+已读取 [AICOE云端平台_原型_V2.1.html](file:///Users/wy/Downloads/AICOE云端平台_原型_V2.1.html) 中 `新建预测任务`（`openConfig("m2", null, true)`）的完整表单内容，并已嵌入 [scheme-a.html](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/scheme-a.html) 的右侧宽抽屉中，正在浏览器中验证动态切换与校验逻辑。
+
+### 助手
+已读取 [AICOE云端平台_原型_V2.1.html](file:///Users/wy/Downloads/AICOE云端平台_原型_V2.1.html) 中 `新建预测任务` 的完整表单逻辑，并嵌入 [scheme-a.html](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/scheme-a.html) 的右侧宽抽屉（`720px`），已在浏览器中验证通过（0 报错）：
+
+### 已嵌入完整 V2.1 表单内容
+1. **任务名称**：自动递增默认名（如 `COE-261022-020`），支持 `1–64 字` 必填与重名校验。
+2. **结构分流**：
+   - `结构大类`：`标准 COE 结构` ｜ 禁用态 `BM Skip 结构（预留）`；
+   - `开口情况`：`已有开口` ↔ `未知开口` 分段切换（自动保留各自草稿）。
+3. **动态仿真参数区**：
+   - **`未知开口`**（默认）：10 项 `0–1` 参数（`PDL开口区 R/G/B`、`BM out区开口率 R/G/B`、`CF&BM交叠占比 R/G/B`、`BM区`）；
+   - **`已有开口`**：12 项几何参数（`填充类型`、`PPI`、`PDL GAP`、`RGB类型`、**`a/b 椭圆短长轴比`（仅选 `RGB椭圆` 时联动显示）**、`RGB开口比 R:G:B`、`BM out`、`CF&BM Overlap 值`）。
+4. **资源选择**：`模组资材反射率`、`微腔校正反射率`，以及 4 列 `区域表面反射率（COC/R · COC/G · COC/B · COC/BM）`。
+5. **CF 彩膜**：`R` / `G` / `B` 通道彩膜型号与厚度（`μm`）。
+6. **校准与开关**：`实测校准` 开关（开启后展开必填 `内反系数` 下拉）、`工艺波动` 开关。
+7. **底部操作**：内联错误提示、`重置`、`保存`（待执行）、`开始预测`（运行中）。
+
+预览页刷新方案 A 点击 **`＋ 新建预测`** 即可体验。接下来需要继续微调，还是发 **「同步到仓库」** 推送 **`P1.8`**（含本轮「对比详情页 + 新建预测右抽屉」）？
+
+---
+
+## Turn 24 （2026-12-23T07:20:10Z）
+
+### 用户
+将方案A中色相图图表的高度增高
+
+### 助手
+已调高 [scheme-a.html](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/scheme-a.html) 中色相图高度（改为自适应右栏剩余高度，`min 360px ~ max 680px`），正在浏览器中确认效果。
+
+### 助手
+已将 [scheme-a.html](file:///Users/wy/Downloads/项目/boe-prototypes/projects/coe-dark-optical-sim/proposals/forward-task-list/scheme-a.html) 中色相图高度增高并适配右栏剩余高度（`min 360px ~ max 680px`），已在浏览器中验证（`0` 报错）：
+
+- 当前 `1280×1000` 预览下，色相图画布由原本约 `300px` 增高至 **`537 × 599px`**，纵向基本铺满右栏分析区，同时在底部完整保留「项目标识」胶囊标签与操作按钮，无多余留白或裁切。
+
+预览页刷新即可查看效果。确认没问题后，说一句 **「同步到仓库」** 我就将本轮更新（V2.1 对比详情页 + V2.1 新建预测右抽屉 + 色相图增高）递增到 **`P1.8`** 推送到 GitHub。
+
+---
+
+## Turn 25 （2026-12-23T07:21:35Z）
+
+### 用户
+同步到仓库
+
 ---

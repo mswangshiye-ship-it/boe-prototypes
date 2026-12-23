@@ -532,21 +532,133 @@
     .side-footer { padding: 10px 16px; border-top: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fff; }
     .ratio-pill { font-size: 11px; color: var(--muted); font-family: var(--mono); }
 
-    /* Drawer */
+    /* Drawer (V2.1 New Forward Prediction form inside 700px right slide-over) */
     .drawer-mask { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.35); z-index: 50; justify-content: flex-end; }
     .drawer-mask.is-open { display: flex; }
-    .drawer { width: 700px; max-width: 94vw; height: 100%; background: #fff; display: flex; flex-direction: column; box-shadow: -8px 0 24px rgba(0,0,0,0.14); }
-    .drawer-head { padding: 14px 20px; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between; }
+    .drawer { width: 720px; max-width: 96vw; height: 100%; background: #fff; display: flex; flex-direction: column; box-shadow: -8px 0 24px rgba(0,0,0,0.14); }
+    .drawer-head { padding: 13px 20px; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between; }
     .drawer-head h3 { margin: 0; font-size: 15px; font-weight: 600; }
-    .drawer-body { flex: 1; overflow-y: auto; padding: 16px 20px; }
-    .form-section { margin-bottom: 18px; }
-    .form-section-title { font-size: 13px; font-weight: 600; margin: 0 0 10px; padding-left: 8px; border-left: 3px solid var(--primary); }
-    .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 12px; }
-    .form-field { display: flex; flex-direction: column; gap: 4px; }
-    .form-field label { font-size: 11px; color: var(--text-secondary); }
-    .drawer-foot { padding: 12px 20px; border-top: 1px solid var(--border-light); display: flex; justify-content: space-between; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 14px 20px 20px; }
+    .v2-meta-line { padding: 8px 12px; border-radius: 6px; background: #f7f8fa; color: var(--text-secondary); font-size: 12px; margin-bottom: 12px; }
+    .v2-name-row { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border-light); margin-bottom: 12px; }
+    .v2-name-row label { font-size: 12px; font-weight: 600; }
+    .v2-name-row span { font-size: 11px; color: var(--muted); font-family: var(--mono); }
+    .v2-block { padding: 12px 0; border-bottom: 1px solid var(--border-light); }
+    .v2-block h4 { margin: 0 0 10px; font-size: 12.5px; font-weight: 600; color: var(--text); }
+    .v2-sub-head { margin: 12px 0 8px; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+    .v2-struct-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .v2-struct-row + .v2-struct-row { margin-top: 8px; }
+    .v2-struct-label { width: 66px; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+    .v2-seg { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: #fff; }
+    .v2-seg label { position: relative; display: inline-flex; align-items: center; padding: 5px 12px; font-size: 12px; cursor: pointer; border-right: 1px solid var(--border-light); color: var(--text-secondary); white-space: nowrap; }
+    .v2-seg label:last-child { border-right: 0; }
+    .v2-seg input { position: absolute; opacity: 0; width: 0; height: 0; }
+    .v2-seg label.is-on { background: var(--primary-bg); color: var(--primary); font-weight: 600; }
+    .v2-seg label.is-disabled { background: #f7f8fa; color: var(--muted); cursor: not-allowed; }
+    .v2-note { font-size: 11px; color: var(--muted); }
+    .v2-sim-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px 12px; }
+    @media (max-width: 600px) { .v2-sim-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .v2-param-row { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "lbl rng" "inp inp"; gap: 3px 6px; min-width: 0; }
+    .v2-param-row[hidden] { display: none !important; }
+    .v2-param-row label { grid-area: lbl; font-size: 11px; color: var(--text-secondary); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .v2-param-row span { grid-area: rng; font-size: 10px; color: var(--muted); font-family: var(--mono); white-space: nowrap; align-self: center; }
+    .v2-param-row input, .v2-param-row select { grid-area: inp; width: 100%; height: 30px; border: 1px solid var(--border); border-radius: 5px; padding: 0 8px; font-size: 12px; font-family: var(--mono); background: #fff; outline: none; }
+    .v2-param-row select { font-family: inherit; }
+    .v2-param-row input:focus, .v2-param-row select:focus, .v2-name-row input:focus { border-color: var(--primary); }
+    .v2-ratio-row { grid-column: 1 / -1; display: grid; gap: 4px; }
+    .v2-ratio-head { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-secondary); }
+    .v2-ratio-inputs { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 6px; align-items: center; }
+    .v2-ratio-inputs input { width: 100%; height: 30px; border: 1px solid var(--border); border-radius: 5px; text-align: center; font-size: 12px; font-family: var(--mono); outline: none; }
+    .v2-res-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .v2-res-pair label { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; gap: 6px; font-size: 12px; color: var(--text-secondary); }
+    .v2-zone-title { font-size: 11.5px; font-weight: 600; color: var(--text-secondary); margin: 10px 0 6px; }
+    .v2-zone-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 600px) { .v2-zone-grid, .v2-res-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .v2-zone-grid label { display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: var(--text-secondary); }
+    .v2-cf-list { display: grid; gap: 8px; }
+    .v2-cf-row { display: grid; grid-template-columns: 24px minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: center; }
+    .v2-cf-ch { width: 22px; height: 22px; border-radius: 50%; background: var(--primary-bg); color: var(--primary); font-size: 11px; font-weight: 700; display: grid; place-items: center; font-family: var(--mono); }
+    .v2-cf-row label { display: grid; grid-template-columns: 58px minmax(0, 1fr); align-items: center; gap: 6px; font-size: 12px; color: var(--text-secondary); }
+    .v2-cf-row label.is-thick { grid-template-columns: 58px minmax(0, 1fr) 22px; }
+    .v2-cf-row em { font-style: normal; font-size: 11px; color: var(--muted); font-family: var(--mono); }
+    .v2-toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--border-light); font-size: 12.5px; font-weight: 600; }
+    .v2-switch { position: relative; display: inline-flex; width: 38px; height: 22px; cursor: pointer; }
+    .v2-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .v2-switch span { width: 38px; height: 22px; border-radius: 999px; background: #c9cdd4; position: relative; transition: background 0.16s ease; }
+    .v2-switch span::after { content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.22); transition: transform 0.16s ease; }
+    .v2-switch input:checked + span { background: var(--primary); }
+    .v2-switch input:checked + span::after { transform: translateX(16px); }
+    .v2-calib-field { padding: 0 0 10px; border-bottom: 1px solid var(--border-light); }
+    .v2-calib-field[hidden] { display: none !important; }
+    .v2-calib-field label { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; gap: 6px; font-size: 12px; color: var(--text-secondary); }
+    .v2-invalid { border-color: var(--danger) !important; background: #fff7f6 !important; }
+    .drawer-error { font-size: 12px; color: var(--danger); margin-right: auto; }
+    .drawer-foot { padding: 12px 20px; border-top: 1px solid var(--border-light); display: flex; align-items: center; justify-content: flex-end; gap: 8px; background: #fff; }
     .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: #1d2129; color: #fff; padding: 7px 14px; border-radius: 6px; font-size: 12px; z-index: 99; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
     .toast.is-show { opacity: 1; }
+    /* Full-screen compare detail page (aligned with V2.1 ai2-compare-page) */
+    .compare-page {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      flex-direction: column;
+      background: var(--bg);
+    }
+    .compare-page.is-open { display: flex; }
+    .compare-head {
+      height: 54px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 20px;
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+    }
+    .compare-head h2 { margin: 0; font-size: 16px; font-weight: 600; }
+    .compare-content { flex: 1; overflow-y: auto; padding: 16px 20px 28px; display: flex; flex-direction: column; gap: 14px; }
+    .compare-grid { display: grid; grid-template-columns: 0.72fr 1.28fr; gap: 14px; }
+    @media (max-width: 980px) { .compare-grid { grid-template-columns: 1fr; } }
+    .detail-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .detail-card h3 { margin: 0; font-size: 13.5px; font-weight: 600; }
+    .detail-spec-line {
+      display: flex; gap: 16px; flex-wrap: wrap;
+      padding: 8px 12px; border-radius: 6px; background: #f7f8fa;
+      font-size: 12px; color: var(--text-secondary);
+    }
+    .detail-spec-line b { color: var(--text); font-family: var(--mono); margin-left: 4px; }
+    .detail-overview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .detail-kpi {
+      padding: 10px 12px;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      background: #fafbfc;
+    }
+    .detail-kpi span { display: block; font-size: 11px; color: var(--muted); }
+    .detail-kpi b { display: block; margin-top: 2px; font-size: 15px; font-weight: 600; font-family: var(--mono); color: var(--text); }
+    .detail-table-wrap { overflow: auto; border: 1px solid var(--border-light); border-radius: 6px; max-height: 360px; }
+    .detail-table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 680px; }
+    .detail-table th, .detail-table td { padding: 8px 10px; border-bottom: 1px solid var(--border-light); font-size: 12px; white-space: nowrap; text-align: left; }
+    .detail-table th { position: sticky; top: 0; z-index: 2; background: #f7f8fa; color: var(--text-secondary); font-weight: 500; }
+    .detail-table th:first-child, .detail-table td:first-child { position: sticky; left: 0; z-index: 3; background: #fff; min-width: 170px; }
+    .detail-table th:first-child { background: #f7f8fa; z-index: 4; }
+    .detail-table tbody tr.is-hover-linked td { background: #e8f3ff !important; }
+    .detail-table td.is-diff { background: #fff7e8; color: #8c5200; font-weight: 600; }
+    .struct-mini { display: block; font-size: 10px; font-weight: 400; color: var(--muted); margin-top: 1px; }
+    .verdict { display: inline-flex; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 500; }
+    .verdict.is-met { background: var(--success-bg); color: var(--success); }
+    .verdict.is-miss { background: var(--danger-bg); color: var(--danger); }
+    .verdict.is-unknown { background: var(--border-light); color: var(--text-secondary); }
     /* PAGE: forward-task-list END */
   </style>
 </head>
@@ -663,43 +775,36 @@
       <div class="side-footer">
         <button class="btn" id="closeAnalysisBtn">收起</button>
         <div style="display:flex;align-items:center;gap:8px">
-          <button class="btn" id="viewMarkedBtn" disabled title="请先在色相图中标记颜色（非石墨灰）" onclick="viewMarkedDetails()">查看已标记详情</button>
-          <button class="btn btn-primary" id="viewCompareBtn" onclick="showToast('查看多任务对比详情')">查看对比详情</button>
+          <button class="btn" id="viewMarkedBtn" disabled title="请先在色相图中标记颜色（非石墨灰）" onclick="openComparePage('marked')">查看已标记详情</button>
+          <button class="btn btn-primary" id="viewCompareBtn" onclick="openComparePage('all')">查看对比详情</button>
         </div>
       </div>
     </aside>
   </div>
 
-  <!-- Minimal new task drawer -->
-  <div class="drawer-mask" id="drawerMask">
-    <div class="drawer">
-      <div class="drawer-head"><h3>新建正向预测</h3><button class="btn btn-ghost btn-sm" onclick="closeDrawer()">✕</button></div>
-      <div class="drawer-body">
-        <div class="form-section">
-          <div class="form-section-title">基础与结构</div>
-          <div class="form-field" style="margin-bottom:10px"><label>任务名称 *</label><input class="ftl-input" id="fName" placeholder="例如：COE-261222-035"></div>
-          <div class="form-grid">
-            <div class="form-field"><label>结构大类</label><select class="ftl-select"><option>标准 COE 结构</option><option disabled>BM Skip 结构（预留）</option></select></div>
-            <div class="form-field"><label>开口情况</label><select class="ftl-select" id="fOpening"><option value="known">已有开口</option><option value="unknown">未知开口</option></select></div>
-            <div class="form-field"><label>内反校准</label><select class="ftl-select"><option>IRC-001 · B7_DP315_DV2</option><option>未启用</option></select></div>
-          </div>
-        </div>
-        <div class="form-section">
-          <div class="form-section-title">CF 彩膜配置（R / G / B）</div>
-          <div class="form-grid">
-            <div class="form-field"><label>R 通道</label><select class="ftl-select"><option>MAT-411 (0.50 μm)</option></select></div>
-            <div class="form-field"><label>G 通道</label><select class="ftl-select"><option>MAT-413 (0.52 μm)</option></select></div>
-            <div class="form-field"><label>B 通道</label><select class="ftl-select"><option>MAT-414 (0.48 μm)</option></select></div>
-          </div>
-        </div>
-      </div>
+  <!-- V2.1-aligned New Forward Prediction drawer -->
+  <div class="drawer-mask" id="drawerMask" onclick="if(event.target===this)closeDrawer()">
+    <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="newDrawerTitle">
+      <div class="drawer-head"><h3 id="newDrawerTitle">新建预测任务</h3><button class="btn btn-ghost btn-sm" onclick="closeDrawer()" aria-label="关闭">✕</button></div>
+      <div class="drawer-body" id="newDrawerBody"></div>
       <div class="drawer-foot">
-        <button class="btn btn-ghost" onclick="closeDrawer()">取消</button>
-        <div style="display:flex;gap:8px"><button class="btn" onclick="addTask(false)">保存（待执行）</button><button class="btn btn-primary" onclick="addTask(true)">保存并开始预测</button></div>
+        <span class="drawer-error" id="drawerError" role="status" aria-live="polite"></span>
+        <button class="btn btn-ghost" onclick="resetNewDrawer()">重置</button>
+        <button class="btn" onclick="submitNewTask(false)">保存</button>
+        <button class="btn btn-primary" onclick="submitNewTask(true)">开始预测</button>
       </div>
     </div>
   </div>
   <div class="color-pop" id="colorPop" role="dialog" aria-label="项目颜色" aria-hidden="true"></div>
+  <!-- Full-screen compare detail page (aligned with V2.1) -->
+  <section class="compare-page" id="comparePage" aria-labelledby="compareTitle">
+    <div class="compare-head">
+      <button class="btn" onclick="closeComparePage()">← 返回 AI 正向预测</button>
+      <h2 id="compareTitle">正向预测对比详情</h2>
+      <span class="ftl-count" id="compareCount">0 条</span>
+    </div>
+    <div class="compare-content" id="compareContent"></div>
+  </section>
   <div class="toast" id="toast"></div>
 
   <script>
@@ -764,11 +869,202 @@
       return COLOR_OPTS.find(c => c.key === key) || COLOR_OPTS[0];
     };
     function removeSelected(id) { selectedIds.delete(id); taskColors.delete(id); closeColorPop(); }
-    function viewMarkedDetails() {
-      const marked = getFiltered().filter(t => selectedIds.has(t.id) && isPlotable(t) && colorOf(t.id).key !== DEFAULT_COLOR_KEY);
-      if (!marked.length) { showToast('请先在色相图中标记颜色（非石墨灰）'); return; }
-      const preview = marked.slice(0, 3).map(t => t.name).join('、') + (marked.length > 3 ? ` 等` : '');
-      showToast(`查看已标记详情：${preview}（共 ${marked.length} 条）`);
+    function getCompareItems() {
+      const plot = getFiltered().filter(t => selectedIds.has(t.id) && isPlotable(t));
+      return detailMode === 'marked' ? plot.filter(t => colorOf(t.id).key !== DEFAULT_COLOR_KEY) : plot;
+    }
+    const SIM_PARAM_DEFS = [
+      ['pdl_r', 'PDL开口区 · R'], ['pdl_g', 'PDL开口区 · G'], ['pdl_b', 'PDL开口区 · B'],
+      ['bmo_r', 'BM out区开口率 · R'], ['bmo_g', 'BM out区开口率 · G'], ['bmo_b', 'BM out区开口率 · B'],
+      ['ovl_r', 'CF&BM交叠占比 · R'], ['ovl_g', 'CF&BM交叠占比 · G'], ['ovl_b', 'CF&BM交叠占比 · B'],
+      ['bm_area', 'BM区'],
+    ];
+    function paramsForTask(t) {
+      const seed = parseInt((t.id || '0').replace(/\D/g, ''), 10) || 1;
+      const d = (seed % 7) * 0.0012;
+      return {
+        pdl_r: +(0.0329 + d).toFixed(4), pdl_g: +(0.0562 + (seed % 3) * 0.0005).toFixed(4), pdl_b: 0.0466,
+        bmo_r: 0.0474, bmo_g: +(0.1023 - d * 0.72).toFixed(4), bmo_b: 0.0543,
+        ovl_r: 0.0682, ovl_g: 0.1359, ovl_b: +(0.0751 + d * 0.48).toFixed(4),
+        bm_area: +(0.3811 - d * 0.9).toFixed(4),
+      };
+    }
+    function getSpecBounds() {
+      const aMin = parseFloat(document.getElementById('specAMin').value), aMax = parseFloat(document.getElementById('specAMax').value);
+      const bMin = parseFloat(document.getElementById('specBMin').value), bMax = parseFloat(document.getElementById('specBMax').value);
+      const hasA = !isNaN(aMin) || !isNaN(aMax), hasB = !isNaN(bMin) || !isNaN(bMax);
+      if (!hasA && !hasB) return null;
+      return {
+        a: hasA ? { min: Math.min(isNaN(aMin) ? aMax : aMin, isNaN(aMax) ? aMin : aMax), max: Math.max(isNaN(aMin) ? aMax : aMin, isNaN(aMax) ? aMin : aMax) } : null,
+        b: hasB ? { min: Math.min(isNaN(bMin) ? bMax : bMin, isNaN(bMax) ? bMin : bMax), max: Math.max(isNaN(bMin) ? bMax : bMin, isNaN(bMax) ? bMin : bMax) } : null,
+      };
+    }
+    function deltaStr(val, range) {
+      if (!range) return '—';
+      if (val < range.min) return (val - range.min).toFixed(2);
+      if (val > range.max) return (val - range.max).toFixed(2);
+      return '0.00';
+    }
+    function inSpecTask(t, spec) {
+      if (!spec) return null;
+      const okA = !spec.a || (t.a >= spec.a.min && t.a <= spec.a.max);
+      const okB = !spec.b || (t.b >= spec.b.min && t.b <= spec.b.max);
+      return okA && okB;
+    }
+    let detailOpen = false, detailMode = 'all', detailDiffOnly = false;
+    function openComparePage(mode) {
+      detailMode = mode === 'marked' ? 'marked' : 'all';
+      const items = getCompareItems();
+      if (detailMode === 'marked' && !items.length) { showToast('请先在色相图中标记颜色（非石墨灰）'); return; }
+      if (detailMode === 'all' && items.length < 1) { showToast('请先勾选至少 1 条「完成」任务'); return; }
+      detailOpen = true;
+      detailDiffOnly = false;
+      closeColorPop();
+      document.getElementById('comparePage').classList.add('is-open');
+      renderComparePage();
+    }
+    function closeComparePage() {
+      detailOpen = false;
+      closeColorPop();
+      document.getElementById('comparePage').classList.remove('is-open');
+      render();
+    }
+    function setDetailHover(ids, on) {
+      const idSet = new Set(ids);
+      document.querySelectorAll('#compareContent tr[data-detail-row]').forEach(el => {
+        el.classList.toggle('is-hover-linked', on && idSet.has(el.dataset.detailRow));
+      });
+      document.querySelectorAll('#detailLegend [data-detail-legend]').forEach(el => {
+        el.classList.toggle('is-active', on && idSet.has(el.dataset.detailLegend));
+        el.classList.toggle('is-dim', on && !idSet.has(el.dataset.detailLegend));
+      });
+      document.querySelectorAll('#detailHueSvg [data-detail-pt]').forEach(el => {
+        const hit = el.dataset.detailPt.split(',').some(id => idSet.has(id));
+        el.classList.toggle('is-dim', on && !hit);
+        const ring = el.querySelector('.hue-ring');
+        if (ring) ring.setAttribute('opacity', on && hit ? '1' : '0');
+      });
+    }
+    function renderComparePage() {
+      if (!detailOpen) return;
+      const items = getCompareItems();
+      if (!items.length) { closeComparePage(); showToast('当前对比项为空，已返回列表'); return; }
+      const spec = getSpecBounds();
+      document.getElementById('compareTitle').textContent = detailMode === 'marked' ? '已标记预测对比详情' : '正向预测对比详情';
+      document.getElementById('compareCount').textContent = `${items.length} 条`;
+
+      const specText = r => !r ? '未设' : (r.min === r.max ? `${r.min.toFixed(2)}（中心）` : `${r.min.toFixed(2)} ~ ${r.max.toFixed(2)}`);
+      const metCnt = spec ? items.filter(t => inSpecTask(t, spec) === true).length : null;
+
+      // Build detail SVG hue chart
+      const boxW = 540, boxH = 260, x0 = 32, y0 = 12, w = boxW - 48, h = boxH - 36;
+      const xS = v => x0 + ((v + 3) / 6) * w, yS = v => y0 + h - ((v + 3) / 6) * h;
+      let ticks = '';
+      for (let v = -3; v <= 3; v++) {
+        ticks += `<line x1="${xS(v)}" y1="${y0+h}" x2="${xS(v)}" y2="${y0+h+3}" stroke="#86909c" stroke-width="0.8"/>`;
+        ticks += `<text x="${xS(v)}" y="${y0+h+12}" font-size="9" fill="#86909c" text-anchor="middle" font-family="ui-monospace,monospace">${v}</text>`;
+        ticks += `<line x1="${x0-3}" y1="${yS(v)}" x2="${x0}" y2="${yS(v)}" stroke="#86909c" stroke-width="0.8"/>`;
+        ticks += `<text x="${x0-6}" y="${yS(v)+3}" font-size="9" fill="#86909c" text-anchor="end" font-family="ui-monospace,monospace">${v}</text>`;
+      }
+      let svgBody = `<image href="${hueBgUrl}" x="${x0}" y="${y0}" width="${w}" height="${h}" preserveAspectRatio="none"/>
+        <rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="none" stroke="#c9cdd4"/>
+        <line x1="${xS(0)}" y1="${y0}" x2="${xS(0)}" y2="${y0+h}" stroke="rgba(29,33,41,0.25)" stroke-dasharray="3 3"/>
+        <line x1="${x0}" y1="${yS(0)}" x2="${x0+w}" y2="${yS(0)}" stroke="rgba(29,33,41,0.25)" stroke-dasharray="3 3"/>
+        ${ticks}`;
+      if (spec && spec.a && spec.b) {
+        svgBody += `<rect x="${xS(spec.a.min)}" y="${yS(spec.b.max)}" width="${Math.max(4, xS(spec.a.max)-xS(spec.a.min))}" height="${Math.max(4, yS(spec.b.min)-yS(spec.b.max))}" fill="rgba(22,93,255,0.08)" stroke="#165dff" stroke-width="1.5" stroke-dasharray="5 3"/>`;
+      }
+      const groups = new Map();
+      items.forEach(t => { const k = `${t.a.toFixed(4)}|${t.b.toFixed(4)}`; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(t); });
+      groups.forEach(group => {
+        const t0 = group[0], cx = xS(t0.a), cy = yS(t0.b), ids = group.map(x => x.id).join(',');
+        if (group.length > 1) {
+          svgBody += `<g class="hue-point" data-detail-pt="${ids}" onmouseenter="setDetailHover('${ids}'.split(','), true)" onmouseleave="setDetailHover([], false)">
+            <circle class="hue-ring" cx="${cx}" cy="${cy}" r="11.5" fill="none" stroke="#1d2129" stroke-width="2" opacity="0"/>
+            ${pieSlicesSvg(cx, cy, 7.5, group.map(x => colorOf(x.id).hex))}
+            <text x="${cx+11}" y="${cy+3}" font-size="9.5" font-weight="600" fill="#1d2129">${group.length} 项</text>
+          </g>`;
+        } else {
+          const c = colorOf(t0.id);
+          svgBody += `<g class="hue-point" data-detail-pt="${ids}" onmouseenter="setDetailHover(['${t0.id}'], true)" onmouseleave="setDetailHover([], false)">
+            <circle class="hue-ring" cx="${cx}" cy="${cy}" r="11.5" fill="none" stroke="${c.hex}" stroke-width="2.2" opacity="0"/>
+            <circle cx="${cx}" cy="${cy}" r="6.5" fill="${c.hex}" stroke="#fff" stroke-width="1.8"/>
+            <text x="${cx+9}" y="${cy-4}" font-size="9.5" font-weight="600" fill="${c.hex}" font-family="ui-monospace,monospace">${t0.name.slice(-3)}</text>
+          </g>`;
+        }
+      });
+
+      const legendHtml = items.map(t => {
+        const c = colorOf(t.id);
+        return `<span class="legend-item" data-detail-legend="${t.id}" style="--item-color:${c.hex}">
+          <button type="button" class="legend-main" onclick="openColorPop('${t.id}', event)" onmouseenter="setDetailHover(['${t.id}'], true)" onmouseleave="setDetailHover([], false)">
+            <span class="legend-dot" style="background:${c.hex}"></span><span class="legend-name">${t.name}</span>
+          </button>
+          <button type="button" class="legend-rm" title="移出对比" onclick="removeSelected('${t.id}');renderComparePage()">×</button>
+        </span>`;
+      }).join('');
+
+      const resRows = items.map(t => {
+        const ok = inSpecTask(t, spec);
+        const vCls = ok === true ? 'is-met' : ok === false ? 'is-miss' : 'is-unknown';
+        const vTxt = ok === true ? '满足' : ok === false ? '未满足' : '未设置规格';
+        return `<tr data-detail-row="${t.id}" onmouseenter="setDetailHover(['${t.id}'], true)" onmouseleave="setDetailHover([], false)">
+          <td><span class="color-dot" style="background:${colorOf(t.id).hex};display:inline-block;margin-right:6px;vertical-align:middle"></span><b>${t.name}</b></td>
+          <td class="num">${t.r.toFixed(2)}%</td>
+          <td class="num">${t.a.toFixed(2)}</td>
+          <td class="num">${t.b.toFixed(2)}</td>
+          <td class="num">${deltaStr(t.a, spec && spec.a)}</td>
+          <td class="num">${deltaStr(t.b, spec && spec.b)}</td>
+          <td><span class="verdict ${vCls}">${vTxt}</span></td>
+        </tr>`;
+      }).join('');
+
+      const pMaps = items.map(paramsForTask);
+      const matrixRows = SIM_PARAM_DEFS.map(([k, label]) => {
+        const isDiff = pMaps.some(m => Math.abs(m[k] - pMaps[0][k]) > 1e-9);
+        const hiddenAttr = detailDiffOnly && !isDiff ? ' hidden' : '';
+        return `<tr data-diff="${isDiff}"${hiddenAttr}><td>${label}</td>${pMaps.map(m => `<td class="num ${isDiff ? 'is-diff' : ''}">${m[k].toFixed(4)}</td>`).join('')}</tr>`;
+      }).join('');
+
+      document.getElementById('compareContent').innerHTML = `
+        <div class="compare-grid">
+          <section class="detail-card">
+            <h3>客户规格与范围</h3>
+            <div class="detail-spec-line"><span>a*<b>${spec ? specText(spec.a) : '—'}</b></span><span>b*<b>${spec ? specText(spec.b) : '—'}</b></span></div>
+            <div class="detail-overview">
+              <div class="detail-kpi"><span>规格状态</span><b>${spec ? '已应用' : '未设置规格'}</b></div>
+              <div class="detail-kpi"><span>纳入对比</span><b>${items.length} 条</b></div>
+              <div class="detail-kpi"><span>满足规格</span><b>${spec ? `${metCnt} 条` : '—'}</b></div>
+              <div class="detail-kpi"><span>当前显示</span><b>${items.length} 条</b></div>
+            </div>
+          </section>
+          <section class="detail-card">
+            <h3>对比点图</h3>
+            <svg id="detailHueSvg" viewBox="0 0 ${boxW} ${boxH}" style="display:block;width:100%;height:auto">${svgBody}</svg>
+            <div class="legend-list" id="detailLegend">${legendHtml}</div>
+          </section>
+        </div>
+        <section class="detail-card">
+          <h3>结果与规格</h3>
+          <div class="detail-table-wrap">
+            <table class="detail-table">
+              <thead><tr><th>任务</th><th>R</th><th>a*</th><th>b*</th><th>Δa*</th><th>Δb*</th><th>判定</th></tr></thead>
+              <tbody>${resRows}</tbody>
+            </table>
+          </div>
+        </section>
+        <section class="detail-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <h3>参数对比 · 显示 ${items.length} / ${items.length}</h3>
+            <button class="btn btn-sm" id="detailDiffBtn" onclick="detailDiffOnly=!detailDiffOnly;renderComparePage()">${detailDiffOnly ? '显示全部' : '仅看差异'}</button>
+          </div>
+          <div class="detail-table-wrap">
+            <table class="detail-table">
+              <thead><tr><th>参数</th>${items.map(t => `<th>${t.name}<span class="struct-mini">${structMeta[t.struct][0]}</span></th>`).join('')}</tr></thead>
+              <tbody>${matrixRows}</tbody>
+            </table>
+          </div>
+        </section>`;
     }
     function syncMarkedBtn(plot) {
       const btn = document.getElementById('viewMarkedBtn');
@@ -979,7 +1275,9 @@
       const svg = document.getElementById('hueSvg');
       const boxW = Math.max(320, Math.round(svg.parentElement.clientWidth - 18) || 420);
       const plotW = boxW - 40;
-      const plotH = Math.max(240, Math.min(460, Math.round(plotW * 0.62)));
+      const sideBodyEl = svg.closest('.side-body');
+      const availH = sideBodyEl ? Math.max(360, sideBodyEl.clientHeight - 200) : 480;
+      const plotH = Math.max(360, Math.min(680, Math.round(Math.max(plotW * 0.85, availH))));
       const boxH = plotH + 34;
       const x0 = 28, y0 = 10, w = plotW, h = plotH;
       svg.setAttribute('viewBox', `0 0 ${boxW} ${boxH}`);
@@ -1165,17 +1463,221 @@
       }).join('') : '<tr><td colspan="9" class="empty-row">暂无符合筛选条件的任务</td></tr>';
 
       renderChart(list);
+      if (detailOpen) renderComparePage();
       updateWidthBadge();
     }
 
     function startTask(id) { const t = tasks.find(x => x.id === id); if (t) { t.status = 'running'; showToast(`开始预测：${t.name}`); render(); } }
     function stopTask(id) { const t = tasks.find(x => x.id === id); if (t) { t.status = 'pending'; showToast(`已取消：${t.name}`); render(); } }
     function delTask(id) { tasks = tasks.filter(x => x.id !== id); selectedIds.delete(id); render(); }
+    // ===== V2.1-aligned New Forward Prediction Drawer =====
+    const V2_SIM_FIELDS = [
+      ['pdl_r', 'PDL开口区 R', 0.0329], ['pdl_g', 'PDL开口区 G', 0.0562], ['pdl_b', 'PDL开口区 B', 0.0466],
+      ['bmo_r', 'BM out区开口率 R', 0.0474], ['bmo_g', 'BM out区开口率 G', 0.1023], ['bmo_b', 'BM out区开口率 B', 0.0543],
+      ['ovl_r', 'CF&BM交叠占比 R', 0.0682], ['ovl_g', 'CF&BM交叠占比 G', 0.1359], ['ovl_b', 'CF&BM交叠占比 B', 0.0751],
+      ['bm_area', 'BM区', 0.3811],
+    ];
+    const V2_FILL_TYPES = [['cf_none', 'CF不填充'], ['r_fill', 'R填充'], ['g_fill', 'G填充'], ['b_fill', 'B填充']];
+    const V2_RGB_TYPES = [['rgb_inv_ellipse', 'RGB倒椭圆'], ['b_inv_ellipse', 'B倒椭圆'], ['r_inv_ellipse', 'R倒椭圆'], ['circle', '圆'], ['rgb_ellipse', 'RGB椭圆']];
+    const V2_KNOWN_DEFAULTS = { fillType: 'cf_none', ppi: 400, pdlGap: 3.5, rgbType: 'rgb_inv_ellipse', abRatio: 0.84, ratioR: 1, ratioG: 2, ratioB: 1.8, bmOutR: 1.2, bmOutG: 2.4, bmOutB: 1.6, ovlR: 1.5, ovlG: 3, ovlB: 1.8 };
+    let drawerMode = 'unknown';
+    let drawerDrafts = {};
+
+    function nextTaskName() {
+      const max = tasks.reduce((m, t) => Math.max(m, Number(String(t.name).match(/(\d+)$/)?.[1] || 0)), 0);
+      return `COE-261022-${String(max + 1).padStart(3, '0')}`;
+    }
+    function buildSimSectionHtml(mode) {
+      if (mode === 'known') {
+        const k = Object.assign({}, V2_KNOWN_DEFAULTS, drawerDrafts.known || {});
+        const opt = (list, val) => list.map(([key, label]) => `<option value="${key}" ${key === val ? 'selected' : ''}>${label}</option>`).join('');
+        return `<section class="v2-block"><h4>仿真部分 · 已有开口</h4>
+          <div class="v2-sim-grid">
+            <div class="v2-param-row"><label>填充类型</label><span></span><select data-known="fillType">${opt(V2_FILL_TYPES, k.fillType)}</select></div>
+            <div class="v2-param-row"><label>PPI</label><span>1–1000</span><input data-known="ppi" type="number" min="1" max="1000" step="1" value="${k.ppi}"></div>
+            <div class="v2-param-row"><label>PDL GAP</label><span>0–100 μm</span><input data-known="pdlGap" type="number" min="0" max="100" step="0.1" value="${k.pdlGap}"></div>
+            <div class="v2-param-row"><label>RGB类型</label><span></span><select data-known="rgbType" id="v2RgbType" onchange="syncAbRatioVisibility()">${opt(V2_RGB_TYPES, k.rgbType)}</select></div>
+            <div class="v2-param-row" id="v2AbRatioRow" ${k.rgbType === 'rgb_ellipse' ? '' : 'hidden'}><label>a/b 椭圆短长轴比</label><span>0.1–1</span><input data-known="abRatio" type="number" min="0.1" max="1" step="0.01" value="${k.abRatio}"></div>
+            <div class="v2-ratio-row"><div class="v2-ratio-head"><span>RGB开口比</span><span style="font-family:var(--mono);color:var(--muted)">R:G:B · 均 &gt;0</span></div>
+              <div class="v2-ratio-inputs">
+                <input data-known="ratioR" type="number" min="0.01" step="0.01" value="${k.ratioR}" aria-label="开口比 R"><span>:</span>
+                <input data-known="ratioG" type="number" min="0.01" step="0.01" value="${k.ratioG}" aria-label="开口比 G"><span>:</span>
+                <input data-known="ratioB" type="number" min="0.01" step="0.01" value="${k.ratioB}" aria-label="开口比 B">
+              </div>
+            </div>
+          </div>
+          <div class="v2-sub-head">BM out</div>
+          <div class="v2-sim-grid">${[['bmOutR', 'R'], ['bmOutG', 'G'], ['bmOutB', 'B']].map(([key, ch]) => `<div class="v2-param-row"><label>BM out ${ch}</label><span>0–10</span><input data-known="${key}" type="number" min="0" max="10" step="0.01" value="${k[key]}"></div>`).join('')}</div>
+          <div class="v2-sub-head">CF&amp;BM Overlap 值</div>
+          <div class="v2-sim-grid">${[['ovlR', 'R'], ['ovlG', 'G'], ['ovlB', 'B']].map(([key, ch]) => `<div class="v2-param-row"><label>Overlap ${ch}</label><span>0–10</span><input data-known="${key}" type="number" min="0" max="10" step="0.01" value="${k[key]}"></div>`).join('')}</div>
+        </section>`;
+      }
+      const u = drawerDrafts.unknown || {};
+      return `<section class="v2-block"><h4>仿真部分</h4>
+        <div class="v2-sim-grid">${V2_SIM_FIELDS.map(([key, label, def]) => `<div class="v2-param-row"><label>${label}</label><span>0–1</span><input data-sim-param="${key}" type="number" min="0" max="1" step="0.0001" value="${u[key] ?? def}"></div>`).join('')}</div>
+      </section>`;
+    }
+    function collectDrawerSimDraft() {
+      if (drawerMode === 'known') {
+        const o = {};
+        document.querySelectorAll('#v2SimArea [data-known]').forEach(el => { o[el.dataset.known] = el.value; });
+        drawerDrafts.known = o;
+      } else {
+        const o = {};
+        document.querySelectorAll('#v2SimArea [data-sim-param]').forEach(el => { o[el.dataset.simParam] = el.value; });
+        drawerDrafts.unknown = o;
+      }
+    }
+    function switchDrawerOpeningMode(nextMode) {
+      if (nextMode === drawerMode) return;
+      collectDrawerSimDraft();
+      drawerMode = nextMode;
+      document.querySelectorAll('#newDrawerBody [data-open-label]').forEach(el => {
+        el.classList.toggle('is-on', el.dataset.openLabel === drawerMode);
+      });
+      document.getElementById('v2SimArea').innerHTML = buildSimSectionHtml(drawerMode);
+    }
+    function syncAbRatioVisibility() {
+      const sel = document.getElementById('v2RgbType');
+      const row = document.getElementById('v2AbRatioRow');
+      if (sel && row) row.hidden = sel.value !== 'rgb_ellipse';
+    }
+    function syncDrawerCalibVisibility() {
+      const sw = document.getElementById('v2CalibSwitch');
+      const field = document.getElementById('v2CalibField');
+      if (sw && field) field.hidden = !sw.checked;
+    }
+    function renderNewDrawer() {
+      const body = document.getElementById('newDrawerBody');
+      const zoneOpts = '<option value="MAT-201">区域表反-Z1</option><option value="MAT-202">区域表反-Z2</option><option value="MAT-203">区域表反-Z3</option>';
+      const cfOpts = '<option value="MAT-411">Test_C6R2.0μm</option><option value="MAT-412">C6R2.1μm</option><option value="MAT-413">C6G1.8μm</option><option value="MAT-414">C6B2.2μm</option>';
+      body.innerHTML = `
+        <div class="v2-meta-line">保存后进入<b>待预测</b>状态</div>
+        <div class="v2-name-row">
+          <label for="fName">任务名称</label>
+          <input class="ftl-input" id="fName" type="text" maxlength="64" value="${nextTaskName()}">
+          <span>1–64 字</span>
+        </div>
+        <section class="v2-block">
+          <div class="v2-struct-row">
+            <span class="v2-struct-label">结构大类</span>
+            <div class="v2-seg" role="radiogroup" aria-label="结构大类">
+              <label class="is-on"><input type="radio" name="v2StructCat" value="standard" checked>标准 COE 结构</label>
+              <label class="is-disabled" title="BM Skip 结构逻辑梳理中，预留入口"><input type="radio" name="v2StructCat" value="bmSkip" disabled>BM Skip 结构（预留）</label>
+            </div>
+            <span class="v2-note">BM Skip 仅预留入口</span>
+          </div>
+          <div class="v2-struct-row">
+            <span class="v2-struct-label">开口情况</span>
+            <div class="v2-seg" role="radiogroup" aria-label="开口情况">
+              <label data-open-label="known" class="${drawerMode === 'known' ? 'is-on' : ''}"><input type="radio" name="v2OpenMode" value="known" ${drawerMode === 'known' ? 'checked' : ''} onchange="switchDrawerOpeningMode('known')">已有开口</label>
+              <label data-open-label="unknown" class="${drawerMode === 'unknown' ? 'is-on' : ''}"><input type="radio" name="v2OpenMode" value="unknown" ${drawerMode === 'unknown' ? 'checked' : ''} onchange="switchDrawerOpeningMode('unknown')">未知开口</label>
+            </div>
+            <span class="v2-note">已有开口由几何参数推导</span>
+          </div>
+        </section>
+        <div id="v2SimArea">${buildSimSectionHtml(drawerMode)}</div>
+        <section class="v2-block">
+          <h4>资源选择</h4>
+          <div class="v2-res-pair">
+            <label><span>模组资材反射率</span><select class="ftl-select" id="v2ModuleRef"><option value="MAT-101">模组表反-M1</option><option value="MAT-102">模组表反-M2</option></select></label>
+            <label><span>微腔校正反射率</span><select class="ftl-select" id="v2MicroRef"><option value="MAT-301">微腔表反-C1</option><option value="MAT-302">微腔表反-C2</option></select></label>
+          </div>
+          <div class="v2-zone-title">区域表面反射率（COC/R · COC/G · COC/B · COC/BM）</div>
+          <div class="v2-zone-grid">
+            <label><span>COC/R</span><select class="ftl-select" id="v2ZoneR">${zoneOpts}</select></label>
+            <label><span>COC/G</span><select class="ftl-select" id="v2ZoneG">${zoneOpts}</select></label>
+            <label><span>COC/B</span><select class="ftl-select" id="v2ZoneB">${zoneOpts}</select></label>
+            <label><span>COC/BM</span><select class="ftl-select" id="v2ZoneBM">${zoneOpts}</select></label>
+          </div>
+        </section>
+        <section class="v2-block">
+          <h4>CF 彩膜</h4>
+          <div class="v2-cf-list">
+            ${[['R', '0.50'], ['G', '0.52'], ['B', '0.48']].map(([ch, th]) => `
+              <div class="v2-cf-row">
+                <b class="v2-cf-ch">${ch}</b>
+                <label><span>彩膜型号</span><select class="ftl-select" data-cf-model="${ch}">${cfOpts}</select></label>
+                <label class="is-thick"><span>彩膜厚度</span><input class="ftl-input" data-cf-thick="${ch}" type="number" min="0" max="20" step="0.01" value="${th}"><em>μm</em></label>
+              </div>`).join('')}
+          </div>
+        </section>
+        <div class="v2-toggle-row">
+          <span>实测校准</span>
+          <label class="v2-switch"><input id="v2CalibSwitch" type="checkbox" role="switch" onchange="syncDrawerCalibVisibility()"><span></span></label>
+        </div>
+        <div class="v2-calib-field" id="v2CalibField" hidden>
+          <label><span>内反系数</span>
+            <select class="ftl-select" id="v2InternalRef">
+              <option value="">请选择内反系数</option>
+              <option value="IRC-001">B7_DP315_DV2（0.8642）</option>
+              <option value="IRC-002">B7_Q11_DV2（0.7915）</option>
+            </select>
+          </label>
+        </div>
+        <div class="v2-toggle-row" style="border-bottom:0">
+          <span>工艺波动</span>
+          <label class="v2-switch"><input id="v2ProcessSwitch" type="checkbox" role="switch"><span></span></label>
+        </div>`;
+      document.getElementById('drawerError').textContent = '';
+    }
+    function openNewDrawer() {
+      drawerMode = 'unknown';
+      drawerDrafts = {};
+      renderNewDrawer();
+      document.getElementById('drawerMask').classList.add('is-open');
+      setTimeout(() => { const el = document.getElementById('fName'); if (el) el.focus(); }, 20);
+    }
+    function resetNewDrawer() {
+      drawerMode = 'unknown';
+      drawerDrafts = {};
+      renderNewDrawer();
+      showToast('已重置为默认值');
+    }
     function closeDrawer() { document.getElementById('drawerMask').classList.remove('is-open'); }
-    function addTask(run) {
-      const name = document.getElementById('fName').value.trim() || `COE-261222-0${tasks.length + 1}`;
-      tasks.unshift({ id: 'PRD-' + (1101 + tasks.length), name, struct: document.getElementById('fOpening').value, status: run ? 'running' : 'pending', r: null, a: null, b: null, time: '2026-12-22 22:40', param: '内反系数 · B7_DP315_DV2', source: '内反系数' });
-      document.getElementById('fName').value = ''; closeDrawer(); showToast(run ? '已创建并开始预测' : '已保存为待执行'); render();
+    function submitNewTask(run) {
+      const nameEl = document.getElementById('fName');
+      const errEl = document.getElementById('drawerError');
+      const name = (nameEl.value || '').trim();
+      nameEl.classList.remove('v2-invalid');
+      errEl.textContent = '';
+      if (!name || name.length > 64) {
+        nameEl.classList.add('v2-invalid');
+        errEl.textContent = '任务名称必填（1–64 字）';
+        nameEl.focus();
+        return;
+      }
+      if (tasks.some(t => t.name.toLowerCase() === name.toLowerCase())) {
+        nameEl.classList.add('v2-invalid');
+        errEl.textContent = '任务名称已存在';
+        nameEl.focus();
+        return;
+      }
+      const calibOn = document.getElementById('v2CalibSwitch').checked;
+      const internalSel = document.getElementById('v2InternalRef');
+      internalSel.classList.remove('v2-invalid');
+      if (calibOn && !internalSel.value) {
+        internalSel.classList.add('v2-invalid');
+        errEl.textContent = '请选择内反系数';
+        internalSel.focus();
+        return;
+      }
+      const procOn = document.getElementById('v2ProcessSwitch').checked;
+      const internalText = calibOn ? internalSel.options[internalSel.selectedIndex].text.split('（')[0] : '';
+      const paramSummary = calibOn ? `内反系数 · ${internalText}` : (procOn ? '未启用 · 工艺波动' : '未启用');
+      tasks.unshift({
+        id: 'PRD-' + (1101 + tasks.length),
+        name,
+        struct: drawerMode,
+        status: run ? 'running' : 'pending',
+        r: null, a: null, b: null,
+        time: '2026-12-23 15:20',
+        param: paramSummary,
+        source: calibOn ? '内反系数' : '未启用',
+      });
+      closeDrawer();
+      showToast(run ? `已创建并开始预测：${name}` : `已保存为待执行：${name}`);
+      render();
     }
 
     // Resizable split drag logic
@@ -1214,7 +1716,7 @@
     ['specAMin','specAMax','specBMin','specBMax'].forEach(id => document.getElementById(id).addEventListener('input', () => renderChart(getFiltered())));
     document.getElementById('clearTargetBtn').addEventListener('click', () => { ['specAMin','specAMax','specBMin','specBMax'].forEach(id => document.getElementById(id).value = ''); renderChart(getFiltered()); });
     document.getElementById('clearSelBtn').addEventListener('click', () => { clearAllSelected(); render(); });
-    document.getElementById('newTaskBtn').addEventListener('click', () => document.getElementById('drawerMask').classList.add('is-open'));
+    document.getElementById('newTaskBtn').addEventListener('click', openNewDrawer);
     document.getElementById('batchStartBtn').addEventListener('click', () => {
       const targets = tasks.filter(t => selectedIds.has(t.id) && (t.status === 'pending' || t.status === 'failed'));
       targets.forEach(t => { t.status = 'running'; });

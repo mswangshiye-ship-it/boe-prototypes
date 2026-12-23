@@ -1,6 +1,6 @@
 # AI正向预测 · 任务列表（`forward-task-list`）方案对比
 
-- **当前方案版本**：`P1.7`（`待评审`）
+- **当前方案版本**：`P1.8`（`待评审`）
 - **对应需求**：`M2_AI正向预测_信息架构与核心流程重构方案.md`、`AICOE云端平台_原型_V2.1.html`
 - **在线切换对比**：[`index.html`](./index.html)（顶部 Tab 切换方案 A / B / C / 交互规则表 / 交互与状态规范）
 - **交互规则与状态交付**：[`interaction-table.html`](./interaction-table.html)（可下载 CSV/MD/PDF） ｜ [`INTERACTION_SPEC.md`](./INTERACTION_SPEC.md) ｜ [`states-spec.html`](./states-spec.html)
@@ -20,6 +20,7 @@
 
 | 版本 | 日期 | 修改范围 | 修改内容 | 关联对话 |
 | --- | --- | --- | --- | --- |
+| `P1.8` | 2026-12-23 | 方案 A | 对齐 `V2.1` 嵌入全屏对比详情页（打通 `查看对比详情` 与 `查看已标记详情 (N)`，含规格 KPI、联动点图、结果判定表与 `仅看差异` 参数矩阵）；嵌入完整 `V2.1` 新建预测右抽屉（结构分流、`已有开口`/`未知开口` 草稿保留、`RGB椭圆` 联动、`COC` 四分区、CF 彩膜、实测校准与内反系数校验）；色相图高度自适应增高铺满右栏 | [`2026-12-23_forward-task-list_方案讨论.md`](../../chat-logs/2026-12-23_forward-task-list_方案讨论.md) |
 | `P1.7` | 2026-12-23 | 规则表交付 | 精简 [`INTERACTION_SPEC.md`](./INTERACTION_SPEC.md) 为 6 列单一表格（新增 `序号`、`改后优势说明` 与「新建预测任务由弹窗改为右侧宽抽屉」）；新增 [`interaction-table.html`](./interaction-table.html) 合并单元格版（支持下载 Excel/CSV、Markdown、打印 PDF）并挂入 `index.html` 顶部 `交互规则表` Tab | [`2026-12-23_forward-task-list_方案讨论.md`](../../chat-logs/2026-12-23_forward-task-list_方案讨论.md) |
 | `P1.6` | 2026-12-23 | 规范交付 | 新增 [`INTERACTION_SPEC.md`](./INTERACTION_SPEC.md) 正式交互规则文档（6 章结构）与 [`states-spec.html`](./states-spec.html) 可视化组件状态示意板，并在 `index.html` 顶部新增「交互与状态规范」Tab | [`2026-12-23_forward-task-list_方案讨论.md`](../../chat-logs/2026-12-23_forward-task-list_方案讨论.md) |
 | `P1.5` | 2026-12-23 | A / B | 统一全 5 态勾选与点击行切换（完成行带色点、非完成行仅管理）；批量条按需显隐并带实时计数 `(N)`，删除跳过运行中；色相图增加未入图提示条与空态遮罩；色板与默认石墨灰规则对齐 V2.1；Hover 点位/短标签/图例/表格行三向联动高亮 + Tooltip + 重合点拼色合并；新增直接点击圆点换色（含重合点分列与 `× 移出`）、5 色连续画笔模式；底部新增 `查看已标记详情 (N)` 按钮 | [`2026-12-23_forward-task-list_方案讨论.md`](../../chat-logs/2026-12-23_forward-task-list_方案讨论.md) |
