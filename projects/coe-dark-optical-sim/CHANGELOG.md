@@ -24,6 +24,13 @@
 - **按钮组件 Token**：内嵌 BOE 官方 `boe-button-tokens.css`（补齐浅色模式 `:root` 缺失定义），全页面所有按钮（`.btn`、`.btn-sm`、`.btn-primary`、`.btn-ghost`、`.btn-danger-outline`、`.btn-link`、`.brush-exit-btn`、`.color-pop-rm`、`.legend-main`、`.legend-rm`）全面切换为 `--boe-component-button-*` Token（主按钮扁平纯色填充、幽灵按钮主蓝文字、无多余渐变与阴影）。
 - **右侧色相图比例**：默认宽度由 `46vw` 调整为 `30%`（`min-width: 320px`），同步优化窄栏下客户规格标题与双行输入框、双行图例及底部按钮防溢出与高度适配。
 
+### 精细化样式打磨与 BOE 组件库对齐（2026-12-24）
+- **标题栏与图标**：右侧面板重命名为 `a* / b* 色相图`，双栏标题增加参考风格蓝渐变 SVG 图标（左侧附星芒角标），文字统一采用 **N8**（`#303133`）、「已选 N 条」采用 **N7**（`#606266`）；隐藏副标题、`14 条` 徽标、宽度比例角标、「已应用」标签及右侧底部「收起」按钮；标题栏等高 `56px` 且底部分割线拉通至面板边缘（引用 `--component-divider-*` Token）。
+- **工具栏与操作**：收起色相图改为纯线性 RemixIcon `contract-right-line`（**N7**）`32×32` 图标按钮；搜索框、`R%`、`a*`、`b*` 与 BOE 标准「查询（主按钮）/ 重置（默认按钮）」合并至同一行。
+- **客户规格与图例区**：`a*` 前新增 **N7**「客户规格输入」标题并将「清除规格」右移同行；去掉下方分割线与 `#chartWarn` 提示条；修复壳层 `.menu-module-details .spec-row` 冲突，双行输入框紧贴 `24px` 边缘对齐；增高「项目标识」行上下间距。
+- **表格与分页**：取消「当前 N 条运行/排队中」下方分割线；表头与全部列统一行高 **`48px`**、`#fcfcfc` 底色、底线对齐 BOE `6-15-table`（`#D7DAE0`，末行无底线）；移除操作列左侧投影并按需 `sticky`；分页完整对齐 BOE `pagination-module`（右对齐、`共X条` 紧贴 `<` 箭头、支持 `>` 与省略号）。
+- **新建预测右抽屉**：修复壳层重置规则导致的 `padding` 丢失（主体 `24px`、头尾水平 `24px` 及表单块间距），隐藏 `#newDrawerTitle` 保留 `✕` 靠右对齐。
+
 ### 产出物
 - 原型文件：`prototypes/COE暗态光学仿真系统_V1.1.html`
 - 关联方案档案：`proposals/forward-task-list/`（`INTERACTION_SPEC.md`、`interaction-table.html`、`states-spec.html`）

@@ -80,6 +80,7 @@
     }
     .type-layout { background: #e8f3ff; color: #165dff; }
     .type-link { background: #e8ffea; color: #009a29; }
+    .type-style { background: #f3ecff; color: #722ed1; }
     .pain-cell { width: 19%; color: #4e5969; background: #fcfcfd; }
     .rule-cell { width: 17%; font-weight: 500; color: #1d2129; background: #fcfcfd; }
     .detail-cell { width: 32%; }
@@ -158,6 +159,24 @@
       { type: '列表-色相图', pain: '点位多时需「看图 → 去下方找图例 → 换色」，标记效率低', rule: '点位直接标记与连续画笔模式', detail: '重合点分列换色：点击重合点弹出扩展面板，顶部支持「重合点（N）· 全部设为」一键整叠换色，下方分列各任务独立换色', adv: '解决重叠点难以逐个选中的痛点' },
       { type: '列表-色相图', pain: '点位多时需「看图 → 去下方找图例 → 换色」，标记效率低', rule: '点位直接标记与连续画笔模式', detail: '连续画笔模式：色相图上方提供「画笔：」5 色圆点条，选中颜色后画布呈对应色描边 + crosshair 光标，连点任意点位/短标签直接着色（再点同色恢复石墨灰），点「退出」、再点当前色、Esc 或「清空选择」退出', adv: '多点批量打标无需反复开关弹窗，操作耗时大幅缩短' },
       { type: '列表-色相图', pain: '标记完重点点位后，需逐个移出未标记灰色点才能看目标报告', rule: '已标记点位详情直达入口', detail: '查看对比详情旁新增「查看已标记详情」按钮：仅统计当前已入图且颜色 ≠ 石墨灰的点位；计数为 0 时置灰禁用，> 0 时启用并显示「查看已标记详情 (N)」', adv: '无需手动清理未标记灰色点，一步直达目标点位详情与报告' },
+      { type: '样式修改', pain: '左右面板为纯白实底且外层容器自带 #F5F7FA 灰底，与 BOE 原生画布割裂；内部区块存在重复水平内边距', rule: '面板容器对齐 BOE 2-2-content-surface 渐变与 24px 内边距并移除多余底层底板', detail: '正向预测（左）与客户规格（右）两个 .ftl-surface 面板直接引用 2-2-content-surface 渐变（linear-gradient(180deg, rgba(248,249,255,0.851) 0%, rgba(247,248,251,1) 100%) + 半透明白边 + 柔和投影，适配深色模式），外层 .page-forward-task-list-wrap、.page-forward-task-list 及 portal 背景设为 transparent，去掉最底层实心灰面板', adv: '页面层次通透、与 BOE 原生框架画布无缝融合，减少冗余嵌套底框' },
+      { type: '样式修改', pain: '左右面板为纯白实底且外层容器自带 #F5F7FA 灰底，与 BOE 原生画布割裂；内部区块存在重复水平内边距', rule: '面板容器对齐 BOE 2-2-content-surface 渐变与 24px 内边距并移除多余底层底板', detail: '左右面板统一设置 padding: var(--boe-primitive-spacing-6, 24px)，清除内部各区块（.ftl-header / .ftl-status-tabs / .ftl-filters / .ftl-footer / .side-head / .side-body / .side-footer）多余水平内边距，保持内容左右齐平', adv: '对齐 BOE 查询列表 24px 留白规范，界面呼吸感更佳且各区块边缘严格对齐' },
+      { type: '样式修改', pain: '任务列表表格为自定义散写样式，固定列「任务名称」透出淡蓝底色，选中态与悬停态颜色不一致，批量栏底色过重', rule: '任务列表对齐 BOE 查询列表与表格 Token', detail: '引用 basic-query-list + 6-15-table / --component-table-* Token（固定表头 40px、单元格底线 inset 0 -1px 0、末行无底线）；数据行及固定列（.col-sticky-left / .col-sticky-right）默认背景色统一为 #fcfcfc', adv: '表格视觉规范统一，固定列与滚动列底色无缝一致' },
+      { type: '样式修改', pain: '任务列表表格为自定义散写样式，固定列「任务名称」透出淡蓝底色，选中态与悬停态颜色不一致，批量栏底色过重', rule: '任务列表对齐 BOE 查询列表与表格 Token', detail: '选中行、悬停行、选中悬停行及联动高亮行背景色全部统一为 var(--color-primary-bg)（#E6F2FF）', adv: '消除选中态与悬停态色差闪烁，视觉反馈柔和统一' },
+      { type: '样式修改', pain: '任务列表表格为自定义散写样式，固定列「任务名称」透出淡蓝底色，选中态与悬停态颜色不一致，批量栏底色过重', rule: '任务列表对齐 BOE 查询列表与表格 Token', detail: '去掉「已选 N 条」批量操作栏（.ftl-batch-bar）蓝色底色，改为 background: transparent、padding: 7px 0、border-bottom: 1px solid var(--color-border-light)', adv: '减弱批量栏视觉重量，直接透出面板渐变并与 24px 内容边齐平' },
+      { type: '样式修改', pain: '下划线式状态 Tab 单独占一整行，占用纵向空间且与搜索框视觉分离', rule: '状态组件改为分段式 Tab 标签切换并与搜索框同行', detail: '新增 .ftl-toolbar-row 将 #statusTabs 与 #searchInput 并排放在同一行（1440×900 同行不换行）；移除状态 Tab 底部下划线，改为 var(--color-neutral-2) 灰底胶囊槽 + 白色激活标签（柔和投影）+ 主蓝文字与数量徽标；修复状态 Tab onclick 括号缺失 bug', adv: '节省一整行纵向高度，筛选入口紧凑直观，列表首屏展示更多行' },
+      { type: '样式修改', pain: '分页上方有多余横线分隔，且页码尺寸与样式未对齐 BOE 页码组件规范', rule: '去掉分页上方分割线并引用 BOE 页码组件 Token', detail: '.ftl-footer 设为 border-top: 0; background: transparent;；.pager 与 .pager-btn 尺寸对齐 BOE .boe-page-btn 32×32 并引用 --component-pagination-* Token（间距、圆角、边框、字号、字重及默认/悬停/激活/禁用态色彩）', adv: '底部过渡更干净，页码按钮与同页 32px 按钮高度完全齐平' },
+      { type: '样式修改', pain: '按钮为自定义样式或误用旧版通用 --component-button-*（带渐变与阴影），且 V1.0 壳层浅色模式缺少活跃 :root --boe-component-button-* 定义', rule: '全页面所有按钮引用 BOE 官方按钮组件 Token（--boe-component-button-*）', detail: '内嵌 BOE 组件库官方 boe-button-tokens.css 的完整 :root 定义；主视图、新建预测抽屉、对比详情页、画笔条、颜色弹窗及图例上的全部按钮全面切换至 --boe-component-button-*（主按钮扁平纯色填充无阴影，幽灵/文字按钮为主蓝文字，默认 32px / 小号 24px），并补齐 :focus-visible 聚焦环与禁用态 Token', adv: '100% 遵循 BOE UIKIT v3.1 官方按钮规范，消除旧 Token 残留，样式单一事实来源' },
+      { type: '样式修改', pain: '原默认右栏占 46vw（1440px 下达 662px / 55%），挤压左侧任务列表仅展示极简 2 列', rule: '右侧色相图默认宽度调整为 30% 比例并适配窄栏排版', detail: '.ftl-side 默认宽度调整为 30%（min-width: 320px，拖动最小值同步降至 320px）；1440×900 下右栏 360px（30%）、左栏扩展至 828px（70%）并展开多列；同步优化窄栏下客户规格标题防词中断行、a* / b* 双行堆叠、双行图例高度预留及底部按钮单行防溢出', adv: '默认态优先保证任务列表多字段可读性，同时保留可拖拽拉宽色相图的灵活分析能力' },
+      { type: '样式修改', pain: '左右面板标题为纯文字且右栏命名「客户规格」不够直观，缺少视觉锚点', rule: '双栏标题重命名、增加渐变图标并统一 N8 / N7 中性色', detail: '右侧面板标题改为「a* / b* 色相图」；左侧「AI 正向预测」增加圆角方形蓝渐变图标 + 星芒角标，右侧增加圆形蓝渐变坐标点位图标；标题文字采用 N8（#303133），「已选 N 条」采用 N7（#606266）', adv: '标题层次清晰、视觉识别度高，与整体 BOE 中性文字层级保持一致' },
+      { type: '样式修改', pain: '标题栏存在多余调试说明文案、条数徽标与状态标签，且标题上下留白过大、分割线未拉通', rule: '精简面板标题栏信息并拉通分割线（引用组件库分割线 Token）', detail: '隐藏左侧副标题、14 条徽标、宽度比例角标与「已应用」标签；取消右侧底部「收起」按钮；左右标题栏上下间距缩窄至 12px（等高 56px），底部分割线拉通至面板边缘并引用 --component-divider-thickness / --component-divider-color-default', adv: '去除原型演示噪声，双栏顶线严格水平对齐、界面更专业紧凑' },
+      { type: '样式修改', pain: '「收起色相图」文字按钮占宽较大，视觉偏重', rule: '收起色相图改为纯线性 RemixIcon 图标按钮', detail: '#toggleAnalysisBtn 改为 32×32 方形 BOE 按钮，内置纯线性 RemixIcon contract-right-line 图标（N7 #606266），折叠时自动翻转 180° 并保留无障碍提示', adv: '释放标题栏横向空间，收起/展开语义清晰直观' },
+      { type: '样式修改', pain: '搜索框与筛选条件分散在两行，缺少显式「查询 / 重置」操作组', rule: '搜索框与筛选输入框合并为一行并配备 BOE 查询/重置按钮', detail: '状态 Tab 独立一行，搜索框、R%、a*、b* 与靠右对齐的「查询」（.btn.btn-primary）+「重置」（.btn）合并至同一行 .ftl-filters，调用 --boe-component-button-* Token', adv: '符合 BOE 查询列表标准心智模型，筛查操作路径更集中' },
+      { type: '样式修改', pain: '客户规格输入区缺少小标题且「清除规格」位置偏远；受壳层 .spec-row 冲突影响上下间距过大；下分割线冗余', rule: '客户规格输入区结构重组并修复壳层样式冲突', detail: '在 a* 输入框前新增 N7 色「客户规格输入」标题并将「清除规格」移至其右侧；去掉下方分割线；覆盖壳层 .menu-module-details .spec-row 冲突，左右严格对齐 24px 且上下间距紧凑', adv: '规格区总高显著收紧，释放更多空间给色相图展示' },
+      { type: '样式修改', pain: '「项目标识」提示行上下间距过紧；色相图下方提示条冗余', rule: '优化图例提示间距并移除冗余提示条', detail: '.legend-tip 调整为 margin: 10px 0 6px; padding: 4px 0; 增加呼吸感；隐藏 #chartWarn 提示条', adv: '图例区阅读更舒适，分析面板更简洁' },
+      { type: '样式修改', pain: '表格行高 42px 略紧凑，操作列左侧常驻投影，固定列拆分导致中间列漏失行高与底色；批量栏底线冗余', rule: '表格行高对齐 48px、#fcfcfc 全行统一、分割线对齐 BOE 且操作列按需吸顶', detail: '取消 .ftl-batch-bar 下方分割线；表头与全部数据列统一 height: 48px、background: #fcfcfc；底线对齐 BOE 6-15-table（#D7DAE0，末行无底线）；移除操作列左侧投影并按需 sticky', adv: '表格从左到右完全统一、视觉与 BOE 组件库 1:1 保持一致' },
+      { type: '样式修改', pain: '分页仅含数字按钮且总条数靠左分离，缺少前后翻页箭头与省略号', rule: '分页完整对齐 BOE 分页组件 Token 与排版', detail: '.ftl-footer 右对齐（无顶线），「共X条」紧贴 < 按钮左侧；新增 14×14 上一页/下一页 SVG 按钮及超过 7 页省略号；页码 32×32 严格引用 BOE pagination-module Token', adv: '完全对齐 BOE pagination-module 组件规范，翻页交互完整' },
+      { type: '样式修改', pain: '新建预测任务右抽屉受壳层重置规则影响丢失 padding，且顶部标题文字冗余', rule: '恢复新建预测右抽屉 24px 内边距并精简抽屉头', detail: '高优先级恢复抽屉头部 16px 24px、主体 24px、底部 14px 24px 及表单块间距；隐藏 #newDrawerTitle（保留关闭按钮 ✕ 靠右对齐）', adv: '抽屉排版恢复宽敞整洁，表单阅读体验达标' },
     ];
 
     function computeSpans(key, requirePrevSame = null) {
@@ -178,7 +197,7 @@
 
     document.getElementById('rowCnt').textContent = `共 ${rows.length} 条`;
     document.getElementById('tbody').innerHTML = rows.map((r, i) => {
-      const typeCls = r.type === '布局' ? 'type-layout' : 'type-link';
+      const typeCls = r.type === '布局' ? 'type-layout' : r.type === '样式修改' ? 'type-style' : 'type-link';
       const tdType = typeSpans[i] ? `<td class="type-cell" rowspan="${typeSpans[i]}"><span class="type-badge ${typeCls}">${r.type}</span></td>` : '';
       const tdPain = painSpans[i] ? `<td class="pain-cell" rowspan="${painSpans[i]}">${r.pain}</td>` : '';
       const tdRule = ruleSpans[i] ? `<td class="rule-cell" rowspan="${ruleSpans[i]}">${r.rule}</td>` : '';

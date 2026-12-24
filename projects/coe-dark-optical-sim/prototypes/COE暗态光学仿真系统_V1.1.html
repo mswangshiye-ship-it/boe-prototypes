@@ -44811,6 +44811,64 @@ react/cjs/react-jsx-runtime.development.js:
   max-width: 1300px;
   flex: 0 0 auto;
 }
+.ftl-scope .ftl-title,
+.ftl-scope .side-title-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-neutral-8, #303133);
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.ftl-scope .ftl-batch-info {
+  color: var(--color-neutral-7, #606266);
+}
+.ftl-scope .panel-title-icon {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  display: inline-block;
+  vertical-align: middle;
+}
+.ftl-scope .panel-title-sparkle {
+  width: 14px;
+  height: 14px;
+  margin-left: -3px;
+  margin-top: -10px;
+  flex: 0 0 14px;
+}
+.ftl-scope #toggleAnalysisBtn {
+  width: var(--boe-component-button-size-md-height);
+  height: var(--boe-component-button-size-md-height);
+  padding: 0;
+  min-width: var(--boe-component-button-size-md-height);
+  color: var(--color-neutral-7, #606266);
+}
+.ftl-scope #toggleAnalysisBtn:hover:not(:disabled) {
+  color: var(--color-neutral-7, #606266);
+}
+.ftl-scope #toggleAnalysisBtn svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  fill: currentColor;
+  transform: rotate(0deg);
+}
+.ftl-scope #toggleAnalysisBtn.is-collapsed svg {
+  transform: rotate(180deg);
+}
+.ftl-scope .ftl-subtitle,
+.ftl-scope #totalBadge,
+.ftl-scope #targetState,
+.ftl-scope #closeAnalysisBtn,
+.ftl-scope #newDrawerTitle,
+.ftl-scope #chartWarn,
+.ftl-scope #widthBadge {
+  display: none !important;
+}
 .ftl-scope .side-head .side-title {
   flex-wrap: wrap;
   gap: 6px 8px;
@@ -44821,14 +44879,42 @@ react/cjs/react-jsx-runtime.development.js:
 .ftl-scope .side-head #clearTargetBtn {
   white-space: nowrap;
 }
+.ftl-scope .side-head .spec-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 6px;
+}
+.ftl-scope .side-head .spec-section-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-neutral-7, #606266);
+  margin: 0;
+  line-height: 1.4;
+}
 .ftl-scope .side-head .spec-rows {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 12px;
+  gap: 6px 12px;
+  width: 100%;
 }
-.ftl-scope .side-head .spec-row {
+.menu-module-details .ftl-scope .side-head .spec-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  margin: 0;
+  border-bottom: 0;
   flex: 1 1 200px;
   min-width: 0;
+  width: 100%;
+  font-size: 12px;
+}
+.ftl-scope .side-head .spec-row input {
+  flex: 1 1 0;
+  min-width: 0;
+  width: 0;
 }
 .page-forward-task-list-wrap .ftl-surface {
   min-height: 0;
@@ -44840,13 +44926,32 @@ react/cjs/react-jsx-runtime.development.js:
   border-radius: var(--radius-card, 8px);
   box-shadow: 0 4px 10px rgba(0,0,0,0.059);
 }
-.page-forward-task-list-wrap .ftl-header { padding: 0 0 12px; }
+.page-forward-task-list-wrap .ftl-header {
+  margin: -24px -24px 0;
+  padding: 12px 24px;
+  min-height: 56px;
+  border-bottom: var(--component-divider-thickness, 1px) solid var(--component-divider-color-default, var(--color-border-base));
+}
 .page-forward-task-list-wrap .ftl-status-tabs { padding: 0; }
 .page-forward-task-list-wrap .ftl-filters { padding: 12px 0; }
 .page-forward-task-list-wrap .ftl-batch-bar { padding: 7px 0; }
 .page-forward-task-list-wrap .ftl-footer { padding: 12px 0 0; }
-.page-forward-task-list-wrap .side-head { padding: 0 0 12px; }
-.page-forward-task-list-wrap .side-body { padding: 12px 0; }
+.page-forward-task-list-wrap .side-head {
+  margin: -24px -24px 0;
+  padding: 0 24px 0;
+  border-bottom: 0;
+}
+.ftl-scope .side-head .side-title {
+  margin: 0 -24px 10px;
+  padding: 12px 24px;
+  min-height: 56px;
+  border-bottom: var(--component-divider-thickness, 1px) solid var(--component-divider-color-default, var(--color-border-base));
+}
+.page-forward-task-list-wrap .side-body { padding: 10px 0 12px; }
+.ftl-scope .legend-tip {
+  margin: 10px 0 6px;
+  padding: 4px 0;
+}
 .page-forward-task-list-wrap .side-footer { padding: 12px 0 0; }
 .boe-content-surface-stack[data-boe-theme="dark"] .page-forward-task-list-wrap .ftl-surface {
   background: linear-gradient(180deg, rgba(33,41,56,0.851) 0%, rgba(33,41,56,1) 100%);
@@ -44862,10 +44967,10 @@ react/cjs/react-jsx-runtime.development.js:
 .page-forward-task-list-wrap .ftl-toolbar-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 10px;
   flex-wrap: wrap;
-  padding: 10px 0 8px;
+  padding: 12px 0 8px;
 }
 .page-forward-task-list-wrap .ftl-status-tabs {
   display: inline-flex;
@@ -44918,17 +45023,34 @@ react/cjs/react-jsx-runtime.development.js:
   background: var(--color-primary-bg, #E6F2FF);
   color: var(--color-primary-default, #0081FF);
 }
-.page-forward-task-list-wrap .ftl-toolbar-row .ftl-input--search {
-  flex: 1 1 150px;
+.page-forward-task-list-wrap .ftl-filters {
+  background: transparent;
+  border-bottom: var(--component-divider-thickness, 1px) solid var(--component-divider-color-default, var(--color-border-base));
+  padding: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.page-forward-task-list-wrap .ftl-filters .ftl-input--search {
+  flex: 1 1 160px;
   min-width: 140px;
   max-width: 260px;
   width: auto;
   height: 32px;
 }
-.page-forward-task-list-wrap .ftl-filters {
-  background: transparent;
-  border-bottom: 1px solid var(--color-border-base);
-  padding: 0 0 12px;
+.page-forward-task-list-wrap .ftl-filters .ftl-filter-group {
+  height: 32px;
+}
+.page-forward-task-list-wrap .ftl-filters .ftl-filter-group input {
+  width: 52px;
+}
+.page-forward-task-list-wrap .ftl-filters .ftl-filter-actions {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
 }
 .page-forward-task-list-wrap .ftl-input,
 .page-forward-task-list-wrap .ftl-select {
@@ -44954,7 +45076,7 @@ react/cjs/react-jsx-runtime.development.js:
 }
 .page-forward-task-list-wrap .ftl-batch-bar {
   background: transparent;
-  border-bottom: 1px solid var(--color-border-light);
+  border-bottom: 0;
 }
 .page-forward-task-list-wrap .ftl-table-wrap {
   background: transparent;
@@ -44965,23 +45087,41 @@ react/cjs/react-jsx-runtime.development.js:
   color: var(--component-table-cell-color, var(--color-text-primary));
 }
 .page-forward-task-list-wrap th {
-  height: 40px;
+  height: 48px;
   padding: 0 12px;
   background: var(--component-table-header-bg, var(--color-neutral-1));
   color: var(--component-table-header-color, var(--color-text-secondary));
   font-weight: var(--font-weight-medium, 500);
   border-bottom: 0;
-  box-shadow: inset 0 -1px 0 var(--component-table-cell-border-color, var(--color-border-light));
+  box-shadow: inset 0 -1px 0 var(--color-border-light, #D7DAE0);
 }
-.page-forward-task-list-wrap td,
+.page-forward-task-list-wrap th.col-sticky-right,
+.page-forward-task-list-wrap td.col-sticky-right {
+  position: static;
+  box-shadow: inset 0 -1px 0 var(--color-border-light, #D7DAE0);
+}
+.page-forward-task-list-wrap tbody tr:last-child td.col-sticky-right {
+  box-shadow: none;
+}
+.page-forward-task-list-wrap .ftl-table-wrap.is-scrollable-x th.col-sticky-right {
+  position: sticky;
+  right: 0;
+  z-index: 3;
+}
+.page-forward-task-list-wrap .ftl-table-wrap.is-scrollable-x td.col-sticky-right {
+  position: sticky;
+  right: 0;
+  z-index: 1;
+}
+.page-forward-task-list-wrap tbody td,
 .page-forward-task-list-wrap tbody td.col-sticky-left,
 .page-forward-task-list-wrap tbody td.col-sticky-right {
-  height: 42px;
+  height: 48px;
   padding: 0 12px;
   background: #fcfcfc;
   color: var(--component-table-cell-color, var(--color-text-primary));
   border-bottom: 0;
-  box-shadow: inset 0 -1px 0 var(--component-table-cell-border-color, var(--color-border-light));
+  box-shadow: inset 0 -1px 0 var(--color-border-light, #D7DAE0);
 }
 .page-forward-task-list-wrap tbody tr:last-child td {
   box-shadow: none;
@@ -45000,7 +45140,7 @@ react/cjs/react-jsx-runtime.development.js:
   background: var(--color-primary-bg) !important;
 }
 .page-forward-task-list-wrap tbody tr.is-hover-linked td:first-child {
-  box-shadow: inset 2px 0 0 var(--color-primary-default), inset 0 -1px 0 var(--component-table-cell-border-color, var(--color-border-light));
+  box-shadow: inset 2px 0 0 var(--color-primary-default), inset 0 -1px 0 var(--color-border-light, #D7DAE0);
 }
 .page-forward-task-list-wrap thead .col-sticky-left,
 .page-forward-task-list-wrap thead .col-sticky-right {
@@ -45012,12 +45152,22 @@ react/cjs/react-jsx-runtime.development.js:
 .page-forward-task-list-wrap .ftl-footer {
   background: transparent;
   border-top: 0;
-  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  color: var(--color-text-secondary, #606266);
+  font-size: 14px;
+}
+.page-forward-task-list-wrap .ftl-footer #footerSummary {
+  font-size: 14px;
+  color: var(--color-text-secondary, #606266);
+  white-space: nowrap;
 }
 .page-forward-task-list-wrap .pager {
   display: inline-flex;
   align-items: center;
-  gap: var(--component-pagination-gap, 4px);
+  gap: 4px;
   user-select: none;
 }
 .page-forward-task-list-wrap .pager-btn {
@@ -45027,34 +45177,56 @@ react/cjs/react-jsx-runtime.development.js:
   min-width: 32px;
   height: 32px;
   padding: 0 8px;
-  border: var(--component-pagination-item-border-width, 1px) solid var(--component-pagination-item-border-color, var(--color-border-base));
-  border-radius: var(--component-pagination-item-radius, var(--radius-control, 4px));
-  background: var(--component-pagination-item-bg-default, var(--color-bg-page));
-  color: var(--component-pagination-item-color-default, var(--color-text-primary));
-  font-size: var(--component-pagination-item-font-size, 14px);
-  font-weight: var(--component-pagination-item-font-weight, 500);
+  border: 1px solid var(--color-border-base, #e1e4eb);
+  border-radius: var(--radius-control, 4px);
+  background: var(--color-bg-page, #fff);
+  color: var(--color-text-primary, #303133);
+  font-size: 14px;
+  font-weight: 400;
   font-family: var(--font-family-base, inherit);
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
   transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
 }
+.page-forward-task-list-wrap .pager-btn .boe-page-arrow {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+  display: block;
+}
 .page-forward-task-list-wrap .pager-btn:hover:not(:disabled):not(.is-active) {
-  background: var(--component-pagination-item-bg-hover, var(--color-neutral-2));
-  border-color: var(--component-pagination-item-bg-active, var(--color-primary-default));
-  color: var(--component-pagination-item-bg-active, var(--color-primary-default));
+  border-color: var(--color-primary-default, #0081FF);
+  color: var(--color-primary-default, #0081FF);
+  background: var(--color-bg-page, #fff);
 }
 .page-forward-task-list-wrap .pager-btn.is-active {
-  background: var(--component-pagination-item-bg-active, var(--color-primary-default));
-  border-color: var(--component-pagination-item-bg-active, var(--color-primary-default));
-  color: var(--component-pagination-item-color-active, var(--color-text-inverse, #FFFFFF));
+  background: var(--color-primary-default, #0081FF);
+  border-color: var(--color-primary-default, #0081FF);
+  color: var(--color-text-inverse, #fff);
   cursor: default;
 }
 .page-forward-task-list-wrap .pager-btn:disabled {
-  background: var(--component-pagination-item-bg-disabled, transparent);
-  color: var(--component-pagination-item-color-disabled, var(--color-text-disabled));
-  border-color: var(--component-pagination-item-border-color, var(--color-border-base));
+  color: var(--color-border-light, #d7dae0);
+  border-color: var(--color-border-base, #e1e4eb);
+  background: var(--color-bg-page, #fff);
   cursor: not-allowed;
+}
+.page-forward-task-list-wrap .boe-page-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  color: var(--color-text-tertiary, #909399);
+  font-size: 14px;
+  letter-spacing: 2px;
+  cursor: default;
 }
 /* BOE UIKIT v3.1 Button Component Tokens (--boe-component-button-*) */
 .ftl-scope .btn {
@@ -45250,9 +45422,56 @@ react/cjs/react-jsx-runtime.development.js:
   height: 100%;
   max-height: 100dvh;
 }
+.menu-module-details .ftl-scope.page-forward-task-list-portal .drawer-head {
+  padding: 12px 24px;
+  justify-content: flex-end;
+  border-bottom: 0;
+}
+.menu-module-details .ftl-scope.page-forward-task-list-portal .drawer-body {
+  padding: 24px;
+}
+.menu-module-details .ftl-scope.page-forward-task-list-portal .drawer-foot {
+  padding: 14px 24px;
+  border-top: var(--component-divider-thickness, 1px) solid var(--component-divider-color-default, var(--color-border-base));
+}
+.menu-module-details .ftl-scope.page-forward-task-list-portal .v2-meta-line {
+  padding: 8px 12px;
+  margin-bottom: 12px;
+}
+.menu-module-details .ftl-scope.page-forward-task-list-portal .v2-name-row {
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+.menu-module-details .ftl-scope.page-forward-task-list-portal .v2-block {
+  padding: 14px 0;
+}
+.menu-module-details .ftl-scope.page-forward-task-list-portal .v2-block h4 {
+  margin: 0 0 10px;
+}
+.menu-module-details .ftl-scope.page-forward-task-list-portal .v2-sub-head {
+  margin: 12px 0 8px;
+}
+.menu-module-details .ftl-scope.page-forward-task-list-portal .v2-seg label {
+  padding: 5px 12px;
+}
+.menu-module-details .ftl-scope.page-forward-task-list-portal .v2-param-row input,
+.menu-module-details .ftl-scope.page-forward-task-list-portal .v2-param-row select,
+.menu-module-details .ftl-scope.page-forward-task-list-portal .v2-ratio-inputs input {
+  padding: 0 8px;
+}
+.menu-module-details .ftl-scope.page-forward-task-list-portal .v2-zone-title {
+  margin: 10px 0 6px;
+}
+.menu-module-details .ftl-scope.page-forward-task-list-portal .v2-toggle-row {
+  padding: 12px 0;
+}
+.menu-module-details .ftl-scope.page-forward-task-list-portal .v2-calib-field {
+  padding: 0 0 12px;
+}
 .ftl-scope .side-footer {
   flex-shrink: 0;
   flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 8px;
 }
 .ftl-scope .side-footer .btn {
@@ -45299,7 +45518,7 @@ react/cjs/react-jsx-runtime.development.js:
   host.id = "pageForwardTaskListHost";
   host.className = "ftl-scope page-forward-task-list-wrap";
   host.hidden = true;
-  host.innerHTML = '<div class="page-forward-task-list is-analysis" id="appRoot">\n    <!-- Left main task surface (10 columns matching V2.1 M2) -->\n    <section class="ftl-surface ftl-main" id="leftPanel">\n      <header class="ftl-header">\n        <div class="ftl-title-group">\n          <h1 class="ftl-title">AI 正向预测</h1>\n          <span class="ftl-count" id="totalBadge">0 条</span>\n          <span class="ftl-subtitle">默认右栏 30%，支持拖动调整宽度，左表保底 520px 自动极简列</span>\n        </div>\n        <div class="ftl-actions">\n          <button class="btn" id="toggleAnalysisBtn">收起色相图</button>\n          <button class="btn btn-primary" id="newTaskBtn">＋ 新建预测</button>\n        </div>\n      </header>\n\n      <div class="ftl-toolbar-row">\n        <div class="ftl-status-tabs" id="statusTabs" role="tablist" aria-label="任务状态切换"></div>\n        <input class="ftl-input ftl-input--search" id="searchInput" type="search" placeholder="搜索任务名称 / 来源">\n      </div>\n\n      <div class="ftl-filters">\n        <div class="ftl-filter-group"><span>R%</span><select id="rOp"><option value="<=">≤</option><option value=">=">≥</option><option value="=">=</option></select><input id="rVal" type="number" step="0.01" placeholder="值"></div>\n        <div class="ftl-filter-group"><span>a*</span><select id="aOp"><option value="<=">≤</option><option value=">=">≥</option><option value="=">=</option></select><input id="aVal" type="number" step="0.01" placeholder="值"></div>\n        <div class="ftl-filter-group"><span>b*</span><select id="bOp"><option value="<=">≤</option><option value=">=">≥</option><option value="=">=</option></select><input id="bVal" type="number" step="0.01" placeholder="值"></div>\n        <button class="btn btn-ghost" id="resetFilterBtn">重置</button>\n      </div>\n\n      <div class="ftl-batch-bar" id="batchBar">\n        <span class="ftl-batch-info" id="batchText">已选 0 条</span>\n        <div class="ftl-batch-ops">\n          <button class="btn btn-sm" id="batchStartBtn" style="display:none">批量开始</button>\n          <button class="btn btn-sm" id="batchPauseBtn" style="display:none">批量暂停</button>\n          <button class="btn btn-sm" id="batchExportBtn" style="display:none">批量导出</button>\n          <button class="btn btn-sm btn-danger-outline" id="stopAllBtn" style="display:none">全部停止</button>\n          <button class="btn btn-sm btn-danger-outline" id="batchDeleteBtn" style="display:none">删除所选</button>\n        </div>\n      </div>\n\n      <div class="ftl-table-wrap">\n        <table>\n          <thead>\n            <tr>\n              <th class="col-sticky-left" style="width:200px"><label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="checkAll"> 任务名称</label></th>\n              <th class="col-hide-compact">结构类型</th>\n              <th>R</th>\n              <th class="col-hide-compact">a*</th>\n              <th class="col-hide-compact">b*</th>\n              <th class="col-hide-compact">状态</th>\n              <th class="col-hide-compact">创建时间</th>\n              <th class="col-hide-compact">参数</th>\n              <th class="col-sticky-right col-hide-compact">操作</th>\n            </tr>\n          </thead>\n          <tbody id="taskTbody"></tbody>\n        </table>\n      </div>\n\n      <footer class="ftl-footer">\n        <span id="footerSummary">共 0 条</span>\n        <div class="pager" id="pagerBox"></div>\n      </footer>\n    </section>\n\n    <!-- Draggable resizer -->\n    <div class="ftl-resizer" id="splitResizer" title="左右拖动调整色相图宽度，双击恢复默认">\n      <span class="ftl-resizer-tip" id="resizerTip">640px</span>\n    </div>\n\n    <!-- Right resizable analysis panel -->\n    <aside class="ftl-surface ftl-side" id="analysisPanel">\n      <div class="side-head">\n        <div class="side-title">\n          <span>客户规格（a* / b*）</span>\n          <div style="display:flex;align-items:center;gap:6px">\n            <span class="ratio-pill" id="widthBadge"></span>\n            <span class="spec-state is-on" id="targetState">已应用</span>\n            <button class="btn btn-ghost btn-sm" id="clearTargetBtn" style="padding:0 4px">清除规格</button>\n          </div>\n        </div>\n        <div class="spec-rows">\n          <div class="spec-row"><span class="spec-name">a*</span><input class="ftl-input" id="specAMin" type="number" step="0.01" placeholder="最小" value="-1.2"><span class="spec-tilde">~</span><input class="ftl-input" id="specAMax" type="number" step="0.01" placeholder="最大" value="0.6"></div>\n          <div class="spec-row"><span class="spec-name">b*</span><input class="ftl-input" id="specBMin" type="number" step="0.01" placeholder="最小" value="-1.8"><span class="spec-tilde">~</span><input class="ftl-input" id="specBMax" type="number" step="0.01" placeholder="最大" value="0.4"></div>\n        </div>\n      </div>\n      <div class="side-body">\n        <div class="chart-box">\n          <div class="chart-head">\n            <strong style="font-size:12px">a* / b* 色相图</strong>\n            <div style="display:flex;align-items:center;gap:6px">\n              <span style="font-size:11px;color:var(--muted)" id="chartMeta">已选 0 条</span>\n              <button class="btn btn-ghost btn-sm" id="clearSelBtn" style="padding:0 4px;height:20px">清空选择</button>\n            </div>\n          </div>\n          <div class="brush-bar" id="brushBar">\n            <span>画笔：</span>\n            <div class="brush-dots" id="brushDots"></div>\n            <span class="brush-status" id="brushStatus">点击色点开启连续标记</span>\n            <button type="button" class="brush-exit-btn" onclick="window.FTL.setBrushColor(null)">退出</button>\n          </div>\n          <div class="chart-stage" id="chartStage">\n            <svg id="hueSvg" style="display:block;width:100%;height:auto"></svg>\n            <div class="hue-tooltip" id="hueTooltip" role="tooltip"></div>\n            <div class="chart-empty-overlay" id="chartEmptyOverlay">\n              <div class="chart-empty-pill" id="chartEmptyText"></div>\n            </div>\n          </div>\n        </div>\n        <div class="chart-warn" id="chartWarn"></div>\n        <div class="legend-tip"><span>项目标识</span><span>点击点位/标签换色 · 或启用画笔连点标记</span></div>\n        <div class="legend-list" id="legendList"></div>\n      </div>\n      <div class="side-footer">\n        <button class="btn" id="closeAnalysisBtn">收起</button>\n        <div style="display:flex;align-items:center;gap:8px">\n          <button class="btn" id="viewMarkedBtn" disabled title="请先在色相图中标记颜色（非石墨灰）" onclick="window.FTL.openComparePage(\'marked\')">查看已标记详情</button>\n          <button class="btn btn-primary" id="viewCompareBtn" onclick="window.FTL.openComparePage(\'all\')">查看对比详情</button>\n        </div>\n      </div>\n    </aside>\n  </div>\n\n  ';
+  host.innerHTML = '<div class="page-forward-task-list is-analysis" id="appRoot">\n    <!-- Left main task surface (10 columns matching V2.1 M2) -->\n    <section class="ftl-surface ftl-main" id="leftPanel">\n      <header class="ftl-header">\n        <div class="ftl-title-group">\n          <h1 class="ftl-title"><svg class="panel-title-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="ftlAiGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0052FF"/><stop offset="100%" stop-color="#40A9FF"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="6" fill="url(#ftlAiGrad)"/><path d="M6.5 8h11M6.5 12h7.5M6.5 16h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="17.2" cy="15.8" r="2.2" fill="#fff" fill-opacity="0.92"/></svg><span>AI 正向预测</span><svg class="panel-title-sparkle" viewBox="0 0 16 16" fill="none" aria-hidden="true"><defs><linearGradient id="ftlSparkGrad" x1="0" y1="0" x2="16" y2="16" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#2F80FF"/><stop offset="100%" stop-color="#8B5CF6"/></linearGradient></defs><path d="M9.5 1l1.1 3.4L14 5.5l-3.4 1.1L9.5 10 8.4 6.6 5 5.5l3.4-1.1L9.5 1z" fill="url(#ftlSparkGrad)"/><path d="M3.5 9l.55 1.7L5.75 11.25l-1.7.55-.55 1.7-.55-1.7-1.7-.55 1.7-.55L3.5 9z" fill="#6BA8FF"/></svg></h1>\n          <span class="ftl-count" id="totalBadge">0 条</span>\n          <span class="ftl-subtitle">默认右栏 30%，支持拖动调整宽度，左表保底 520px 自动极简列</span>\n        </div>\n        <div class="ftl-actions">\n          <button type="button" class="btn" id="toggleAnalysisBtn" title="收起色相图" aria-label="收起色相图"><svg class="ri-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.1717 12.0005L9.34326 9.17203L10.7575 7.75781L15.0001 12.0005L10.7575 16.2431L9.34326 14.8289L12.1717 12.0005ZM17 5H19V19H17V5Z"/></svg></button>\n          <button class="btn btn-primary" id="newTaskBtn">＋ 新建预测</button>\n        </div>\n      </header>\n\n      <div class="ftl-toolbar-row">\n        <div class="ftl-status-tabs" id="statusTabs" role="tablist" aria-label="任务状态切换"></div>\n      </div>\n\n      <div class="ftl-filters">\n        <input class="ftl-input ftl-input--search" id="searchInput" type="search" placeholder="搜索任务名称 / 来源">\n        <div class="ftl-filter-group"><span>R%</span><select id="rOp"><option value="<=">≤</option><option value=">=">≥</option><option value="=">=</option></select><input id="rVal" type="number" step="0.01" placeholder="值"></div>\n        <div class="ftl-filter-group"><span>a*</span><select id="aOp"><option value="<=">≤</option><option value=">=">≥</option><option value="=">=</option></select><input id="aVal" type="number" step="0.01" placeholder="值"></div>\n        <div class="ftl-filter-group"><span>b*</span><select id="bOp"><option value="<=">≤</option><option value=">=">≥</option><option value="=">=</option></select><input id="bVal" type="number" step="0.01" placeholder="值"></div>\n        <div class="ftl-filter-actions"><button type="button" class="btn btn-primary" id="queryFilterBtn" onclick="window.FTL.setPage(1)">查询</button><button type="button" class="btn" id="resetFilterBtn">重置</button></div>\n      </div>\n\n      <div class="ftl-batch-bar" id="batchBar">\n        <span class="ftl-batch-info" id="batchText">已选 0 条</span>\n        <div class="ftl-batch-ops">\n          <button class="btn btn-sm" id="batchStartBtn" style="display:none">批量开始</button>\n          <button class="btn btn-sm" id="batchPauseBtn" style="display:none">批量暂停</button>\n          <button class="btn btn-sm" id="batchExportBtn" style="display:none">批量导出</button>\n          <button class="btn btn-sm btn-danger-outline" id="stopAllBtn" style="display:none">全部停止</button>\n          <button class="btn btn-sm btn-danger-outline" id="batchDeleteBtn" style="display:none">删除所选</button>\n        </div>\n      </div>\n\n      <div class="ftl-table-wrap">\n        <table>\n          <thead>\n            <tr>\n              <th class="col-sticky-left" style="width:200px"><label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="checkAll"> 任务名称</label></th>\n              <th class="col-hide-compact">结构类型</th>\n              <th>R</th>\n              <th class="col-hide-compact">a*</th>\n              <th class="col-hide-compact">b*</th>\n              <th class="col-hide-compact">状态</th>\n              <th class="col-hide-compact">创建时间</th>\n              <th class="col-hide-compact">参数</th>\n              <th class="col-sticky-right col-hide-compact">操作</th>\n            </tr>\n          </thead>\n          <tbody id="taskTbody"></tbody>\n        </table>\n      </div>\n\n      <footer class="ftl-footer">\n        <span id="footerSummary">共 0 条</span>\n        <div class="pager" id="pagerBox"></div>\n      </footer>\n    </section>\n\n    <!-- Draggable resizer -->\n    <div class="ftl-resizer" id="splitResizer" title="左右拖动调整色相图宽度，双击恢复默认">\n      <span class="ftl-resizer-tip" id="resizerTip">640px</span>\n    </div>\n\n    <!-- Right resizable analysis panel -->\n    <aside class="ftl-surface ftl-side" id="analysisPanel">\n      <div class="side-head">\n        <div class="side-title">\n          <span class="side-title-main"><svg class="panel-title-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="ftlHueGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0052FF"/><stop offset="100%" stop-color="#40B8FF"/></linearGradient></defs><circle cx="12" cy="12" r="11" fill="url(#ftlHueGrad)"/><path d="M5.5 12h13M12 5.5v13" stroke="#fff" stroke-opacity="0.72" stroke-width="1.4" stroke-linecap="round"/><circle cx="9.2" cy="14.5" r="2.1" fill="#fff"/><circle cx="15.2" cy="9.2" r="2.1" fill="#fff" fill-opacity="0.9"/><circle cx="14.6" cy="14.2" r="1.4" fill="#fff" fill-opacity="0.72"/></svg><span>a* / b* 色相图</span></span>\n          <div style="display:flex;align-items:center;gap:6px">\n            <span class="ratio-pill" id="widthBadge"></span>\n            <span class="spec-state is-on" id="targetState">已应用</span>\n            \n          </div>\n        </div>\n        <div class="spec-section-head"><span class="spec-section-label">客户规格输入</span><button class="btn btn-ghost btn-sm" id="clearTargetBtn" style="padding:0 4px">清除规格</button></div>\n        <div class="spec-rows">\n          <div class="spec-row"><span class="spec-name">a*</span><input class="ftl-input" id="specAMin" type="number" step="0.01" placeholder="最小" value="-1.2"><span class="spec-tilde">~</span><input class="ftl-input" id="specAMax" type="number" step="0.01" placeholder="最大" value="0.6"></div>\n          <div class="spec-row"><span class="spec-name">b*</span><input class="ftl-input" id="specBMin" type="number" step="0.01" placeholder="最小" value="-1.8"><span class="spec-tilde">~</span><input class="ftl-input" id="specBMax" type="number" step="0.01" placeholder="最大" value="0.4"></div>\n        </div>\n      </div>\n      <div class="side-body">\n        <div class="chart-box">\n          <div class="chart-head">\n            <strong style="font-size:12px">a* / b* 色相图</strong>\n            <div style="display:flex;align-items:center;gap:6px">\n              <span style="font-size:11px;color:var(--muted)" id="chartMeta">已选 0 条</span>\n              <button class="btn btn-ghost btn-sm" id="clearSelBtn" style="padding:0 4px;height:20px">清空选择</button>\n            </div>\n          </div>\n          <div class="brush-bar" id="brushBar">\n            <span>画笔：</span>\n            <div class="brush-dots" id="brushDots"></div>\n            <span class="brush-status" id="brushStatus">点击色点开启连续标记</span>\n            <button type="button" class="brush-exit-btn" onclick="window.FTL.setBrushColor(null)">退出</button>\n          </div>\n          <div class="chart-stage" id="chartStage">\n            <svg id="hueSvg" style="display:block;width:100%;height:auto"></svg>\n            <div class="hue-tooltip" id="hueTooltip" role="tooltip"></div>\n            <div class="chart-empty-overlay" id="chartEmptyOverlay">\n              <div class="chart-empty-pill" id="chartEmptyText"></div>\n            </div>\n          </div>\n        </div>\n        <div class="chart-warn" id="chartWarn"></div>\n        <div class="legend-tip"><span>项目标识</span><span>点击点位/标签换色 · 或启用画笔连点标记</span></div>\n        <div class="legend-list" id="legendList"></div>\n      </div>\n      <div class="side-footer">\n        <button class="btn" id="closeAnalysisBtn">收起</button>\n        <div style="display:flex;align-items:center;gap:8px">\n          <button class="btn" id="viewMarkedBtn" disabled title="请先在色相图中标记颜色（非石墨灰）" onclick="window.FTL.openComparePage(\'marked\')">查看已标记详情</button>\n          <button class="btn btn-primary" id="viewCompareBtn" onclick="window.FTL.openComparePage(\'all\')">查看对比详情</button>\n        </div>\n      </div>\n    </aside>\n  </div>\n\n  ';
   stack.appendChild(host);
 
   const portal = document.createElement("div");
@@ -45916,8 +46135,13 @@ react/cjs/react-jsx-runtime.development.js:
       const slice = list.slice((page - 1) * pageSize, page * pageSize);
 
       document.getElementById('totalBadge').textContent = `${list.length} 条`;
-      document.getElementById('footerSummary').textContent = `共 ${list.length} 条 · 第 ${page}/${totalPages} 页`;
-      document.getElementById('pagerBox').innerHTML = Array.from({ length: totalPages }, (_, i) => i + 1).map(p => `<button class="pager-btn ${p === page ? 'is-active' : ''}" onclick="window.FTL.setPage(${p})">${p}</button>`).join('');
+      document.getElementById('footerSummary').textContent = `共${list.length}条`;
+      const _prevSvg = '<svg class="boe-page-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M8.5 3L4.5 7l4 4"/></svg>';
+      const _nextSvg = '<svg class="boe-page-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M5.5 3l4 4-4 4"/></svg>';
+      const _nums = [];
+      for (let p = 1; p <= totalPages; p++) { if (totalPages <= 7 || p === 1 || p === totalPages || Math.abs(p - page) <= 1) _nums.push(p); else if (_nums[_nums.length - 1] !== '...') _nums.push('...'); }
+      const _numHtml = _nums.map(p => p === '...' ? '<span class="boe-page-ellipsis">…</span>' : `<button type="button" class="pager-btn ${p === page ? 'is-active' : ''}" onclick="window.FTL.setPage(${p})">${p}</button>`).join('');
+      document.getElementById('pagerBox').innerHTML = `<button type="button" class="pager-btn" aria-label="上一页" ${page <= 1 ? 'disabled' : ''} onclick="window.FTL.setPage(${Math.max(1, page - 1)})">${_prevSvg}</button>${_numHtml}<button type="button" class="pager-btn" aria-label="下一页" ${page >= totalPages ? 'disabled' : ''} onclick="window.FTL.setPage(${Math.min(totalPages, page + 1)})">${_nextSvg}</button>`;
 
       const activeQ = tasks.filter(t => t.status === 'running' || t.status === 'queued').length;
       const selTasks = tasks.filter(t => selectedIds.has(t.id));
@@ -46217,8 +46441,8 @@ react/cjs/react-jsx-runtime.development.js:
       });
       render();
     });
-    document.getElementById('toggleAnalysisBtn').addEventListener('click', () => { appRoot.classList.toggle('is-analysis'); document.getElementById('toggleAnalysisBtn').textContent = appRoot.classList.contains('is-analysis') ? '收起色相图' : '打开色相图'; updateWidthBadge(); });
-    document.getElementById('closeAnalysisBtn').addEventListener('click', () => { appRoot.classList.remove('is-analysis'); document.getElementById('toggleAnalysisBtn').textContent = '打开色相图'; });
+    document.getElementById('toggleAnalysisBtn').addEventListener('click', () => { appRoot.classList.toggle('is-analysis'); const _tb = document.getElementById('toggleAnalysisBtn'); const _on = appRoot.classList.contains('is-analysis'); _tb.classList.toggle('is-collapsed', !_on); _tb.title = _on ? '收起色相图' : '打开色相图'; _tb.setAttribute('aria-label', _tb.title); updateWidthBadge(); });
+    document.getElementById('closeAnalysisBtn').addEventListener('click', () => { appRoot.classList.remove('is-analysis'); const _tb = document.getElementById('toggleAnalysisBtn'); _tb.classList.add('is-collapsed'); _tb.title = '打开色相图'; _tb.setAttribute('aria-label', '打开色相图'); });
     ['specAMin','specAMax','specBMin','specBMax'].forEach(id => document.getElementById(id).addEventListener('input', () => renderChart(getFiltered())));
     document.getElementById('clearTargetBtn').addEventListener('click', () => { ['specAMin','specAMax','specBMin','specBMax'].forEach(id => document.getElementById(id).value = ''); renderChart(getFiltered()); });
     document.getElementById('clearSelBtn').addEventListener('click', () => { clearAllSelected(); render(); });
@@ -46275,6 +46499,8 @@ react/cjs/react-jsx-runtime.development.js:
       if (!initialized) initFTL();
       requestAnimationFrame(() => {
         if (window.FTL && window.FTL.render) window.FTL.render();
+        bindStickyObserver();
+        syncStickyOps();
       });
     } else if (window.FTL) {
       window.FTL.closeColorPop();
@@ -46282,6 +46508,25 @@ react/cjs/react-jsx-runtime.development.js:
       window.FTL.closeComparePage();
     }
   }
+  function syncStickyOps() {
+    const tw = host.querySelector(".ftl-table-wrap");
+    if (!tw) return;
+    tw.classList.toggle("is-scrollable-x", tw.scrollWidth > tw.clientWidth + 1);
+  }
+  let stickyObserverBound = false;
+  function bindStickyObserver() {
+    if (stickyObserverBound) return;
+    const tw = host.querySelector(".ftl-table-wrap");
+    const tb = tw && tw.querySelector("table");
+    if (!tw || !tb) return;
+    stickyObserverBound = true;
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(() => requestAnimationFrame(syncStickyOps));
+      ro.observe(tw);
+      ro.observe(tb);
+    }
+  }
+  window.addEventListener("resize", () => requestAnimationFrame(syncStickyOps));
   shellRoot.addEventListener("boe:page-change", (e) => {
     syncRoute(e.detail && e.detail.page && e.detail.page.id);
   });
