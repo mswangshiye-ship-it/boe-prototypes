@@ -44138,7 +44138,7 @@ react/cjs/react-jsx-runtime.development.js:
   --warn-border: var(--color-warning-border, #FFC552);
   --radius: var(--radius-card, 8px);
   --radius-sm: var(--radius-control, 4px);
-  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --mono: var(--font-family-base, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif);
 }
 .ftl-scope, .ftl-scope *, .ftl-scope *::before, .ftl-scope *::after { box-sizing: border-box; }
 .ftl-scope {
@@ -44953,6 +44953,8 @@ react/cjs/react-jsx-runtime.development.js:
   flex: 1 1 0;
   min-width: 0;
   width: 0;
+  height: 32px;
+  font-size: 14px;
 }
 .page-forward-task-list-wrap .ftl-surface {
   min-height: 0;
@@ -45023,10 +45025,10 @@ react/cjs/react-jsx-runtime.development.js:
   flex: 0 1 auto;
 }
 .page-forward-task-list-wrap .ftl-status-tabs .status-tab {
-  height: 26px;
-  padding: 0 8px;
+  height: 28px;
+  padding: 0 10px;
   border-radius: 3px;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1;
   color: var(--color-text-secondary, #606266);
   background: transparent;
@@ -45076,12 +45078,18 @@ react/cjs/react-jsx-runtime.development.js:
   max-width: 260px;
   width: auto;
   height: 32px;
+  font-size: 14px;
 }
 .page-forward-task-list-wrap .ftl-filters .ftl-filter-group {
   height: 32px;
 }
+.page-forward-task-list-wrap .ftl-filters .ftl-filter-group > span,
+.page-forward-task-list-wrap .ftl-filters .ftl-filter-group select,
 .page-forward-task-list-wrap .ftl-filters .ftl-filter-group input {
-  width: 52px;
+  font-size: 14px;
+}
+.page-forward-task-list-wrap .ftl-filters .ftl-filter-group input {
+  width: 56px;
 }
 .page-forward-task-list-wrap .ftl-filters .ftl-filter-actions {
   margin-left: auto;
@@ -45129,6 +45137,8 @@ react/cjs/react-jsx-runtime.development.js:
   padding: 0 12px;
   background: var(--component-table-header-bg, var(--color-neutral-1));
   color: var(--component-table-header-color, var(--color-text-secondary));
+  font-size: 14px;
+  line-height: 24px;
   font-weight: var(--font-weight-medium, 500);
   border-bottom: 0;
   box-shadow: inset 0 -1px 0 var(--color-border-light, #D7DAE0);
@@ -45158,6 +45168,8 @@ react/cjs/react-jsx-runtime.development.js:
   padding: 0 12px;
   background: #fcfcfc;
   color: var(--component-table-cell-color, var(--color-text-primary));
+  font-size: 14px;
+  line-height: 24px;
   border-bottom: 0;
   box-shadow: inset 0 -1px 0 var(--color-border-light, #D7DAE0);
 }
@@ -45201,10 +45213,10 @@ react/cjs/react-jsx-runtime.development.js:
   align-items: center;
   justify-content: center;
   gap: 4px;
-  height: 20px;
+  height: 24px;
   padding: 0 8px;
   border: 0;
-  border-radius: var(--radius-tag, 2px);
+  border-radius: var(--radius-control, 4px);
   font-family: var(--font-family-base, inherit);
   font-size: var(--font-size-t09, 12px);
   font-weight: var(--font-weight-regular, 400);
@@ -45218,7 +45230,49 @@ react/cjs/react-jsx-runtime.development.js:
 .page-forward-task-list-wrap .status-queued {
   background: var(--color-primary-bg, #E6F2FF);
   color: var(--color-primary-default, #0081FF);
-  box-shadow: inset 0 0 0 1px var(--color-blue-2, #B8DBFF);
+  box-shadow: none;
+}
+.page-forward-task-list-wrap .status-running-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 96px;
+}
+.page-forward-task-list-wrap .run-prog-track {
+  position: relative;
+  flex: 1 1 56px;
+  min-width: 56px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-neutral-2, #F0F2F5);
+  overflow: hidden;
+}
+.page-forward-task-list-wrap .run-prog-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-primary-default, #0081FF);
+  transition: width 350ms ease;
+  position: relative;
+}
+.page-forward-task-list-wrap .run-prog-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.45) 50%, transparent 100%);
+  animation: ftlProgFlow 1.4s ease-in-out infinite;
+}
+@keyframes ftlProgFlow {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+.page-forward-task-list-wrap .run-prog-pct {
+  font-size: 12px;
+  font-family: var(--mono);
+  font-weight: 500;
+  color: var(--color-primary-default, #0081FF);
+  min-width: 30px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 .page-forward-task-list-wrap .status-running {
   background: var(--color-primary-default, #0081FF);
@@ -45232,20 +45286,19 @@ react/cjs/react-jsx-runtime.development.js:
   background: var(--color-error-bg, #FFF1F0);
   color: var(--color-error-default, #E6412E);
 }
-.page-forward-task-list-wrap .struct-tag {
-  background: var(--color-neutral-1, #F5F7FA);
-  color: var(--color-text-secondary, #606266);
-  box-shadow: inset 0 0 0 1px var(--color-border-light, #D7DAE0);
-}
-.page-forward-task-list-wrap .struct-tag.is-known {
-  background: var(--color-primary-bg, #E6F2FF);
-  color: var(--color-primary-default, #0081FF);
-  box-shadow: none;
-}
+.page-forward-task-list-wrap .struct-tag,
+.page-forward-task-list-wrap .struct-tag.is-known,
 .page-forward-task-list-wrap .struct-tag.is-bm {
-  background: var(--color-warning-bg, #FFF7E6);
-  color: var(--color-warning-active, #D99100);
+  display: inline;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   box-shadow: none;
+  color: var(--color-neutral-8, #303133);
+  font-size: inherit;
+  font-weight: 400;
 }
 .page-forward-task-list-wrap thead .col-sticky-left,
 .page-forward-task-list-wrap thead .col-sticky-right {
@@ -45456,6 +45509,7 @@ react/cjs/react-jsx-runtime.development.js:
   border-color: var(--boe-component-button-text-border-default);
   color: var(--boe-component-button-text-text-default);
   border-radius: var(--boe-component-button-radius);
+  font-size: 14px;
 }
 .ftl-scope .btn-link:hover:not(:disabled) {
   color: var(--boe-component-button-text-text-hover);
@@ -45814,14 +45868,14 @@ react/cjs/react-jsx-runtime.development.js:
   host.id = "pageForwardTaskListHost";
   host.className = "ftl-scope page-forward-task-list-wrap";
   host.hidden = true;
-  host.innerHTML = '<div class="page-forward-task-list" id="appRoot">\n    <!-- Left main task surface (10 columns matching V2.1 M2) -->\n    <section class="ftl-surface ftl-main" id="leftPanel">\n      <header class="ftl-header">\n        <div class="ftl-title-group">\n          <h1 class="ftl-title"><svg class="panel-title-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="ftlAiGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0052FF"/><stop offset="100%" stop-color="#40A9FF"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="6" fill="url(#ftlAiGrad)"/><path d="M6.5 8h11M6.5 12h7.5M6.5 16h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="17.2" cy="15.8" r="2.2" fill="#fff" fill-opacity="0.92"/></svg><span>AI 正向预测</span><svg class="panel-title-sparkle" viewBox="0 0 16 16" fill="none" aria-hidden="true"><defs><linearGradient id="ftlSparkGrad" x1="0" y1="0" x2="16" y2="16" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#2F80FF"/><stop offset="100%" stop-color="#8B5CF6"/></linearGradient></defs><path d="M9.5 1l1.1 3.4L14 5.5l-3.4 1.1L9.5 10 8.4 6.6 5 5.5l3.4-1.1L9.5 1z" fill="url(#ftlSparkGrad)"/><path d="M3.5 9l.55 1.7L5.75 11.25l-1.7.55-.55 1.7-.55-1.7-1.7-.55 1.7-.55L3.5 9z" fill="#6BA8FF"/></svg></h1>\n          <span class="ftl-count" id="totalBadge">0 条</span>\n          <span class="ftl-subtitle">默认右栏 30%，支持拖动调整宽度，左表保底 520px 自动极简列</span>\n        </div>\n        <div class="ftl-actions">\n          <button type="button" class="btn is-collapsed" id="toggleAnalysisBtn" title="打开色相图" aria-label="打开色相图"><svg class="ri-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.1717 12.0005L9.34326 9.17203L10.7575 7.75781L15.0001 12.0005L10.7575 16.2431L9.34326 14.8289L12.1717 12.0005ZM17 5H19V19H17V5Z"/></svg></button>\n          <button class="btn btn-primary" id="newTaskBtn">＋ 新建预测</button>\n        </div>\n      </header>\n\n      <div class="ftl-toolbar-row">\n        <div class="ftl-status-tabs" id="statusTabs" role="tablist" aria-label="任务状态切换"></div>\n      </div>\n\n      <div class="ftl-filters">\n        <input class="ftl-input ftl-input--search" id="searchInput" type="search" placeholder="搜索任务名称 / 来源">\n        <div class="ftl-filter-group"><span>R%</span><select id="rOp"><option value="<=">≤</option><option value=">=">≥</option><option value="=">=</option></select><input id="rVal" type="number" step="0.01" placeholder="值"></div>\n        <div class="ftl-filter-group"><span>a*</span><select id="aOp"><option value="<=">≤</option><option value=">=">≥</option><option value="=">=</option></select><input id="aVal" type="number" step="0.01" placeholder="值"></div>\n        <div class="ftl-filter-group"><span>b*</span><select id="bOp"><option value="<=">≤</option><option value=">=">≥</option><option value="=">=</option></select><input id="bVal" type="number" step="0.01" placeholder="值"></div>\n        <div class="ftl-filter-actions"><button type="button" class="btn btn-primary" id="queryFilterBtn" onclick="window.FTL.setPage(1)">查询</button><button type="button" class="btn" id="resetFilterBtn">重置</button></div>\n      </div>\n\n      <div class="ftl-batch-bar" id="batchBar">\n        <span class="ftl-batch-info" id="batchText">已选 0 条</span>\n        <div class="ftl-batch-ops">\n          <button class="btn btn-sm" id="batchStartBtn" style="display:none">批量开始</button>\n          <button class="btn btn-sm" id="batchPauseBtn" style="display:none">批量暂停</button>\n          <button class="btn btn-sm" id="batchExportBtn" style="display:none">批量导出</button>\n          <button class="btn btn-sm btn-danger-outline" id="stopAllBtn" style="display:none">全部停止</button>\n          <button class="btn btn-sm btn-danger-outline" id="batchDeleteBtn" style="display:none">删除所选</button>\n        </div>\n      </div>\n\n      <div class="ftl-table-wrap">\n        <table>\n          <thead>\n            <tr>\n              <th class="col-sticky-left" style="width:200px"><label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="checkAll"> 任务名称</label></th>\n              <th class="col-hide-compact">结构类型</th>\n              <th>R</th>\n              <th class="col-hide-compact">a*</th>\n              <th class="col-hide-compact">b*</th>\n              <th class="col-hide-compact">状态</th>\n              <th class="col-hide-compact">创建时间</th>\n              <th class="col-hide-compact">参数</th>\n              <th class="col-sticky-right col-hide-compact">操作</th>\n            </tr>\n          </thead>\n          <tbody id="taskTbody"></tbody>\n        </table>\n      </div>\n\n      <footer class="ftl-footer">\n        <span id="footerSummary">共 0 条</span>\n        <div class="pager" id="pagerBox"></div>\n      </footer>\n    </section>\n\n    <!-- Draggable resizer -->\n    <div class="ftl-resizer" id="splitResizer" title="左右拖动调整色相图宽度，双击恢复默认">\n      <span class="ftl-resizer-tip" id="resizerTip">640px</span>\n    </div>\n\n    <!-- Right resizable analysis panel -->\n    <aside class="ftl-surface ftl-side" id="analysisPanel">\n      <div class="side-head">\n        <div class="side-title">\n          <span class="side-title-main"><svg class="panel-title-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="ftlHueGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0052FF"/><stop offset="100%" stop-color="#40B8FF"/></linearGradient></defs><circle cx="12" cy="12" r="11" fill="url(#ftlHueGrad)"/><path d="M5.5 12h13M12 5.5v13" stroke="#fff" stroke-opacity="0.72" stroke-width="1.4" stroke-linecap="round"/><circle cx="9.2" cy="14.5" r="2.1" fill="#fff"/><circle cx="15.2" cy="9.2" r="2.1" fill="#fff" fill-opacity="0.9"/><circle cx="14.6" cy="14.2" r="1.4" fill="#fff" fill-opacity="0.72"/></svg><span>a* / b* 色相图</span></span>\n          <div style="display:flex;align-items:center;gap:6px">\n            <span class="ratio-pill" id="widthBadge"></span>\n            <span class="spec-state is-on" id="targetState">已应用</span>\n            \n          </div>\n        </div>\n        <div class="spec-section-head"><span class="spec-section-label">客户规格输入</span><button class="btn btn-ghost btn-sm" id="clearTargetBtn" style="padding:0 4px">清除规格</button></div>\n        <div class="spec-rows">\n          <div class="spec-row"><span class="spec-name">a*</span><input class="ftl-input" id="specAMin" type="number" step="0.01" placeholder="最小" value="-1.2"><span class="spec-tilde">~</span><input class="ftl-input" id="specAMax" type="number" step="0.01" placeholder="最大" value="0.6"></div>\n          <div class="spec-row"><span class="spec-name">b*</span><input class="ftl-input" id="specBMin" type="number" step="0.01" placeholder="最小" value="-1.8"><span class="spec-tilde">~</span><input class="ftl-input" id="specBMax" type="number" step="0.01" placeholder="最大" value="0.4"></div>\n        </div>\n      </div>\n      <div class="side-body">\n        <div class="chart-box">\n          <div class="chart-head">\n            <strong style="font-size:12px">a* / b* 色相图</strong>\n            <div style="display:flex;align-items:center;gap:6px">\n              <span style="font-size:11px;color:var(--muted)" id="chartMeta">已选 0 条</span>\n              <button class="btn btn-ghost btn-sm" id="clearSelBtn" style="padding:0 4px;height:20px">清空选择</button>\n            </div>\n          </div>\n          <div class="brush-bar" id="brushBar">\n            <span>画笔：</span>\n            <div class="brush-dots" id="brushDots"></div>\n            <span class="brush-status" id="brushStatus">点击色点开启连续标记</span>\n            <button type="button" class="brush-exit-btn" onclick="window.FTL.setBrushColor(null)">退出</button>\n          </div>\n          <div class="chart-stage" id="chartStage">\n            <svg id="hueSvg" style="display:block;width:100%;height:auto"></svg>\n            <div class="hue-tooltip" id="hueTooltip" role="tooltip"></div>\n            <div class="chart-empty-overlay" id="chartEmptyOverlay">\n              <div class="chart-empty-pill" id="chartEmptyText"></div>\n            </div>\n          </div>\n        </div>\n        <div class="chart-warn" id="chartWarn"></div>\n        <div class="legend-tip"><span>项目标识</span><span>点击点位/标签换色 · 或启用画笔连点标记</span></div>\n        <div class="legend-list" id="legendList"></div>\n      </div>\n      <div class="side-footer">\n        <button class="btn" id="closeAnalysisBtn">收起</button>\n        <div style="display:flex;align-items:center;gap:8px">\n          <button class="btn" id="viewMarkedBtn" disabled title="请先在色相图中标记颜色（非石墨灰）" onclick="window.FTL.openComparePage(\'marked\')">查看已标记详情</button>\n          <button class="btn btn-primary" id="viewCompareBtn" onclick="window.FTL.openComparePage(\'all\')">查看对比详情</button>\n        </div>\n      </div>\n    </aside>\n  </div>\n\n  ';
+  host.innerHTML = '<div class="page-forward-task-list" id="appRoot">\n    <!-- Left main task surface (10 columns matching V2.1 M2) -->\n    <section class="ftl-surface ftl-main" id="leftPanel">\n      <header class="ftl-header">\n        <div class="ftl-title-group">\n          <h1 class="ftl-title"><svg class="panel-title-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="ftlAiGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0081FF"/><stop offset="100%" stop-color="#5CAEFF"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="6" fill="url(#ftlAiGrad)"/><path d="M6.5 8h11M6.5 12h7.5M6.5 16h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="17.2" cy="15.8" r="2.2" fill="#fff" fill-opacity="0.92"/></svg><span>AI 正向预测</span><svg class="panel-title-sparkle" viewBox="0 0 16 16" fill="none" aria-hidden="true"><defs><linearGradient id="ftlSparkGrad" x1="0" y1="0" x2="16" y2="16" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0081FF"/><stop offset="100%" stop-color="#9577cc"/></linearGradient></defs><path d="M9.5 1l1.1 3.4L14 5.5l-3.4 1.1L9.5 10 8.4 6.6 5 5.5l3.4-1.1L9.5 1z" fill="url(#ftlSparkGrad)"/><path d="M3.5 9l.55 1.7L5.75 11.25l-1.7.55-.55 1.7-.55-1.7-1.7-.55 1.7-.55L3.5 9z" fill="#5CAEFF"/></svg></h1>\n          <span class="ftl-count" id="totalBadge">0 条</span>\n          <span class="ftl-subtitle">默认右栏 30%，支持拖动调整宽度，左表保底 520px 自动极简列</span>\n        </div>\n        <div class="ftl-actions">\n          <button type="button" class="btn is-collapsed" id="toggleAnalysisBtn" title="打开色相图" aria-label="打开色相图"><svg class="ri-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.1717 12.0005L9.34326 9.17203L10.7575 7.75781L15.0001 12.0005L10.7575 16.2431L9.34326 14.8289L12.1717 12.0005ZM17 5H19V19H17V5Z"/></svg></button>\n          <button class="btn btn-primary" id="newTaskBtn">＋ 新建预测</button>\n        </div>\n      </header>\n\n      <div class="ftl-toolbar-row">\n        <div class="ftl-status-tabs" id="statusTabs" role="tablist" aria-label="任务状态切换"></div>\n      </div>\n\n      <div class="ftl-filters">\n        <input class="ftl-input ftl-input--search" id="searchInput" type="search" placeholder="搜索任务名称 / 来源">\n        <div class="ftl-filter-group"><span>R%</span><select id="rOp"><option value="<=">≤</option><option value=">=">≥</option><option value="=">=</option></select><input id="rVal" type="number" step="0.01" placeholder="值"></div>\n        <div class="ftl-filter-group"><span>a*</span><select id="aOp"><option value="<=">≤</option><option value=">=">≥</option><option value="=">=</option></select><input id="aVal" type="number" step="0.01" placeholder="值"></div>\n        <div class="ftl-filter-group"><span>b*</span><select id="bOp"><option value="<=">≤</option><option value=">=">≥</option><option value="=">=</option></select><input id="bVal" type="number" step="0.01" placeholder="值"></div>\n        <div class="ftl-filter-actions"><button type="button" class="btn btn-primary" id="queryFilterBtn" onclick="window.FTL.setPage(1)">查询</button><button type="button" class="btn" id="resetFilterBtn">重置</button></div>\n      </div>\n\n      <div class="ftl-batch-bar" id="batchBar">\n        <span class="ftl-batch-info" id="batchText">已选 0 条</span>\n        <div class="ftl-batch-ops">\n          <button class="btn btn-sm" id="batchStartBtn" style="display:none">批量开始</button>\n          <button class="btn btn-sm" id="batchPauseBtn" style="display:none">批量暂停</button>\n          <button class="btn btn-sm" id="batchExportBtn" style="display:none">批量导出</button>\n          <button class="btn btn-sm btn-danger-outline" id="stopAllBtn" style="display:none">全部停止</button>\n          <button class="btn btn-sm btn-danger-outline" id="batchDeleteBtn" style="display:none">删除所选</button>\n        </div>\n      </div>\n\n      <div class="ftl-table-wrap">\n        <table>\n          <thead>\n            <tr>\n              <th class="col-sticky-left" style="width:200px"><label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="checkAll"> 任务名称</label></th>\n              <th class="col-hide-compact">结构类型</th>\n              <th>R</th>\n              <th class="col-hide-compact">a*</th>\n              <th class="col-hide-compact">b*</th>\n              <th class="col-hide-compact">状态</th>\n              <th class="col-hide-compact">创建时间</th>\n              <th class="col-hide-compact">参数</th>\n              <th class="col-sticky-right col-hide-compact">操作</th>\n            </tr>\n          </thead>\n          <tbody id="taskTbody"></tbody>\n        </table>\n      </div>\n\n      <footer class="ftl-footer">\n        <span id="footerSummary">共 0 条</span>\n        <div class="pager" id="pagerBox"></div>\n      </footer>\n    </section>\n\n    <!-- Draggable resizer -->\n    <div class="ftl-resizer" id="splitResizer" title="左右拖动调整色相图宽度，双击恢复默认">\n      <span class="ftl-resizer-tip" id="resizerTip">640px</span>\n    </div>\n\n    <!-- Right resizable analysis panel -->\n    <aside class="ftl-surface ftl-side" id="analysisPanel">\n      <div class="side-head">\n        <div class="side-title">\n          <span class="side-title-main"><svg class="panel-title-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="ftlHueGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0081FF"/><stop offset="100%" stop-color="#5CAEFF"/></linearGradient></defs><circle cx="12" cy="12" r="11" fill="url(#ftlHueGrad)"/><path d="M5.5 12h13M12 5.5v13" stroke="#fff" stroke-opacity="0.72" stroke-width="1.4" stroke-linecap="round"/><circle cx="9.2" cy="14.5" r="2.1" fill="#fff"/><circle cx="15.2" cy="9.2" r="2.1" fill="#fff" fill-opacity="0.9"/><circle cx="14.6" cy="14.2" r="1.4" fill="#fff" fill-opacity="0.72"/></svg><span>a* / b* 色相图</span></span>\n          <div style="display:flex;align-items:center;gap:6px">\n            <span class="ratio-pill" id="widthBadge"></span>\n            <span class="spec-state is-on" id="targetState">已应用</span>\n            \n          </div>\n        </div>\n        <div class="spec-section-head"><span class="spec-section-label">客户规格输入</span><button class="btn btn-ghost btn-sm" id="clearTargetBtn" style="padding:0 4px">清除规格</button></div>\n        <div class="spec-rows">\n          <div class="spec-row"><span class="spec-name">a*</span><input class="ftl-input" id="specAMin" type="number" step="0.01" placeholder="最小" value="-1.2"><span class="spec-tilde">~</span><input class="ftl-input" id="specAMax" type="number" step="0.01" placeholder="最大" value="0.6"></div>\n          <div class="spec-row"><span class="spec-name">b*</span><input class="ftl-input" id="specBMin" type="number" step="0.01" placeholder="最小" value="-1.8"><span class="spec-tilde">~</span><input class="ftl-input" id="specBMax" type="number" step="0.01" placeholder="最大" value="0.4"></div>\n        </div>\n      </div>\n      <div class="side-body">\n        <div class="chart-box">\n          <div class="chart-head">\n            <strong style="font-size:12px">a* / b* 色相图</strong>\n            <div style="display:flex;align-items:center;gap:6px">\n              <span style="font-size:11px;color:var(--muted)" id="chartMeta">已选 0 条</span>\n              <button class="btn btn-ghost btn-sm" id="clearSelBtn" style="padding:0 4px;height:20px">清空选择</button>\n            </div>\n          </div>\n          <div class="brush-bar" id="brushBar">\n            <span>画笔：</span>\n            <div class="brush-dots" id="brushDots"></div>\n            <span class="brush-status" id="brushStatus">点击色点开启连续标记</span>\n            <button type="button" class="brush-exit-btn" onclick="window.FTL.setBrushColor(null)">退出</button>\n          </div>\n          <div class="chart-stage" id="chartStage">\n            <svg id="hueSvg" style="display:block;width:100%;height:auto"></svg>\n            <div class="hue-tooltip" id="hueTooltip" role="tooltip"></div>\n            <div class="chart-empty-overlay" id="chartEmptyOverlay">\n              <div class="chart-empty-pill" id="chartEmptyText"></div>\n            </div>\n          </div>\n        </div>\n        <div class="chart-warn" id="chartWarn"></div>\n        <div class="legend-tip"><span>项目标识</span><span>点击点位/标签换色 · 或启用画笔连点标记</span></div>\n        <div class="legend-list" id="legendList"></div>\n      </div>\n      <div class="side-footer">\n        <button class="btn" id="closeAnalysisBtn">收起</button>\n        <div style="display:flex;align-items:center;gap:8px">\n          <button class="btn" id="viewMarkedBtn" disabled title="请先在色相图中标记颜色（非石墨灰）" onclick="window.FTL.openComparePage(\'marked\')">查看已标记详情</button>\n          <button class="btn btn-primary" id="viewCompareBtn" onclick="window.FTL.openComparePage(\'all\')">查看对比详情</button>\n        </div>\n      </div>\n    </aside>\n  </div>\n\n  ';
   stack.appendChild(host);
 
   const compareHost = document.createElement("div");
   compareHost.id = "pageCompareDetailHost";
   compareHost.className = "ftl-scope page-compare-detail-wrap";
   compareHost.hidden = true;
-  compareHost.innerHTML = '<nav class="boe-breadcrumb" aria-label="面包屑导航"><span class="boe-breadcrumb-link" onclick="window.FTL.closeComparePage()">AI正向预测</span><span class="boe-breadcrumb-sep">/</span><button type="button" class="boe-breadcrumb-link" onclick="window.FTL.closeComparePage()">任务列表</button><span class="boe-breadcrumb-sep">/</span><span class="boe-breadcrumb-current" id="compareBreadcrumbCurrent">正向预测对比详情</span></nav>';
+  compareHost.innerHTML = '<nav class="boe-breadcrumb" aria-label="面包屑导航"><button type="button" class="boe-breadcrumb-link" onclick="window.FTL.closeComparePage()">任务列表</button><span class="boe-breadcrumb-sep">/</span><span class="boe-breadcrumb-current" id="compareBreadcrumbCurrent">正向预测对比详情</span></nav>';
   stack.appendChild(compareHost);
 
   const portal = document.createElement("div");
@@ -46503,7 +46557,7 @@ react/cjs/react-jsx-runtime.development.js:
           <td class="num">${t.r !== null ? t.r.toFixed(2) + '%' : '-'}</td>
           <td class="num col-hide-compact">${t.a !== null ? t.a.toFixed(2) : '-'}</td>
           <td class="num col-hide-compact">${t.b !== null ? t.b.toFixed(2) : '-'}</td>
-          <td class="col-hide-compact"><span class="status ${sc}">${t.status === 'running' ? '<span class="pulse-dot"></span>' : ''}${sl}</span></td>
+          <td class="col-hide-compact">${t.status === 'running' ? `<div class="status-running-bar" title="运行中 ${t.progress ?? 62}%"><div class="run-prog-track"><div class="run-prog-fill" style="width:${t.progress ?? 62}%"></div></div><span class="run-prog-pct">${t.progress ?? 62}%</span></div>` : `<span class="status ${sc}">${sl}</span>`}</td>
           <td class="num col-hide-compact" style="color:var(--muted)">${t.time}</td>
           <td class="col-hide-compact"><button type="button" class="btn-link" onclick="window.FTL.openTaskParams('${t.id}')">查看</button></td>
           <td class="col-sticky-right col-hide-compact"><div class="row-ops">${ops}</div></td>
@@ -46515,8 +46569,13 @@ react/cjs/react-jsx-runtime.development.js:
       updateWidthBadge();
     }
 
-    function startTask(id) { const t = tasks.find(x => x.id === id); if (t) { t.status = 'running'; showToast(`开始预测：${t.name}`); render(); } }
-    function stopTask(id) { const t = tasks.find(x => x.id === id); if (t) { t.status = 'pending'; showToast(`已取消：${t.name}`); render(); } }
+    const _execTimers = new Map();
+    function _clearTaskTimer(id) { const h = _execTimers.get(id); if (h) { clearTimeout(h); _execTimers.delete(id); } }
+    function _finishTask(id) { _clearTaskTimer(id); const t = tasks.find(x => x.id === id); if (!t || (t.status !== 'running' && t.status !== 'queued')) return; t.status = 'completed'; t.progress = 100; t.r = +(3.85 + Math.random() * 0.75).toFixed(2); t.a = +(-1.05 + Math.random() * 1.45).toFixed(2); t.b = +(-1.60 + Math.random() * 1.75).toFixed(2); showToast(`预测完成：${t.name}（R ${t.r}%）`); render(); }
+    function _runProgSteps(id) { const t0 = tasks.find(x => x.id === id); if (t0) t0.progress = 18; const _step = (pct, ms) => { const _h = setTimeout(() => { const _c = tasks.find(x => x.id === id); if (!_c || _c.status !== 'running') return; if (pct >= 100) { _finishTask(id); } else { _c.progress = pct; render(); _step(pct === 48 ? 78 : pct === 78 ? 94 : 100, 650); } }, ms); _execTimers.set(id, _h); }; _step(48, 650); }
+    function _scheduleTaskRun(id, hasOtherRunning) { _clearTaskTimer(id); const t = tasks.find(x => x.id === id); if (!t) return; if (hasOtherRunning) { t.status = 'queued'; const h1 = setTimeout(() => { const cur = tasks.find(x => x.id === id); if (!cur || cur.status !== 'queued') return; cur.status = 'running'; showToast(`开始执行：${cur.name}`); _runProgSteps(id); render(); }, 1800); _execTimers.set(id, h1); } else { t.status = 'running'; _runProgSteps(id); } }
+    function startTask(id) { const t = tasks.find(x => x.id === id); if (!t) return; const otherRun = tasks.some(x => x.id !== id && x.status === 'running'); _scheduleTaskRun(id, otherRun); showToast(otherRun ? `已加入队列：${t.name}` : `开始预测：${t.name}`); render(); }
+    function stopTask(id) { _clearTaskTimer(id); const t = tasks.find(x => x.id === id); if (t) { t.status = 'pending'; t.progress = 0; showToast(`已停止：${t.name}`); render(); } }
     function delTask(id) { tasks = tasks.filter(x => x.id !== id); selectedIds.delete(id); render(); }
     // ===== V2.1-aligned New Forward Prediction Drawer =====
     const V2_SIM_FIELDS = [
@@ -46718,18 +46777,21 @@ react/cjs/react-jsx-runtime.development.js:
       const procOn = document.getElementById('v2ProcessSwitch').checked;
       const internalText = calibOn ? internalSel.options[internalSel.selectedIndex].text.split('（')[0] : '';
       const paramSummary = calibOn ? `内反系数 · ${internalText}` : (procOn ? '未启用 · 工艺波动' : '未启用');
+      const newId = 'PRD-' + (Date.now() % 1000000);
+      const hasOtherRun = tasks.some(x => x.status === 'running');
       tasks.unshift({
-        id: 'PRD-' + (1101 + tasks.length),
+        id: newId,
         name,
         struct: drawerMode,
-        status: run ? 'running' : 'pending',
+        status: run ? (hasOtherRun ? 'queued' : 'running') : 'pending',
         r: null, a: null, b: null,
-        time: '2026-12-23 15:20',
+        time: '2026-12-24 15:10',
         param: paramSummary,
         source: calibOn ? '内反系数' : '未启用',
       });
       closeDrawer();
-      showToast(run ? `已创建并开始预测：${name}` : `已保存为待执行：${name}`);
+      if (run) _scheduleTaskRun(newId, hasOtherRun);
+      showToast(run ? (hasOtherRun ? `已创建并加入队列：${name}` : `已创建并开始预测：${name}`) : `已保存为待执行：${name}`);
       render();
     }
 
