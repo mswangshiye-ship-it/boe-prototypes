@@ -176,7 +176,7 @@
       { type: '样式修改', pain: '「项目标识」提示行上下间距过紧；色相图下方提示条冗余', rule: '优化图例提示间距并移除冗余提示条', detail: '.legend-tip 调整为 margin: 10px 0 6px; padding: 4px 0; 增加呼吸感；隐藏 #chartWarn 提示条', adv: '图例区阅读更舒适，分析面板更简洁' },
       { type: '样式修改', pain: '表格行高 42px 略紧凑，操作列左侧常驻投影，固定列拆分导致中间列漏失行高与底色；批量栏底线冗余', rule: '表格行高对齐 48px、#fcfcfc 全行统一、分割线对齐 BOE 且操作列按需吸顶', detail: '取消 .ftl-batch-bar 下方分割线；表头与全部数据列统一 height: 48px、background: #fcfcfc；底线对齐 BOE 6-15-table（#D7DAE0，末行无底线）；移除操作列左侧投影并按需 sticky', adv: '表格从左到右完全统一、视觉与 BOE 组件库 1:1 保持一致' },
       { type: '样式修改', pain: '分页仅含数字按钮且总条数靠左分离，缺少前后翻页箭头与省略号', rule: '分页完整对齐 BOE 分页组件 Token 与排版', detail: '.ftl-footer 右对齐（无顶线），「共X条」紧贴 < 按钮左侧；新增 14×14 上一页/下一页 SVG 按钮及超过 7 页省略号；页码 32×32 严格引用 BOE pagination-module Token', adv: '完全对齐 BOE pagination-module 组件规范，翻页交互完整' },
-      { type: '样式修改', pain: '新建预测任务右抽屉受壳层重置规则影响丢失 padding，且顶部标题文字冗余', rule: '恢复新建预测右抽屉 24px 内边距并精简抽屉头', detail: '高优先级恢复抽屉头部 16px 24px、主体 24px、底部 14px 24px 及表单块间距；隐藏 #newDrawerTitle（保留关闭按钮 ✕ 靠右对齐）', adv: '抽屉排版恢复宽敞整洁，表单阅读体验达标' },
+      { type: '样式修改', pain: '新建预测任务右抽屉受壳层重置规则影响丢失 padding，「保存后进入待预测状态」提示冗余，且内反系数下拉框上方间距过紧', rule: '恢复新建预测右抽屉 24px 内边距并优化表单细节', detail: '高优先级恢复抽屉头部 16px 24px、主体 24px、底部 14px 24px 及表单块间距；保留顶部标题「新建预测任务」与底部分割线，隐藏「保存后进入待预测状态」提示行（.v2-meta-line）；「内反系数」下拉框（.v2-calib-field）调整为 padding: 12px 0', adv: '抽屉排版宽敞整洁、标题语义明确、表单阅读体验达标' },
     ];
 
     function computeSpans(key, requirePrevSame = null) {
