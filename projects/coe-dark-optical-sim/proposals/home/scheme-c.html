@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>首页方案 C · 交互式步骤详览版 - COE暗态光学仿真系统</title>
+  <style>
+    :root {
+      --primary-boe: #0067cc;
+      --primary-hover: #0054a6;
+      --primary-bg: #e6f2ff;
+      --surface: #ffffff;
+      --bg: #f5f8fc;
+      --text-n8: #303133;
+      --text-n7: #606266;
+      --text-n6: #909399;
+      --border: #e5eaf2;
+      --radius-lg: 12px;
+      --radius-btn: 6px;
+      --shadow-card: 0 6px 20px rgba(22, 70, 140, 0.06);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      color: var(--text-n8);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 紧凑 Hero Banner（无按钮：仅欢迎语 + 系统介绍） */
+    .hero {
+      background: linear-gradient(108deg, #eaf2fd 0%, #f4f8ff 50%, #dcebff 100%);
+      border-bottom: 1px solid #e2eaf6;
+      padding: 28px 48px;
+    }
+    .hero-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 36px;
+    }
+    .hero-title {
+      margin: 0 0 8px;
+      font-size: 25px;
+      font-weight: 700;
+      color: #1f2937;
+    }
+    .hero-title .accent {
+      color: var(--primary-boe);
+    }
+    .hero-desc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: #4b5563;
+      max-width: 780px;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 26px 48px 52px;
+    }
+
+    /* 水平交互式 Stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .step-tab {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+    .step-tab:hover {
+      border-color: #b7d3f5;
+      background: #fafcff;
+    }
+    .step-tab.is-active {
+      border-color: var(--primary-boe);
+      background: linear-gradient(180deg, #ffffff 0%, #f3f8ff 100%);
+      box-shadow: 0 8px 20px rgba(0, 103, 204, 0.10);
+    }
+    .step-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f2f5fa;
+      color: var(--text-n6);
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+      transition: all 0.2s ease;
+    }
+    .step-tab.is-active .step-circle {
+      background: var(--primary-boe);
+      color: #fff;
+    }
+    .step-tab-text strong {
+      display: block;
+      font-size: 14.5px;
+      color: var(--text-n8);
+      margin-bottom: 2px;
+    }
+    .step-tab-text span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-n6);
+    }
+
+    /* 步骤详情联动面板 */
+    .detail-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 32px 36px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+      margin-bottom: 24px;
+      min-height: 290px;
+    }
+    .detail-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary-boe);
+      background: var(--primary-bg);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .detail-title {
+      margin: 0 0 10px;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text-n8);
+    }
+    .detail-desc {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: var(--text-n7);
+    }
+    .guide-list {
+      margin: 0 0 22px;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .guide-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--text-n8);
+      line-height: 1.55;
+    }
+    .guide-idx {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #edf5ff;
+      color: var(--primary-boe);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .detail-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      padding: 0 18px;
+      border-radius: var(--radius-btn);
+      font-size: 13.5px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+    .btn-primary { background: var(--primary-boe); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { background: #fff; color: var(--primary-boe); border-color: #b7d3f5; }
+    .btn-outline:hover { background: var(--primary-bg); border-color: var(--primary-boe); }
+
+    .detail-preview {
+      background: linear-gradient(145deg, #f5f9ff 0%, #eaf2ff 100%);
+      border: 1px solid #dbe7f8;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 226px;
+    }
+    .preview-caption {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-n6);
+    }
+
+    /* 底部快捷直达入口 */
+    .quick-head {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-n7);
+      margin: 0 0 12px;
+    }
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .quick-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .quick-card:hover {
+      border-color: #b7d3f5;
+      box-shadow: 0 6px 16px rgba(0, 103, 204, 0.08);
+    }
+    .quick-card strong { display: block; font-size: 14px; color: var(--text-n8); margin-bottom: 2px; }
+    .quick-card span { font-size: 12px; color: var(--text-n6); }
+    .quick-arrow { color: var(--primary-boe); font-size: 16px; font-weight: 600; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(14px);
+      background: rgba(31, 41, 55, 0.92);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 960px) {
+      .stepper, .detail-panel, .quick-grid { grid-template-columns: 1fr; }
+      .hero, .container { padding-left: 20px; padding-right: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1 class="hero-title">欢迎使用 <span class="accent">COE暗态光学仿真系统</span></h1>
+        <p class="hero-desc">
+          面向研发人员的 AI 暗态光学仿真工作台，通过正向预测、反向寻优与多任务色相联动对比，
+          替代传统耗时物理光学仿真，帮助团队快速收敛结构参数并缩短研发验证周期。
+        </p>
+      </div>
+      <svg viewBox="0 0 120 72" width="120" height="72" fill="none" aria-hidden="true" style="flex-shrink:0">
+        <ellipse cx="60" cy="36" rx="46" ry="18" transform="rotate(-12 60 36)" stroke="#93c5fd" stroke-width="1.5"/>
+        <circle cx="60" cy="36" r="22" fill="#dbeafe" fill-opacity="0.7" stroke="#fff" stroke-width="2"/>
+        <circle cx="60" cy="36" r="11" fill="#60a5fa" fill-opacity="0.45"/>
+      </svg>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 水平 Stepper -->
+    <nav class="stepper" aria-label="操作步骤切换">
+      <button type="button" class="step-tab is-active" data-idx="0">
+        <span class="step-circle">01</span>
+        <span class="step-tab-text">
+          <strong>准备基础资源</strong>
+          <span>彩膜 · 反射率 · 内反系数</span>
+        </span>
+      </button>
+      <button type="button" class="step-tab" data-idx="1">
+        <span class="step-circle">02</span>
+        <span class="step-tab-text">
+          <strong>创建预测任务（正向/反向）</strong>
+          <span>参数录入与 AI 推理</span>
+        </span>
+      </button>
+      <button type="button" class="step-tab" data-idx="2">
+        <span class="step-circle">03</span>
+        <span class="step-tab-text">
+          <strong>多任务结果对比详情查看</strong>
+          <span>色相图联动与差异矩阵</span>
+        </span>
+      </button>
+    </nav>
+
+    <!-- 动态详情面板 -->
+    <section class="detail-panel" id="detailPanel" aria-live="polite"></section>
+
+    <!-- 常用模块直达 -->
+    <h2 class="quick-head">常用模块直达</h2>
+    <section class="quick-grid">
+      <div class="quick-card" data-nav="资源库 → 彩膜数据库">
+        <div>
+          <strong>基础资源库</strong>
+          <span>彩膜数据库 / 反射率库 / 内反系数库</span>
+        </div>
+        <span class="quick-arrow">→</span>
+      </div>
+      <div class="quick-card" data-nav="AI正向预测 → 任务列表">
+        <div>
+          <strong>AI 正向预测</strong>
+          <span>结构参数 → 预测 R% 与 a*/b* 色相</span>
+        </div>
+        <span class="quick-arrow">→</span>
+      </div>
+      <div class="quick-card" data-nav="AI反向预测 → 任务列表">
+        <div>
+          <strong>AI 反向预测</strong>
+          <span>目标规格 → 寻优推荐最优结构</span>
+        </div>
+        <span class="quick-arrow">→</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const stepData = [
+      {
+        eyebrow: 'STEP 01 · 数据输入准备',
+        title: '准备基础光学资源',
+        desc: '在创建仿真任务前，请先确认所需的基础材料与光学参数已在资源库中准备就绪，确保任务计算口径一致、数据可复用。',
+        points: [
+          '在「彩膜数据库」确认或维护 CF 彩膜光谱与光学特性。',
+          '在「反射率库」选择或新增目标膜层及金属材料反射率数据。',
+          '在「内反系数库」校验对应工艺条件下的内反校准系数。'
+        ],
+        actions: [
+          { label: '前往彩膜数据库', cls: 'btn-primary', nav: '资源库 → 彩膜数据库' },
+          { label: '反射率库', cls: 'btn-outline', nav: '资源库 → 反射率库' },
+          { label: '内反系数库', cls: 'btn-outline', nav: '资源库 → 内反系数库' }
+        ],
+        caption: '三类基础库统一维护，供正向 / 反向任务随时引用',
+        svg: `
+          <svg viewBox="0 0 280 155" width="280" height="155" fill="none">
+            <rect x="26" y="24" width="228" height="32" rx="8" fill="#fff" stroke="#b7d3f5" stroke-width="1.3"/>
+            <rect x="38" y="34" width="12" height="12" rx="3" fill="#0067cc"/>
+            <text x="60" y="45" font-size="12.5" fill="#303133" font-family="sans-serif" font-weight="600">彩膜数据库（CF）</text>
+            <text x="200" y="45" font-size="11" fill="#0067cc" font-family="sans-serif">已就绪</text>
+            <rect x="26" y="64" width="228" height="32" rx="8" fill="#fff" stroke="#b7d3f5" stroke-width="1.3"/>
+            <rect x="38" y="74" width="12" height="12" rx="3" fill="#4096ff"/>
+            <text x="60" y="85" font-size="12.5" fill="#303133" font-family="sans-serif" font-weight="600">反射率库（R%）</text>
+            <text x="200" y="85" font-size="11" fill="#0067cc" font-family="sans-serif">已就绪</text>
+            <rect x="26" y="104" width="228" height="32" rx="8" fill="#fff" stroke="#b7d3f5" stroke-width="1.3"/>
+            <rect x="38" y="114" width="12" height="12" rx="3" fill="#69b1ff"/>
+            <text x="60" y="125" font-size="12.5" fill="#303133" font-family="sans-serif" font-weight="600">内反系数库</text>
+            <text x="200" y="125" font-size="11" fill="#0067cc" font-family="sans-serif">已就绪</text>
+          </svg>`
+      },
+      {
+        eyebrow: 'STEP 02 · 任务创建与推理',
+        title: '创建预测任务（正向 / 反向）',
+        desc: '根据当前设计阶段选择「AI正向预测」验证给定结构的光学表现，或使用「AI反向预测」从目标规格出发自动寻优结构方案。',
+        points: [
+          '正向预测：右侧宽抽屉完成结构分流、开口参数与实测校准配置。',
+          '反向预测：录入目标反射率 R% 与 a*/b* 规格区间，自动搜索推荐结构。',
+          '任务提交后支持状态实时计数筛选、批量操作与队列进度追踪。'
+        ],
+        actions: [
+          { label: '新建正向预测任务', cls: 'btn-primary', nav: 'AI正向预测 → 任务列表（新建抽屉）' },
+          { label: '前往反向预测列表', cls: 'btn-outline', nav: 'AI反向预测 → 任务列表' }
+        ],
+        caption: '双向协同：正向快速验证，反向自动寻优',
+        svg: `
+          <svg viewBox="0 0 280 155" width="280" height="155" fill="none">
+            <rect x="18" y="26" width="96" height="44" rx="8" fill="#fff" stroke="#b7d3f5" stroke-width="1.3"/>
+            <text x="66" y="45" text-anchor="middle" font-size="12" fill="#303133" font-family="sans-serif" font-weight="600">结构参数</text>
+            <text x="66" y="61" text-anchor="middle" font-size="10.5" fill="#909399" font-family="sans-serif">开口 / 膜层 / CF</text>
+            <path d="M118 48 H162" stroke="#0067cc" stroke-width="2" stroke-linecap="round"/>
+            <path d="M155 43 L162 48 L155 53" stroke="#0067cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="140" y="38" text-anchor="middle" font-size="10.5" fill="#0067cc" font-family="sans-serif" font-weight="600">AI 正向</text>
+            <rect x="166" y="26" width="96" height="44" rx="8" fill="#e6f2ff" stroke="#69b1ff" stroke-width="1.3"/>
+            <text x="214" y="45" text-anchor="middle" font-size="12" fill="#0067cc" font-family="sans-serif" font-weight="600">光学指标</text>
+            <text x="214" y="61" text-anchor="middle" font-size="10.5" fill="#606266" font-family="sans-serif">R% · a* · b*</text>
+            <rect x="18" y="92" width="96" height="44" rx="8" fill="#e6f2ff" stroke="#69b1ff" stroke-width="1.3"/>
+            <text x="66" y="111" text-anchor="middle" font-size="12" fill="#0067cc" font-family="sans-serif" font-weight="600">推荐结构</text>
+            <text x="66" y="127" text-anchor="middle" font-size="10.5" fill="#606266" font-family="sans-serif">最优参数组合</text>
+            <path d="M162 114 H118" stroke="#4096ff" stroke-width="2" stroke-linecap="round"/>
+            <path d="M125 109 L118 114 L125 119" stroke="#4096ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="140" y="104" text-anchor="middle" font-size="10.5" fill="#4096ff" font-family="sans-serif" font-weight="600">AI 反向</text>
+            <rect x="166" y="92" width="96" height="44" rx="8" fill="#fff" stroke="#b7d3f5" stroke-width="1.3"/>
+            <text x="214" y="111" text-anchor="middle" font-size="12" fill="#303133" font-family="sans-serif" font-weight="600">目标规格</text>
+            <text x="214" y="127" text-anchor="middle" font-size="10.5" fill="#909399" font-family="sans-serif">客户 R%/a*/b*</text>
+          </svg>`
+      },
+      {
+        eyebrow: 'STEP 03 · 分析与决策评审',
+        title: '多任务结果对比详情查看',
+        desc: '在任务列表右侧色相图中同步观测多个已完成任务，通过颜色标记或勾选进入全屏对比详情页，快速完成方案评审。',
+        points: [
+          '输入客户规格 a* / b* 范围，一眼区分达标与超规点位。',
+          '使用 5 色标记或连续画笔归类关注方案，支持 Hover 三向联动。',
+          '点击「查看已标记详情」进入全屏对比页，开启「仅看差异」定位关键参数。'
+        ],
+        actions: [
+          { label: '前往任务列表并对比', cls: 'btn-primary', nav: 'AI正向预测 → 任务列表（对比详情）' }
+        ],
+        caption: 'a*/b* 全彩色相图 + 参数差异矩阵同屏对比',
+        svg: `
+          <svg viewBox="0 0 280 155" width="280" height="155" fill="none">
+            <rect x="20" y="18" width="118" height="118" rx="8" fill="url(#hueBg)" stroke="#b7d3f5" stroke-width="1.3"/>
+            <defs>
+              <linearGradient id="hueBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#e0f2fe"/>
+                <stop offset="50%" stop-color="#f8fafc"/>
+                <stop offset="100%" stop-color="#fee2e2"/>
+              </linearGradient>
+            </defs>
+            <line x1="79" y1="18" x2="79" y2="136" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+            <line x1="20" y1="77" x2="138" y2="77" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+            <rect x="52" y="50" width="54" height="50" fill="none" stroke="#0067cc" stroke-width="1.4" stroke-dasharray="4 2"/>
+            <circle cx="68" cy="68" r="5" fill="#0067cc" stroke="#fff" stroke-width="1.5"/>
+            <circle cx="92" cy="84" r="5" fill="#10b981" stroke="#fff" stroke-width="1.5"/>
+            <circle cx="114" cy="48" r="5" fill="#f59e0b" stroke="#fff" stroke-width="1.5"/>
+            <rect x="150" y="18" width="110" height="118" rx="8" fill="#fff" stroke="#b7d3f5" stroke-width="1.3"/>
+            <rect x="160" y="30" width="90" height="14" rx="3" fill="#e6f2ff"/>
+            <rect x="160" y="52" width="42" height="10" rx="2" fill="#e5eaf2"/>
+            <rect x="208" y="52" width="42" height="10" rx="2" fill="#bfdbfe"/>
+            <rect x="160" y="70" width="42" height="10" rx="2" fill="#e5eaf2"/>
+            <rect x="208" y="70" width="42" height="10" rx="2" fill="#fde68a"/>
+            <rect x="160" y="88" width="42" height="10" rx="2" fill="#e5eaf2"/>
+            <rect x="208" y="88" width="42" height="10" rx="2" fill="#bbf7d0"/>
+            <text x="205" y="120" text-anchor="middle" font-size="10.5" fill="#606266" font-family="sans-serif">参数差异矩阵</text>
+          </svg>`
+      }
+    ];
+
+    const tabs = document.querySelectorAll('.step-tab');
+    const panel = document.getElementById('detailPanel');
+    const toast = document.getElementById('toast');
+    let timer = null;
+
+    function showToast(msg) {
+      toast.textContent = '演示跳转：' + msg;
+      toast.classList.add('is-show');
+      clearTimeout(timer);
+      timer = setTimeout(() => toast.classList.remove('is-show'), 2200);
+    }
+
+    function renderStep(idx) {
+      tabs.forEach((t, i) => t.classList.toggle('is-active', i === idx));
+      const d = stepData[idx];
+      panel.innerHTML = `
+        <div>
+          <span class="detail-eyebrow">${d.eyebrow}</span>
+          <h2 class="detail-title">${d.title}</h2>
+          <p class="detail-desc">${d.desc}</p>
+          <ul class="guide-list">
+            ${d.points.map((p, i) => `<li><span class="guide-idx">${i + 1}</span><span>${p}</span></li>`).join('')}
+          </ul>
+          <div class="detail-actions">
+            ${d.actions.map(a => `<button type="button" class="btn ${a.cls}" data-nav="${a.nav}">${a.label}</button>`).join('')}
+          </div>
+        </div>
+        <div class="detail-preview">
+          ${d.svg}
+          <span class="preview-caption">${d.caption}</span>
+        </div>
+      `;
+      panel.querySelectorAll('[data-nav]').forEach(el => {
+        el.addEventListener('click', () => showToast(el.dataset.nav));
+      });
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => renderStep(Number(tab.dataset.idx)));
+    });
+    document.querySelectorAll('.quick-card[data-nav]').forEach(card => {
+      card.addEventListener('click', () => showToast(card.dataset.nav));
+    });
+
+    renderStep(0);
+  </script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>方案对比 · 首页（研发视角）</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    body { display: flex; flex-direction: column; background: #f5f7fa; }
+    .topbar {
+      height: 54px;
+      padding: 0 20px;
+      background: #fff;
+      border-bottom: 1px solid #e5e6eb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+      overflow-x: auto;
+    }
+    .left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .back { font-size: 13px; color: #4e5969; text-decoration: none; white-space: nowrap; }
+    .back:hover { color: #0081ff; }
+    .divider { width: 1px; height: 16px; background: #e5e6eb; flex-shrink: 0; }
+    .page-title { font-size: 14px; font-weight: 600; color: #1d2129; white-space: nowrap; }
+    .status-badge {
+      font-size: 11px; padding: 2px 8px; border-radius: 999px;
+      background: #fff7e8; color: #d25f00; border: 1px solid #ffd591; white-space: nowrap;
+    }
+    .tabs { display: flex; align-items: center; gap: 4px; }
+    .tab-sep { width: 1px; height: 14px; background: #e5e6eb; margin: 0 4px; flex-shrink: 0; }
+    .tab-btn {
+      height: 30px; padding: 0 12px; border-radius: 6px; border: 1px solid transparent;
+      background: transparent; color: #4e5969; font-size: 12.5px; cursor: pointer; white-space: nowrap;
+    }
+    .tab-btn:hover { background: #f2f3f5; }
+    .tab-btn.is-active { background: #e6f2ff; color: #0081ff; font-weight: 600; border-color: #b8dbff; }
+    .tab-btn.is-hist { color: #909399; }
+    .open-raw { font-size: 12px; color: #0081ff; text-decoration: none; white-space: nowrap; }
+    .open-raw:hover { text-decoration: underline; }
+    .desc-bar {
+      padding: 8px 20px; background: #fcfdff; border-bottom: 1px solid #e5e6eb;
+      font-size: 12px; color: #4e5969; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-shrink: 0;
+    }
+    iframe { flex: 1; width: 100%; border: none; background: #e9eff8; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="left">
+      <a class="back" href="../../index.html">← 返回项目</a>
+      <span class="divider"></span>
+      <span class="page-title">首页 · 步骤视觉强化对比</span>
+      <span class="status-badge" style="background:#e6f2ff;color:#0081ff;border-color:#b8dbff">已采纳融合版 D → V1.1</span>
+    </div>
+    <nav class="tabs">
+      <button class="tab-btn is-active" data-key="d">融合版 D · A+C-2</button>
+      <button class="tab-btn" data-key="c2">C-2 · Chevron 箭头带</button>
+      <button class="tab-btn" data-key="a">历史 A · 参考图复刻</button>
+      <span class="tab-sep" aria-hidden="true"></span>
+      <button class="tab-btn is-hist" data-key="c1">C-1</button>
+      <button class="tab-btn is-hist" data-key="c3">C-3</button>
+      <button class="tab-btn is-hist" data-key="b">历史 B</button>
+      <button class="tab-btn is-hist" data-key="c">原 C</button>
+    </nav>
+    <a class="open-raw" id="rawLink" href="./scheme-d.html" target="_blank">单独新窗口打开 ↗</a>
+  </header>
+  <div class="desc-bar">
+    <span id="descText">融合版 D（推荐终稿）：融合方案 A 的光学玻璃 Banner 气质与 C-2 的一体式 Chevron 箭头流程带，已去掉底部「常用模块直达」保持清爽留白；全量对齐 BOE v0.5.1 Token 与 2-2-content-surface 8px 圆角底框。</span>
+    <span style="display:flex;gap:12px;align-items:center;flex-shrink:0">
+      <a href="./README.md" target="_blank" style="color:#0081ff;text-decoration:none">方案对比说明 →</a>
+    </span>
+  </div>
+  <iframe id="previewFrame" src="./scheme-d.html"></iframe>
+
+  <script>
+    const meta = {
+      d: {
+        src: './scheme-d.html',
+        desc: '融合版 D（推荐终稿）：融合方案 A 的光学玻璃 Banner 气质与 C-2 的一体式 Chevron 箭头流程带，已去掉底部「常用模块直达」保持清爽留白；全量对齐 BOE v0.5.1 Token 与 2-2-content-surface 8px 圆角底框。'
+      },
+      c1: {
+        src: './scheme-c1.html',
+        desc: '方案 C-1（推荐 · 最贴 BOE Stepper 规范）：顶部贯通连线 + 方向箭头 + 激活圆形节点与光晕，底部小三角指针直接指向详情面板；已对齐 BOE v0.5.1 Token 与 2-2-content-surface 8px 圆角底框。'
+      },
+      c2: {
+        src: './scheme-c2.html',
+        desc: '方案 C-2（方向感最强）：一体式首尾咬合 Chevron 箭头流程带，激活步使用主蓝渐变填充、未激活步浅灰底，绝不会被误读为 3 个普通入口；已对齐 BOE v0.5.1 Token。'
+      },
+      c3: {
+        src: './scheme-c3.html',
+        desc: '方案 C-3（融合参考图气质）：大号 01→02→03 水印编号 + 带箭头细连线，激活步编号高亮为主蓝并在底部铺 3px 指示线与详情面板无缝衔接；已对齐 BOE v0.5.1 Token。'
+      },
+      a: { src: './scheme-a.html', desc: '历史基线 · 方案 A：参考图高保真复刻版（大号水印 + Hover 浮起卡片）。' },
+      b: { src: './scheme-b.html', desc: '历史基线 · 方案 B：引导 + 系统介绍双层版。' },
+      c: { src: './scheme-c.html', desc: '原方案 C（已合入 V1.2 初版）：3 张独立卡片式 Stepper。' }
+    };
+    const buttons = document.querySelectorAll('.tab-btn');
+    const frame = document.getElementById('previewFrame');
+    const descText = document.getElementById('descText');
+    const rawLink = document.getElementById('rawLink');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.key;
+        buttons.forEach(b => b.classList.toggle('is-active', b === btn));
+        frame.src = meta[key].src;
+        descText.textContent = meta[key].desc;
+        rawLink.href = meta[key].src;
+      });
+    });
+  </script>
+</body>
+</html>

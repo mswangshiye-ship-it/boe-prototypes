@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>方案 C-1 · 顶部连贯步骤轴 + 指示指针 - COE暗态光学仿真系统</title>
+  <style>
+    :root {
+      --primitive-color-blue-1: #e6f2ff;
+      --primitive-color-blue-2: #b8dbff;
+      --primitive-color-blue-3: #8ac5ff;
+      --primitive-color-blue-4: #5caeff;
+      --primitive-color-blue-5: #2e98ff;
+      --primitive-color-blue-6: #0081ff;
+      --primitive-color-blue-7: #0070de;
+      --primitive-color-blue-8: #005eba;
+      --primitive-color-neutral-1: #f5f7fa;
+      --primitive-color-neutral-2: #f0f2f5;
+      --primitive-color-neutral-3: #e1e4eb;
+      --primitive-color-neutral-4: #d7dae0;
+      --primitive-color-neutral-5: #c0c4cc;
+      --primitive-color-neutral-6: #909399;
+      --primitive-color-neutral-7: #606266;
+      --primitive-color-neutral-8: #303133;
+      --primitive-color-neutral-white: #ffffff;
+      --primitive-color-green-2: #b7eb8f;
+      --primitive-color-green-6: #52c41a;
+      --primitive-color-orange-2: #ffd591;
+      --primitive-color-orange-6: #fa8c16;
+      --primitive-font-family-sans: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --boe-component-stepper-active: var(--primitive-color-blue-6);
+      --boe-component-stepper-track: var(--primitive-color-neutral-3);
+      --boe-component-stepper-surface: var(--primitive-color-neutral-1);
+      --boe-component-stepper-description: var(--primitive-color-neutral-6);
+      --boe-component-card-border-radius: 8px;
+      --boe-component-card-border: var(--primitive-color-neutral-4);
+      --boe-component-button-radius: 4px;
+      --boe-component-button-size-md-height: 32px;
+      --boe-component-button-size-md-padding-x: 16px;
+      --boe-component-button-size-md-font-size: 14px;
+      --semantic-shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.08), 0 1px 2px -1px rgba(0, 0, 0, 0.06);
+      --semantic-shadow-hover: 0 4px 10px rgba(0, 129, 255, 0.10);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      padding: 16px 24px 24px;
+      font-family: var(--primitive-font-family-sans);
+      font-size: 14px;
+      color: var(--primitive-color-neutral-8);
+      background: #e9eff8;
+    }
+    .panel {
+      max-width: 1240px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, rgba(248, 249, 255, 0.851) 0%, rgba(247, 248, 251, 1) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.851);
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.059);
+      overflow: hidden;
+    }
+    .home-hero {
+      background: linear-gradient(108deg, var(--primitive-color-blue-1) 0%, var(--primitive-color-neutral-1) 52%, color-mix(in srgb, var(--primitive-color-blue-2) 55%, var(--primitive-color-neutral-white)) 100%);
+      border-bottom: 1px solid var(--primitive-color-neutral-3);
+      padding: 28px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    .home-hero-title { margin: 0 0 8px; font-size: 24px; font-weight: 700; line-height: 1.33; }
+    .home-hero-title .accent { color: var(--primitive-color-blue-6); }
+    .home-hero-desc { margin: 0; font-size: 14px; line-height: 1.7; color: var(--primitive-color-neutral-7); max-width: 780px; }
+    .container { padding: 28px 40px 40px; }
+
+    /* C-1: 连贯步骤轴 + 下指指针 */
+    .stepper-axis {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      margin-bottom: 0;
+      padding-bottom: 16px;
+    }
+    .axis-node {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      padding: 4px 16px 12px;
+      font-family: inherit;
+    }
+    .axis-node:focus-visible { outline: none; }
+    /* 右侧连接线与箭头 */
+    .axis-node:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 22px;
+      left: calc(50% + 28px);
+      width: calc(100% - 56px);
+      height: 2px;
+      background: var(--boe-component-stepper-track);
+      transition: background-color 0.25s ease;
+      z-index: 1;
+    }
+    .axis-node:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      top: 18px;
+      right: calc(-50% + 28px);
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid var(--primitive-color-neutral-4);
+      border-right: 2px solid var(--primitive-color-neutral-4);
+      transform: rotate(45deg);
+      transition: border-color 0.25s ease;
+      z-index: 2;
+    }
+    .axis-node.is-passed:not(:last-child)::after {
+      background: var(--boe-component-stepper-active);
+    }
+    .axis-node.is-passed:not(:last-child)::before {
+      border-color: var(--boe-component-stepper-active);
+    }
+    .axis-circle {
+      position: relative;
+      z-index: 3;
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      background: var(--primitive-color-neutral-white);
+      border: 2px solid var(--primitive-color-neutral-4);
+      color: var(--primitive-color-neutral-6);
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      transition: all 0.2s ease;
+      font-variant-numeric: tabular-nums;
+    }
+    .axis-node:hover .axis-circle {
+      border-color: var(--primitive-color-blue-4);
+      color: var(--primitive-color-blue-6);
+    }
+    .axis-node.is-passed .axis-circle {
+      border-color: var(--primitive-color-blue-6);
+      background: var(--primitive-color-blue-1);
+      color: var(--primitive-color-blue-6);
+    }
+    .axis-node.is-active .axis-circle {
+      background: var(--primitive-color-blue-6);
+      border-color: var(--primitive-color-blue-6);
+      color: var(--primitive-color-neutral-white);
+      box-shadow: 0 0 0 5px var(--primitive-color-blue-1);
+    }
+    .axis-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primitive-color-neutral-7);
+      margin-bottom: 4px;
+      transition: color 0.2s ease;
+    }
+    .axis-node.is-active .axis-title { color: var(--primitive-color-blue-6); }
+    .axis-node.is-passed .axis-title { color: var(--primitive-color-neutral-8); }
+    .axis-sub { font-size: 12px; color: var(--primitive-color-neutral-6); }
+
+    /* 指示指针 */
+    .axis-pointer {
+      position: absolute;
+      bottom: -1px;
+      left: 50%;
+      width: 16px;
+      height: 16px;
+      background: var(--primitive-color-neutral-white);
+      border-top: 1px solid var(--primitive-color-blue-3);
+      border-left: 1px solid var(--primitive-color-blue-3);
+      transform: translateX(-50%) rotate(45deg);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 4;
+    }
+    .axis-node.is-active .axis-pointer { opacity: 1; }
+
+    /* 详情联动面板 */
+    .detail-panel {
+      position: relative;
+      z-index: 2;
+      background: var(--primitive-color-neutral-white);
+      border: 1px solid var(--primitive-color-blue-3);
+      border-radius: var(--boe-component-card-border-radius);
+      box-shadow: var(--semantic-shadow-hover);
+      padding: 28px 32px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 24px;
+      min-height: 272px;
+    }
+    .detail-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primitive-color-blue-6);
+      background: var(--primitive-color-blue-1);
+      padding: 4px 12px;
+      border-radius: 9999px;
+      margin-bottom: 12px;
+    }
+    .detail-title { margin: 0 0 8px; font-size: 20px; font-weight: 700; line-height: 28px; }
+    .detail-desc { margin: 0 0 16px; font-size: 14px; line-height: 1.7; color: var(--primitive-color-neutral-7); }
+    .guide-list { margin: 0 0 20px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .guide-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; line-height: 22px; }
+    .guide-idx {
+      width: 20px; height: 20px; border-radius: 9999px;
+      background: var(--primitive-color-blue-1); color: var(--primitive-color-blue-6);
+      font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .detail-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      height: var(--boe-component-button-size-md-height);
+      padding: 0 var(--boe-component-button-size-md-padding-x);
+      border-radius: var(--boe-component-button-radius);
+      font-size: var(--boe-component-button-size-md-font-size);
+      font-weight: 500; border: 1px solid transparent; cursor: pointer; font-family: inherit;
+    }
+    .btn-primary { background: var(--primitive-color-blue-6); color: #fff; }
+    .btn-primary:hover { background: var(--primitive-color-blue-5); }
+    .btn-outline { background: #fff; color: var(--primitive-color-blue-6); border-color: var(--primitive-color-blue-6); }
+    .btn-outline:hover { background: var(--primitive-color-blue-1); }
+    .detail-preview {
+      background: linear-gradient(145deg, var(--primitive-color-neutral-1) 0%, var(--primitive-color-blue-1) 100%);
+      border: 1px solid var(--primitive-color-blue-2);
+      border-radius: 8px; padding: 20px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 220px;
+    }
+    .preview-caption { margin-top: 12px; font-size: 12px; color: var(--primitive-color-neutral-6); text-align: center; }
+    .quick-head { font-size: 14px; font-weight: 600; color: var(--primitive-color-neutral-7); margin: 0 0 12px; }
+    .quick-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .quick-card {
+      background: #fff; border: 1px solid var(--boe-component-card-border); border-radius: 8px;
+      box-shadow: var(--semantic-shadow-sm); padding: 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer;
+    }
+    .quick-card:hover { border-color: var(--primitive-color-blue-2); box-shadow: var(--semantic-shadow-hover); }
+    .quick-card strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .quick-card span { font-size: 12px; color: var(--primitive-color-neutral-6); }
+    .quick-arrow { color: var(--primitive-color-blue-6); font-size: 16px; font-weight: 600; }
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(14px);
+      background: rgba(48, 49, 51, 0.92); color: #fff; padding: 8px 16px; border-radius: 6px;
+      font-size: 13px; opacity: 0; pointer-events: none; transition: all 0.2s ease;
+    }
+    .toast.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media (max-width: 900px) {
+      .detail-panel, .quick-grid { grid-template-columns: 1fr; }
+      .axis-node:not(:last-child)::after, .axis-node:not(:last-child)::before { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <header class="home-hero">
+      <div>
+        <h1 class="home-hero-title">欢迎使用 <span class="accent">COE暗态光学仿真系统</span></h1>
+        <p class="home-hero-desc">面向研发人员的 AI 暗态光学仿真工作台，通过正向预测、反向寻优与多任务色相联动对比，替代传统耗时物理光学仿真，帮助团队快速收敛结构参数并缩短研发验证周期。</p>
+      </div>
+      <svg viewBox="0 0 120 72" width="120" height="72" fill="none" aria-hidden="true" style="flex-shrink:0">
+        <ellipse cx="60" cy="36" rx="46" ry="18" transform="rotate(-12 60 36)" stroke="var(--primitive-color-blue-3)" stroke-width="1.5"/>
+        <circle cx="60" cy="36" r="22" fill="var(--primitive-color-blue-1)" fill-opacity="0.85" stroke="var(--primitive-color-neutral-white)" stroke-width="2"/>
+        <circle cx="60" cy="36" r="11" fill="var(--primitive-color-blue-5)" fill-opacity="0.45"/>
+      </svg>
+    </header>
+    <div class="container">
+      <nav class="stepper-axis" aria-label="操作步骤引导">
+        <button type="button" class="axis-node is-active" data-idx="0">
+          <span class="axis-circle">01</span>
+          <span class="axis-title">准备基础资源</span>
+          <span class="axis-sub">彩膜 · 反射率 · 内反系数</span>
+          <span class="axis-pointer" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="axis-node" data-idx="1">
+          <span class="axis-circle">02</span>
+          <span class="axis-title">创建预测任务（正向/反向）</span>
+          <span class="axis-sub">参数录入与 AI 推理</span>
+          <span class="axis-pointer" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="axis-node" data-idx="2">
+          <span class="axis-circle">03</span>
+          <span class="axis-title">多任务结果对比详情查看</span>
+          <span class="axis-sub">色相图联动与差异矩阵</span>
+          <span class="axis-pointer" aria-hidden="true"></span>
+        </button>
+      </nav>
+      <section class="detail-panel" id="detailPanel"></section>
+      <h2 class="quick-head">常用模块直达</h2>
+      <section class="quick-grid">
+        <div class="quick-card" data-nav="资源库 → 彩膜数据库"><div><strong>基础资源库</strong><span>彩膜数据库 / 反射率库 / 内反系数库</span></div><span class="quick-arrow">→</span></div>
+        <div class="quick-card" data-nav="AI正向预测 → 任务列表"><div><strong>AI 正向预测</strong><span>结构参数 → 预测 R% 与 a*/b* 色相</span></div><span class="quick-arrow">→</span></div>
+        <div class="quick-card" data-nav="AI反向预测 → 任务列表"><div><strong>AI 反向预测</strong><span>目标规格 → 寻优推荐最优结构</span></div><span class="quick-arrow">→</span></div>
+      </section>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script>
+    const stepData = [
+      {
+        eyebrow: "STEP 01 · 数据输入准备", title: "准备基础光学资源",
+        desc: "在创建仿真任务前，请先确认所需的基础材料与光学参数已在资源库中准备就绪，确保任务计算口径一致、数据可复用。",
+        points: ["在「彩膜数据库」确认或维护 CF 彩膜光谱与光学特性。","在「反射率库」选择或新增目标膜层及金属材料反射率数据。","在「内反系数库」校验对应工艺条件下的内反校准系数。"],
+        actions: [{ label: "前往彩膜数据库", cls: "btn-primary", nav: "资源库 → 彩膜数据库" },{ label: "反射率库", cls: "btn-outline", nav: "资源库 → 反射率库" },{ label: "内反系数库", cls: "btn-outline", nav: "资源库 → 内反系数库" }],
+        caption: "三类基础库统一维护，供正向 / 反向任务随时引用",
+        svg: `<svg viewBox="0 0 280 155" width="280" height="155" fill="none"><rect x="26" y="24" width="228" height="32" rx="8" fill="#fff" stroke="#b8dbff" stroke-width="1.2"/><rect x="38" y="34" width="12" height="12" rx="3" fill="#0081ff"/><text x="60" y="45" font-size="12" fill="#303133" font-family="sans-serif" font-weight="600">彩膜数据库（CF）</text><text x="202" y="45" font-size="12" fill="#0081ff" font-family="sans-serif">已就绪</text><rect x="26" y="64" width="228" height="32" rx="8" fill="#fff" stroke="#b8dbff" stroke-width="1.2"/><rect x="38" y="74" width="12" height="12" rx="3" fill="#2e98ff"/><text x="60" y="85" font-size="12" fill="#303133" font-family="sans-serif" font-weight="600">反射率库（R%）</text><text x="202" y="85" font-size="12" fill="#0081ff" font-family="sans-serif">已就绪</text><rect x="26" y="104" width="228" height="32" rx="8" fill="#fff" stroke="#b8dbff" stroke-width="1.2"/><rect x="38" y="114" width="12" height="12" rx="3" fill="#5caeff"/><text x="60" y="125" font-size="12" fill="#303133" font-family="sans-serif" font-weight="600">内反系数库</text><text x="202" y="125" font-size="12" fill="#0081ff" font-family="sans-serif">已就绪</text></svg>`
+      },
+      {
+        eyebrow: "STEP 02 · 任务创建与推理", title: "创建预测任务（正向 / 反向）",
+        desc: "根据当前设计阶段选择「AI正向预测」验证给定结构的光学表现，或使用「AI反向预测」从目标规格出发自动寻优结构方案。",
+        points: ["正向预测：右侧宽抽屉完成结构分流、开口参数与实测校准配置。","反向预测：录入目标反射率 R% 与 a*/b* 规格区间，自动搜索推荐结构。","任务提交后支持状态实时计数筛选、批量操作与队列进度追踪。"],
+        actions: [{ label: "新建正向预测任务", cls: "btn-primary", nav: "AI正向预测 → 任务列表（新建抽屉）" },{ label: "前往反向预测列表", cls: "btn-outline", nav: "AI反向预测 → 任务列表" }],
+        caption: "双向协同：正向快速验证，反向自动寻优",
+        svg: `<svg viewBox="0 0 280 155" width="280" height="155" fill="none"><rect x="18" y="26" width="96" height="44" rx="8" fill="#fff" stroke="#b8dbff" stroke-width="1.2"/><text x="66" y="45" text-anchor="middle" font-size="12" fill="#303133" font-family="sans-serif" font-weight="600">结构参数</text><text x="66" y="61" text-anchor="middle" font-size="10" fill="#909399" font-family="sans-serif">开口 / 膜层 / CF</text><path d="M118 48 H162" stroke="#0081ff" stroke-width="2" stroke-linecap="round"/><path d="M155 43 L162 48 L155 53" stroke="#0081ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="140" y="38" text-anchor="middle" font-size="10" fill="#0081ff" font-family="sans-serif" font-weight="600">AI 正向</text><rect x="166" y="26" width="96" height="44" rx="8" fill="#e6f2ff" stroke="#8ac5ff" stroke-width="1.2"/><text x="214" y="45" text-anchor="middle" font-size="12" fill="#0070de" font-family="sans-serif" font-weight="600">光学指标</text><text x="214" y="61" text-anchor="middle" font-size="10" fill="#606266" font-family="sans-serif">R% · a* · b*</text><rect x="18" y="92" width="96" height="44" rx="8" fill="#e6f2ff" stroke="#8ac5ff" stroke-width="1.2"/><text x="66" y="111" text-anchor="middle" font-size="12" fill="#0070de" font-family="sans-serif" font-weight="600">推荐结构</text><text x="66" y="127" text-anchor="middle" font-size="10" fill="#606266" font-family="sans-serif">最优参数组合</text><path d="M162 114 H118" stroke="#2e98ff" stroke-width="2" stroke-linecap="round"/><path d="M125 109 L118 114 L125 119" stroke="#2e98ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="140" y="104" text-anchor="middle" font-size="10" fill="#2e98ff" font-family="sans-serif" font-weight="600">AI 反向</text><rect x="166" y="92" width="96" height="44" rx="8" fill="#fff" stroke="#b8dbff" stroke-width="1.2"/><text x="214" y="111" text-anchor="middle" font-size="12" fill="#303133" font-family="sans-serif" font-weight="600">目标规格</text><text x="214" y="127" text-anchor="middle" font-size="10" fill="#909399" font-family="sans-serif">客户 R%/a*/b*</text></svg>`
+      },
+      {
+        eyebrow: "STEP 03 · 分析与决策评审", title: "多任务结果对比详情查看",
+        desc: "在任务列表右侧色相图中同步观测多个已完成任务，通过颜色标记或勾选进入全屏对比详情页，快速完成方案评审。",
+        points: ["输入客户规格 a* / b* 范围，一眼区分达标与超规点位。","使用 5 色标记或连续画笔归类关注方案，支持 Hover 三向联动。","点击「查看已标记详情」进入全屏对比页，开启「仅看差异」定位关键参数。"],
+        actions: [{ label: "前往任务列表并对比", cls: "btn-primary", nav: "AI正向预测 → 任务列表（对比详情）" }],
+        caption: "a*/b* 全彩色相图 + 参数差异矩阵同屏对比",
+        svg: `<svg viewBox="0 0 280 155" width="280" height="155" fill="none"><defs><linearGradient id="c1hue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e6f2ff"/><stop offset="50%" stop-color="#f5f7fa"/><stop offset="100%" stop-color="#ffe4e6"/></linearGradient></defs><rect x="20" y="18" width="118" height="118" rx="8" fill="url(#c1hue)" stroke="#b8dbff" stroke-width="1.2"/><line x1="79" y1="18" x2="79" y2="136" stroke="#d7dae0" stroke-dasharray="3 3"/><line x1="20" y1="77" x2="138" y2="77" stroke="#d7dae0" stroke-dasharray="3 3"/><rect x="52" y="50" width="54" height="50" fill="none" stroke="#0081ff" stroke-width="1.4" stroke-dasharray="4 2"/><circle cx="68" cy="68" r="5" fill="#0081ff" stroke="#fff" stroke-width="1.5"/><circle cx="92" cy="84" r="5" fill="#52c41a" stroke="#fff" stroke-width="1.5"/><circle cx="114" cy="48" r="5" fill="#fa8c16" stroke="#fff" stroke-width="1.5"/><rect x="150" y="18" width="110" height="118" rx="8" fill="#fff" stroke="#b8dbff" stroke-width="1.2"/><rect x="160" y="30" width="90" height="14" rx="4" fill="#e6f2ff"/><rect x="160" y="52" width="42" height="10" rx="2" fill="#e1e4eb"/><rect x="208" y="52" width="42" height="10" rx="2" fill="#b8dbff"/><rect x="160" y="70" width="42" height="10" rx="2" fill="#e1e4eb"/><rect x="208" y="70" width="42" height="10" rx="2" fill="#ffd591"/><rect x="160" y="88" width="42" height="10" rx="2" fill="#e1e4eb"/><rect x="208" y="88" width="42" height="10" rx="2" fill="#b7eb8f"/><text x="205" y="120" text-anchor="middle" font-size="12" fill="#606266" font-family="sans-serif">参数差异矩阵</text></svg>`
+      }
+    ];
+    const nodes = document.querySelectorAll('.axis-node');
+    const panel = document.getElementById('detailPanel');
+    const toast = document.getElementById('toast');
+    let timer = null;
+    function showToast(msg) {
+      toast.textContent = '演示跳转：' + msg;
+      toast.classList.add('is-show');
+      clearTimeout(timer);
+      timer = setTimeout(() => toast.classList.remove('is-show'), 2200);
+    }
+    function render(idx) {
+      nodes.forEach((n, i) => {
+        n.classList.toggle('is-active', i === idx);
+        n.classList.toggle('is-passed', i < idx);
+      });
+      const d = stepData[idx];
+      panel.innerHTML = `<div><span class="detail-eyebrow">${d.eyebrow}</span><h2 class="detail-title">${d.title}</h2><p class="detail-desc">${d.desc}</p><ul class="guide-list">${d.points.map((p, i) => `<li><span class="guide-idx">${i + 1}</span><span>${p}</span></li>`).join('')}</ul><div class="detail-actions">${d.actions.map(a => `<button type="button" class="btn ${a.cls}" data-nav="${a.nav}">${a.label}</button>`).join('')}</div></div><div class="detail-preview">${d.svg}<span class="preview-caption">${d.caption}</span></div>`;
+      panel.querySelectorAll('[data-nav]').forEach(el => el.addEventListener('click', () => showToast(el.dataset.nav)));
+    }
+    nodes.forEach(n => n.addEventListener('click', () => render(Number(n.dataset.idx))));
+    document.querySelectorAll('.quick-card[data-nav]').forEach(c => c.addEventListener('click', () => showToast(c.dataset.nav)));
+    render(0);
+  </script>
+</body>
+</html>

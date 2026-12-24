@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>首页方案 A · 参考图高保真复刻版（BOE Token 对齐） - COE暗态光学仿真系统</title>
+  <style>
+    :root {
+      /* BOE AI Native 组件库 v0.5.1 官方色阶与基础 Token */
+      --primitive-color-blue-1: #e6f2ff;
+      --primitive-color-blue-2: #b8dbff;
+      --primitive-color-blue-3: #8ac5ff;
+      --primitive-color-blue-4: #5caeff;
+      --primitive-color-blue-5: #2e98ff;
+      --primitive-color-blue-6: #0081ff;
+      --primitive-color-blue-7: #0070de;
+      --primitive-color-blue-8: #005eba;
+      --primitive-color-neutral-1: #f5f7fa;
+      --primitive-color-neutral-2: #f0f2f5;
+      --primitive-color-neutral-3: #e1e4eb;
+      --primitive-color-neutral-4: #d7dae0;
+      --primitive-color-neutral-5: #c0c4cc;
+      --primitive-color-neutral-6: #909399;
+      --primitive-color-neutral-7: #606266;
+      --primitive-color-neutral-8: #303133;
+      --primitive-color-neutral-white: #ffffff;
+      --primitive-font-family-sans: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --primitive-font-size-xs: 12px;
+      --primitive-font-size-sm: 14px;
+      --primitive-font-size-base: 16px;
+      --primitive-font-size-lg: 18px;
+      --primitive-font-size-3xl: 30px;
+      --primitive-spacing-2: 8px;
+      --primitive-spacing-3: 12px;
+      --primitive-spacing-4: 16px;
+      --primitive-spacing-6: 24px;
+      --primitive-spacing-8: 32px;
+      --primitive-spacing-10: 40px;
+      --primitive-spacing-12: 48px;
+      --primitive-spacing-16: 64px;
+
+      /* BOE 组件 Token */
+      --boe-component-card-border-radius: 8px;
+      --boe-component-button-radius: 4px;
+      --boe-component-button-size-md-height: 32px;
+      --boe-component-button-size-md-padding-x: 16px;
+      --boe-component-button-size-md-font-size: 14px;
+      --boe-semantic-color-primary-default: var(--primitive-color-blue-6);
+      --boe-semantic-color-primary-hover: var(--primitive-color-blue-5);
+      --boe-semantic-color-primary-active: var(--primitive-color-blue-7);
+      --semantic-shadow-active: 0 12px 32px color-mix(in srgb, var(--primitive-color-blue-6) 10%, transparent), 0 4px 12px rgba(0, 0, 0, 0.04);
+      --semantic-shadow-ring: 0 0 0 3px color-mix(in srgb, var(--primitive-color-blue-6) 15%, transparent);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      padding: var(--primitive-spacing-4) var(--primitive-spacing-6) var(--primitive-spacing-6);
+      font-family: var(--primitive-font-family-sans);
+      font-size: var(--primitive-font-size-sm);
+      color: var(--primitive-color-neutral-8);
+      background: var(--primitive-color-neutral-2);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 对齐 BOE 2-2-content-surface 内容区面板（8px 圆角 + 渐变底 + 白色高光边框 + 投影） */
+    .home-page {
+      max-width: 1240px;
+      margin: 0 auto;
+      min-height: calc(100vh - 40px);
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, rgba(248, 249, 255, 0.851) 0%, rgba(247, 248, 251, 1) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.851);
+      border-radius: var(--boe-component-card-border-radius);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.059);
+      overflow: hidden;
+    }
+
+    /* 顶部 Hero Banner（无按钮：仅欢迎语 + 系统介绍） */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(
+        108deg,
+        var(--primitive-color-blue-1) 0%,
+        var(--primitive-color-neutral-1) 46%,
+        color-mix(in srgb, var(--primitive-color-blue-2) 60%, var(--primitive-color-neutral-white)) 100%
+      );
+      border-bottom: 1px solid var(--primitive-color-neutral-3);
+      padding: var(--primitive-spacing-10) var(--primitive-spacing-16);
+      min-height: 204px;
+      display: flex;
+      align-items: center;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(640px 260px at 84% 50%, rgba(255, 255, 255, 0.72), transparent 68%),
+        radial-gradient(520px 220px at 14% 20%, rgba(255, 255, 255, 0.55), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--primitive-spacing-12);
+    }
+    .hero-copy { max-width: 720px; }
+    .hero-title {
+      margin: 0 0 var(--primitive-spacing-4);
+      font-size: var(--primitive-font-size-3xl);
+      font-weight: 700;
+      line-height: 1.28;
+      color: var(--primitive-color-neutral-8);
+    }
+    .hero-title .accent {
+      background: linear-gradient(90deg, var(--primitive-color-blue-8) 0%, var(--primitive-color-blue-6) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-desc {
+      margin: 0;
+      font-size: var(--primitive-font-size-sm);
+      line-height: 1.8;
+      color: var(--primitive-color-neutral-7);
+      max-width: 660px;
+    }
+    .hero-visual {
+      flex: 0 0 320px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      pointer-events: none;
+    }
+    .hero-visual svg {
+      width: 300px;
+      height: 180px;
+      overflow: visible;
+    }
+
+    /* 下方 01 -> 02 -> 03 引导区 */
+    .workflow-wrap {
+      flex: 1;
+      width: 100%;
+      padding: var(--primitive-spacing-10) var(--primitive-spacing-12) var(--primitive-spacing-16);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    /* 顶部超大序号 + 箭头行 */
+    .step-track {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      position: relative;
+      margin-bottom: -16px;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .step-num-cell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 52px;
+    }
+    .step-num {
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -1px;
+      color: var(--primitive-color-neutral-4);
+      transition: color 0.25s ease;
+      font-variant-numeric: tabular-nums;
+      user-select: none;
+    }
+    .step-num-cell.is-active .step-num {
+      color: var(--primitive-color-blue-2);
+    }
+    .step-arrow {
+      position: absolute;
+      right: -18%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36%;
+      display: flex;
+      align-items: center;
+    }
+    .step-arrow::before {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--primitive-color-neutral-3) 0%, var(--primitive-color-neutral-4) 100%);
+    }
+    .step-arrow::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-top: 1.5px solid var(--primitive-color-neutral-4);
+      border-right: 1.5px solid var(--primitive-color-neutral-4);
+      transform: rotate(45deg);
+      margin-left: -4px;
+    }
+
+    /* 3 张引导卡（默认激活 01 白色浮起，支持 Hover / 点击切换） */
+    .steps-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--primitive-spacing-6);
+      align-items: stretch;
+    }
+    .step-card {
+      position: relative;
+      border-radius: var(--boe-component-card-border-radius);
+      padding: var(--primitive-spacing-10) var(--primitive-spacing-8) var(--primitive-spacing-8);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 360px;
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition:
+        background-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease,
+        border-color 0.25s ease;
+    }
+    .step-card:focus-visible {
+      outline: none;
+      box-shadow: var(--semantic-shadow-ring);
+    }
+    .step-card:hover,
+    .step-card.is-active {
+      background: var(--primitive-color-neutral-white);
+      border-color: var(--primitive-color-neutral-3);
+      box-shadow: var(--semantic-shadow-active);
+      transform: translateY(-4px);
+    }
+
+    .step-icon {
+      width: 112px;
+      height: 112px;
+      margin-bottom: var(--primitive-spacing-6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.28s ease;
+    }
+    .step-card.is-active .step-icon,
+    .step-card:hover .step-icon {
+      transform: translateY(-3px) scale(1.03);
+    }
+
+    .step-title {
+      margin: 0 0 var(--primitive-spacing-3);
+      font-size: var(--primitive-font-size-lg);
+      font-weight: 700;
+      color: var(--primitive-color-neutral-8);
+      line-height: 1.4;
+    }
+    .step-desc {
+      margin: 0;
+      font-size: var(--primitive-font-size-sm);
+      line-height: 1.7;
+      color: var(--primitive-color-neutral-7);
+      max-width: 264px;
+    }
+
+    /* 仅在激活 / Hover 时浮现操作区（按钮严格对齐 BOE md: 32px / 4px / 14px） */
+    .step-actions {
+      margin-top: auto;
+      padding-top: var(--primitive-spacing-6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--primitive-spacing-3);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      width: 100%;
+    }
+    .step-card.is-active .step-actions,
+    .step-card:hover .step-actions {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--primitive-spacing-2);
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: var(--boe-component-button-size-md-height);
+      padding: 0 var(--boe-component-button-size-md-padding-x);
+      border-radius: var(--boe-component-button-radius);
+      font-size: var(--boe-component-button-size-md-font-size);
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .btn:focus-visible { outline: none; box-shadow: var(--semantic-shadow-ring); }
+    .btn-primary {
+      background: var(--boe-semantic-color-primary-default);
+      color: var(--primitive-color-neutral-white);
+    }
+    .btn-primary:hover { background: var(--boe-semantic-color-primary-hover); }
+    .btn-primary:active { background: var(--boe-semantic-color-primary-active); }
+    .btn-outline {
+      background: var(--primitive-color-neutral-white);
+      color: var(--boe-semantic-color-primary-default);
+      border-color: var(--boe-semantic-color-primary-default);
+    }
+    .btn-outline:hover {
+      background: var(--primitive-color-blue-1);
+      border-color: var(--boe-semantic-color-primary-hover);
+      color: var(--boe-semantic-color-primary-hover);
+    }
+    .sub-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--primitive-spacing-2);
+      flex-wrap: wrap;
+      font-size: var(--primitive-font-size-xs);
+      color: var(--primitive-color-neutral-6);
+    }
+    .sub-link {
+      color: var(--boe-semantic-color-primary-default);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .sub-link:hover { text-decoration: underline; }
+    .sub-sep { color: var(--primitive-color-neutral-4); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: var(--primitive-spacing-6);
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(48, 49, 51, 0.92);
+      color: var(--primitive-color-neutral-white);
+      padding: var(--primitive-spacing-2) var(--primitive-spacing-4);
+      border-radius: 6px;
+      font-size: var(--primitive-font-size-xs);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 99;
+    }
+    .toast.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 980px) {
+      .hero { padding: var(--primitive-spacing-8) var(--primitive-spacing-6); }
+      .hero-visual { display: none; }
+      .workflow-wrap { padding: var(--primitive-spacing-8) var(--primitive-spacing-6) var(--primitive-spacing-12); }
+      .step-track { display: none; }
+      .steps-grid { grid-template-columns: 1fr; gap: var(--primitive-spacing-4); }
+      .step-card { min-height: auto; background: var(--primitive-color-neutral-white); border-color: var(--primitive-color-neutral-3); }
+      .step-actions { opacity: 1; transform: none; pointer-events: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="home-page">
+    <!-- 顶部 Banner：无按钮，仅欢迎语 + 系统介绍文案 -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <h1 class="hero-title">欢迎使用 <span class="accent">COE暗态光学仿真系统</span></h1>
+          <p class="hero-desc">
+            为加速 OLED 屏幕暗态光学效果的仿真与设计，通过 AI 算法替代传统耗时物理光学仿真，
+            解决暗态反射率与色相验证慢、结构参数调优成本高、多方案迭代难等痛点，
+            支持正向预测、反向寻优与多任务对比协同，全面缩短研发设计周期。
+          </p>
+        </div>
+
+        <!-- 光学玻璃拟态装饰插画（对齐 BOE Blue Token） -->
+        <div class="hero-visual" aria-hidden="true">
+          <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="glassBase" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+                <stop offset="100%" stop-color="#b8dbff" stop-opacity="0.45"/>
+              </linearGradient>
+              <linearGradient id="glassLens" x1="0.1" y1="0" x2="0.9" y2="1">
+                <stop offset="0%" stop-color="#e6f2ff" stop-opacity="0.95"/>
+                <stop offset="55%" stop-color="#8ac5ff" stop-opacity="0.55"/>
+                <stop offset="100%" stop-color="#0081ff" stop-opacity="0.45"/>
+              </linearGradient>
+              <linearGradient id="beam" x1="0" y1="0.5" x2="1" y2="0.5">
+                <stop offset="0%" stop-color="#5caeff" stop-opacity="0"/>
+                <stop offset="60%" stop-color="#5caeff" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#0081ff" stop-opacity="0.42"/>
+              </linearGradient>
+              <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="8" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <path d="M10 92 L175 74 L175 112 L10 100 Z" fill="url(#beam)"/>
+            <path d="M40 72 L175 84" stroke="#8ac5ff" stroke-width="1.2" stroke-opacity="0.65"/>
+            <path d="M35 118 L175 100" stroke="#8ac5ff" stroke-width="1.2" stroke-opacity="0.65"/>
+            <ellipse cx="212" cy="166" rx="74" ry="14" fill="#b8dbff" fill-opacity="0.45"/>
+            <rect x="166" y="148" width="92" height="16" rx="8" fill="url(#glassBase)" stroke="#ffffff" stroke-width="1.2"/>
+            <rect x="150" y="24" width="124" height="114" rx="22" fill="url(#glassBase)" stroke="#ffffff" stroke-width="2" filter="url(#softGlow)"/>
+            <rect x="162" y="36" width="100" height="90" rx="16" fill="#e6f2ff" fill-opacity="0.55" stroke="#b8dbff" stroke-width="1"/>
+            <ellipse cx="212" cy="84" rx="84" ry="26" transform="rotate(-14 212 84)" stroke="#8ac5ff" stroke-width="1.6" stroke-opacity="0.7" fill="none"/>
+            <ellipse cx="212" cy="84" rx="68" ry="20" transform="rotate(-14 212 84)" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.85" fill="none"/>
+            <circle cx="212" cy="82" r="34" fill="url(#glassLens)" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="212" cy="82" r="22" fill="#ffffff" fill-opacity="0.38" stroke="#8ac5ff" stroke-width="1.2"/>
+            <circle cx="202" cy="72" r="7" fill="#ffffff" fill-opacity="0.82"/>
+            <circle cx="132" cy="78" r="3" fill="#0081ff" fill-opacity="0.55"/>
+            <circle cx="286" cy="60" r="4" fill="#5caeff" fill-opacity="0.5"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 下方三步引导区 -->
+    <section class="workflow-wrap" aria-label="操作引导步骤">
+      <div class="step-track" aria-hidden="true">
+        <div class="step-num-cell is-active" data-track="0">
+          <span class="step-num">01</span>
+          <span class="step-arrow"></span>
+        </div>
+        <div class="step-num-cell" data-track="1">
+          <span class="step-num">02</span>
+          <span class="step-arrow"></span>
+        </div>
+        <div class="step-num-cell" data-track="2">
+          <span class="step-num">03</span>
+        </div>
+      </div>
+
+      <div class="steps-grid">
+        <!-- Step 01 -->
+        <article class="step-card is-active" data-step="0" tabindex="0">
+          <div class="step-icon" aria-hidden="true">
+            <svg viewBox="0 0 112 112" width="112" height="112" fill="none">
+              <defs>
+                <linearGradient id="ic1a" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#5caeff"/>
+                  <stop offset="100%" stop-color="#0081ff"/>
+                </linearGradient>
+                <linearGradient id="ic1b" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+                  <stop offset="100%" stop-color="#e6f2ff" stop-opacity="0.82"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="56" cy="94" rx="34" ry="8" fill="#b8dbff" fill-opacity="0.45"/>
+              <rect x="24" y="20" width="64" height="68" rx="12" fill="url(#ic1b)" stroke="#8ac5ff" stroke-width="1.5"/>
+              <rect x="42" y="13" width="28" height="14" rx="6" fill="url(#ic1a)"/>
+              <g transform="translate(56 56)">
+                <polygon points="0,-18 18,-8 18,12 0,22 -18,12 -18,-8" fill="#b8dbff" fill-opacity="0.55" stroke="#0070de" stroke-width="1.4" stroke-linejoin="round"/>
+                <polyline points="-18,-8 0,2 18,-8" stroke="#0070de" stroke-width="1.4" fill="none"/>
+                <line x1="0" y1="2" x2="0" y2="22" stroke="#0070de" stroke-width="1.4"/>
+              </g>
+              <circle cx="78" cy="78" r="12" fill="url(#ic1a)" stroke="#ffffff" stroke-width="2"/>
+              <path d="M73 78h10M78 73v10" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h2 class="step-title">准备基础资源</h2>
+          <p class="step-desc">维护并选用彩膜数据库、反射率库与内反系数库，为仿真建模提供准确的光学基础输入。</p>
+          <div class="step-actions">
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" data-nav="资源库 → 彩膜数据库">前往资源库</button>
+            </div>
+            <div class="sub-links">
+              <a class="sub-link" data-nav="资源库 → 彩膜数据库">彩膜数据库</a>
+              <span class="sub-sep">|</span>
+              <a class="sub-link" data-nav="资源库 → 反射率库">反射率库</a>
+              <span class="sub-sep">|</span>
+              <a class="sub-link" data-nav="资源库 → 内反系数库">内反系数库</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Step 02 -->
+        <article class="step-card" data-step="1" tabindex="0">
+          <div class="step-icon" aria-hidden="true">
+            <svg viewBox="0 0 112 112" width="112" height="112" fill="none">
+              <defs>
+                <linearGradient id="ic2a" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#2e98ff"/>
+                  <stop offset="100%" stop-color="#0070de"/>
+                </linearGradient>
+                <linearGradient id="ic2b" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+                  <stop offset="100%" stop-color="#e6f2ff" stop-opacity="0.82"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="56" cy="94" rx="34" ry="8" fill="#b8dbff" fill-opacity="0.45"/>
+              <rect x="22" y="20" width="66" height="66" rx="12" fill="url(#ic2b)" stroke="#8ac5ff" stroke-width="1.5"/>
+              <path d="M34 68 L48 52 L59 58 L75 38" stroke="url(#ic2a)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M66 38 H75 V47" stroke="url(#ic2a)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="48" cy="52" r="3.5" fill="#ffffff" stroke="#0070de" stroke-width="2"/>
+              <circle cx="59" cy="58" r="3.5" fill="#ffffff" stroke="#0070de" stroke-width="2"/>
+              <circle cx="78" cy="76" r="13" fill="url(#ic2a)" stroke="#ffffff" stroke-width="2"/>
+              <path d="M72 76l4 4 7-8" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h2 class="step-title">创建预测任务（正向/反向）</h2>
+          <p class="step-desc">输入结构参数快速正向预测反射率与色相，或输入目标光学规格反向寻优最优结构。</p>
+          <div class="step-actions">
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" data-nav="AI正向预测 → 任务列表（新建正向）">正向预测</button>
+              <button type="button" class="btn btn-outline" data-nav="AI反向预测 → 任务列表（新建反向）">反向预测</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Step 03 -->
+        <article class="step-card" data-step="2" tabindex="0">
+          <div class="step-icon" aria-hidden="true">
+            <svg viewBox="0 0 112 112" width="112" height="112" fill="none">
+              <defs>
+                <linearGradient id="ic3a" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#2e98ff"/>
+                  <stop offset="100%" stop-color="#0070de"/>
+                </linearGradient>
+                <linearGradient id="ic3b" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#e6f2ff" stop-opacity="0.96"/>
+                  <stop offset="100%" stop-color="#b8dbff" stop-opacity="0.72"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="56" cy="94" rx="34" ry="8" fill="#b8dbff" fill-opacity="0.45"/>
+              <ellipse cx="60" cy="30" rx="28" ry="11" fill="#e6f2ff" stroke="#5caeff" stroke-width="1.5"/>
+              <path d="M32 30v18c0 6 12.5 11 28 11s28-5 28-11V30" fill="url(#ic3b)" stroke="#5caeff" stroke-width="1.5"/>
+              <path d="M32 48v18c0 6 12.5 11 28 11s28-5 28-11V48" fill="url(#ic3b)" stroke="#5caeff" stroke-width="1.5"/>
+              <path d="M32 66v16c0 6 12.5 11 28 11s28-5 28-11V66" fill="url(#ic3b)" stroke="#5caeff" stroke-width="1.5"/>
+              <circle cx="33" cy="63" r="18" fill="rgba(255,255,255,0.9)" stroke="url(#ic3a)" stroke-width="2.2"/>
+              <path d="M27 63h12M32 57l-6 6 6 6" stroke="#0070de" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h2 class="step-title">多任务结果对比详情查看</h2>
+          <p class="step-desc">联动色相图筛选已完成任务，进入对比详情页查看客户规格判定与参数差异矩阵。</p>
+          <div class="step-actions">
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" data-nav="AI正向预测 → 任务列表（标记并对比）">进入任务对比</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const cards = document.querySelectorAll('.step-card');
+    const tracks = document.querySelectorAll('.step-num-cell');
+    const toast = document.getElementById('toast');
+    let toastTimer = null;
+
+    function setActiveStep(idx) {
+      cards.forEach((c, i) => c.classList.toggle('is-active', i === idx));
+      tracks.forEach((t, i) => t.classList.toggle('is-active', i === idx));
+    }
+
+    cards.forEach((card, idx) => {
+      card.addEventListener('mouseenter', () => setActiveStep(idx));
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('[data-nav]')) return;
+        setActiveStep(idx);
+      });
+      card.addEventListener('focus', () => setActiveStep(idx));
+    });
+
+    document.querySelectorAll('[data-nav]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const target = el.getAttribute('data-nav');
+        toast.textContent = '演示跳转：' + target;
+        toast.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('is-show'), 2200);
+      });
+    });
+  </script>
+</body>
+</html>
