@@ -53,30 +53,43 @@
       <a class="back" href="../../index.html">← 返回项目</a>
       <span class="divider"></span>
       <span class="page-title">首页 · 步骤视觉强化对比</span>
-      <span class="status-badge" style="background:#e6f2ff;color:#0081ff;border-color:#b8dbff">已采纳融合版 D → V1.1</span>
+      <span class="status-badge" style="background:#e6f2ff;color:#0081ff;border-color:#b8dbff">已采纳方案 A → V1.1</span>
     </div>
     <nav class="tabs">
-      <button class="tab-btn is-active" data-key="d">融合版 D · A+C-2</button>
-      <button class="tab-btn" data-key="c2">C-2 · Chevron 箭头带</button>
-      <button class="tab-btn" data-key="a">历史 A · 参考图复刻</button>
+      <button class="tab-btn is-active" data-key="a">方案 A（已定稿）</button>
+      <button class="tab-btn" data-key="e">方案 E</button>
+      <button class="tab-btn" data-key="a1">A-1</button>
+      <button class="tab-btn" data-key="a2">A-2</button>
       <span class="tab-sep" aria-hidden="true"></span>
+      <button class="tab-btn is-hist" data-key="d">D</button>
       <button class="tab-btn is-hist" data-key="c1">C-1</button>
+      <button class="tab-btn is-hist" data-key="c2">C-2</button>
       <button class="tab-btn is-hist" data-key="c3">C-3</button>
-      <button class="tab-btn is-hist" data-key="b">历史 B</button>
-      <button class="tab-btn is-hist" data-key="c">原 C</button>
     </nav>
-    <a class="open-raw" id="rawLink" href="./scheme-d.html" target="_blank">单独新窗口打开 ↗</a>
+    <a class="open-raw" id="rawLink" href="./scheme-a.html" target="_blank">单独新窗口打开 ↗</a>
   </header>
   <div class="desc-bar">
-    <span id="descText">融合版 D（推荐终稿）：融合方案 A 的光学玻璃 Banner 气质与 C-2 的一体式 Chevron 箭头流程带，已去掉底部「常用模块直达」保持清爽留白；全量对齐 BOE v0.5.1 Token 与 2-2-content-surface 8px 圆角底框。</span>
+    <span id="descText">✅ 已定稿合入 V1.1 · 方案 A：去水印超宽等轴测光学 Banner（auto 100% 不裁切）+ 纯色 BOE 蓝标题 + DIN Alternate 渐变数字 + 双箭头 + 3 张原生透明 3D 底座图标 + 轻量轮廓与底部引导链。</span>
     <span style="display:flex;gap:12px;align-items:center;flex-shrink:0">
       <a href="./README.md" target="_blank" style="color:#0081ff;text-decoration:none">方案对比说明 →</a>
     </span>
   </div>
-  <iframe id="previewFrame" src="./scheme-d.html"></iframe>
+  <iframe id="previewFrame" src="./scheme-a.html"></iframe>
 
   <script>
     const meta = {
+      a1: {
+        src: './scheme-a1.html',
+        desc: '方向 1（A-1）：去掉顶部超大水印数字，STEP 01/02/03 收敛为卡片左上角精致角标；3 张纯白卡片常驻操作按钮，间隙居中放置小圆底箭头，干净利落。'
+      },
+      a2: {
+        src: './scheme-a2.html',
+        desc: '方向 2（A-2）：彻底去掉卡片方框，3 个原生透明 3D 底座图标直接悬浮在贯穿左右的水平光带轨道上；激活步节点发光并高亮主按钮，呼吸感最强。'
+      },
+      e: {
+        src: './scheme-e.html',
+        desc: '方案 E（参考图精修版）：极简居中标题 + 纯白浮起条高亮蓝 Chevron（无状态标签）+ 左栏浅蓝渐变（已嵌入 3 张去水印专属 3D 玻璃配图，随步骤切换）+ 右侧 3 张界面微图子步骤卡。'
+      },
       d: {
         src: './scheme-d.html',
         desc: '融合版 D（推荐终稿）：融合方案 A 的光学玻璃 Banner 气质与 C-2 的一体式 Chevron 箭头流程带，已去掉底部「常用模块直达」保持清爽留白；全量对齐 BOE v0.5.1 Token 与 2-2-content-surface 8px 圆角底框。'
